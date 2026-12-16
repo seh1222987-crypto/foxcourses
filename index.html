@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#288c9b">
+<title>Фоксфорд · Подбор курса к ОГЭ и ЕГЭ 2027</title>
+<script>
+(()=>{
+ // Keep regular browser and offline launches independent of the WebApp SDK.
+ const launch=/(?:^|[#?&])tgWebApp(?:Platform|Version|Data)=/.test(location.hash)
+ let resume=false
+ try{
+  resume=performance.getEntriesByType('navigation')[0]?.type==='reload'&&sessionStorage.getItem('fox-tg')==='1'
+  if(launch)sessionStorage.setItem('fox-tg','1')
+  else if(!resume)sessionStorage.removeItem('fox-tg')
+ }catch{}
+ if(!launch&&!resume)return
+ const sdk=document.createElement('script')
+ sdk.id='telegram-sdk'
+ sdk.src='https://telegram.org/js/telegram-web-app.js?65'
+ sdk.async=true
+ document.head.append(sdk)
+})()
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+ color-scheme:dark;--ink:#0a0c11;--muted:#d9e5f0;--blue:#103fa8;--orange:#f56900;--green:#00796c;
+ --bold:"Unbounded","Arial Black","Avenir Next",system-ui,sans-serif;
+ --paper:linear-gradient(180deg,#f9fbff12 20%,#fff 100%),linear-gradient(90deg,#1040870c 1px,transparent 1px) 50% 0/21px 21px,linear-gradient(#1040870c 1px,transparent 1px) 50% 0/21px 21px,#f6f9fd;
+ --gutter:clamp(18px,6vw,32px)
+}
+html{min-height:100%;background:#0b0b0d}
+body{margin:0;min-height:100vh;color:white;font:16px/1.44 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.018em;-webkit-font-smoothing:antialiased;
+ background:radial-gradient(ellipse 85% 385px at 44% -4%,#34b8af 0%,#2a9aab90 46%,transparent 89%),linear-gradient(175deg,#207c8c 0%,#155182 27%,#142946 47%,#10151f 62%,#0b0b0d 80%) top center/100% 675px no-repeat;
+ background-size:100% 600px,100% 675px;background-repeat:no-repeat}
+button,a,input{font:inherit;letter-spacing:inherit;touch-action:manipulation;color:inherit}
+button,a{cursor:pointer;text-decoration:none;border:0;background:none;padding:0;transition:transform .16s,background-color .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffad4e;outline-offset:4px}
+svg{display:block;flex:none}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.logo strong,.name b,.btn,.summary b,.plan li:before{font-family:var(--bold);font-weight:900;letter-spacing:-.027em;line-height:1.14;text-wrap:balance}
+h1,h2,h3,.logo strong,.name b,.summary b{-webkit-text-stroke:.018em}
+h1{font-size:clamp(26px,5.5vw,36px);outline:0}
+h2{font-size:clamp(21px,4vw,26px)}
+h3{font-size:19px}
+p{color:var(--muted);text-wrap:pretty}
+h1+p,h2+p,h3+p{margin-top:10px}
+.top,main{max-width:648px;margin:0 auto;padding-inline:var(--gutter)}
+.top,.logo,#help,.steptext,.actions,.btn,.legend,.legend span,.inline,.summary,.hint,.badge,.tabs,.tabs button,.scoreInfo,.skillStatus{display:flex;align-items:center}
+.top{padding-top:max(25px,env(safe-area-inset-top));gap:14px;justify-content:space-between}
+.logo{gap:15px}.logo>svg{width:55px;height:auto}
+.logo strong{font-size:24px;display:block;letter-spacing:-.02em}
+.brandtext{font-size:14px;margin-top:3px;color:#f2fcff;font-weight:500}
+#help{width:42px;height:44px;justify-content:center;border-radius:50%}
+main{padding-bottom:max(38px,env(safe-area-inset-bottom))}
+#progress{margin:26px 0 28px}
+.steptext{justify-content:space-between;gap:10px;margin-bottom:9px;font-size:14px;font-weight:550}
+.inline{gap:6px;color:#f3fbff;font-weight:450}
+.progress{display:flex;gap:5px}
+.progress i{height:5px;background:#e2f5ff49;border-radius:9px;flex:1}
+.progress i.on{background:white}
+.hero p,.content>h1+p{color:#edf6ff;font-size:17px;max-width:500px;line-height:1.37}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+.choice,.skill,.map,.hint,.resultcard,.interim,dialog{background:var(--paper);color:var(--ink);border-radius:18px}
+.choice{position:relative;min-width:0;padding:18px 13px;display:flex;justify-content:center;align-items:center;flex-direction:column;line-height:1.2;box-shadow:0 2px 3px #020f2220}
+.art{display:block;width:100%;max-width:169px;margin:0 auto 7px}
+.art svg{width:100%;height:auto}
+.name{display:block;max-width:100%}
+.name b{display:block;font-size:21px}
+.name small{display:inline-block;font-size:14px;padding:4px 15px;color:#222631;font-weight:500;margin-top:9px;border:1px solid #252b35;border-radius:999px}
+.grades .choice{padding-block:28px}
+.grades .name b{font-size:clamp(19px,5vw,24px)}
+.radio{position:absolute;right:11px;top:11px;border-radius:50%;display:grid;place-items:center;width:24px;height:24px;opacity:0;color:white;background:var(--orange);transform:scale(.6);transition:opacity .15s,transform .15s}
+.radio svg{stroke-width:8px}
+.choice.selected{box-shadow:0 0 0 3px var(--orange) inset}
+.choice.selected .radio{transform:scale(1);opacity:1}
+.sheets .choice.selected small{background:var(--orange);border-color:transparent;color:#16120e;font-weight:700}
+.subjects{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.subjects .choice{padding:12px 7px 15px;justify-content:flex-start}
+.subjects .art{max-width:128px;margin-bottom:3px}
+.subjects .name{display:grid;place-items:center;flex:1;width:100%}
+.subjects .name b{font-size:16px;overflow-wrap:anywhere;hyphens:auto;margin:auto 0}
+.options{grid-template-columns:1fr;gap:12px}
+.options .choice{flex-direction:row;justify-content:space-between;text-align:left;gap:15px;padding:22px 24px}
+.options .name small{padding:0;border:none;margin-top:5px;font-size:15px;color:#434a54;line-height:1.35;font-weight:400}
+.options .radio{position:static;flex:none;background:transparent;color:transparent;opacity:1;transform:none;border:1.5px solid #798499}
+.options .choice.selected .radio{background:var(--orange);color:white;border-color:var(--orange)}
+.actions{gap:11px;margin-top:24px}
+.step-1 .actions{position:sticky;bottom:0;padding:15px 0 max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#0b0b0df0 28%,#0b0b0d);z-index:2}
+.btn{background:var(--orange);text-shadow:0 1px 1px #80300032;font-size:18px;color:#fff;justify-content:center;text-align:center;padding:15px 20px;border-radius:60px;min-height:57px;flex:1;letter-spacing:-.01em;gap:8px}
+.btn.light,.light{background:#1a42a1;color:white}
+.btn.back:not(:only-child){flex:0 0 28%}
+.btn:active,.choice:active,#help:active{transform:scale(.98)}
+@media(hover:hover){
+ .choice:hover{transform:translateY(-2px)}
+ .choice:not(.selected):hover{box-shadow:0 0 0 2px #ff994b inset}
+ .btn:hover{background:#ee6400}
+ .btn.light:hover,.light:hover{background:#2856ba}
+ #help:hover{background:#ffffff24}
+}
+.error{color:#ffca9e;font-size:15px;margin:14px 0 -4px}
+.error:empty{display:none}
+.step-1 .error:not(:empty){position:sticky;bottom:86px;background:#12141d;border-radius:10px;padding:8px;z-index:3}
+.badge{display:inline-flex;border:1px solid #ffffffa1;background:#0a223638;color:#fff;border-radius:40px;margin-bottom:16px;padding:6px 14px;font-size:14px;line-height:1.25}
+.interim,.resultcard{padding:28px}
+.interim{margin-bottom:28px}
+.interim h1{font-size:28px}
+.interim .art{margin:0 auto 17px}
+.interim p,.resultcard p,.hint p,.map p,dialog p{color:#384052}
+.interim+.content>p{margin-top:11px}
+.reset{margin:22px auto 0;padding:6px 0;display:flex;gap:7px;align-items:center;justify-content:center;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+dialog{width:min(440px,91vw);padding:30px;color-scheme:light;border:0;box-shadow:0 20px 100px #0005}
+dialog::backdrop{background:#020819b8;backdrop-filter:blur(4px)}
+dialog h2{padding-right:24px}dialog p{margin-top:16px}
+dialog .close{position:absolute;right:16px;top:16px;padding:7px;border-radius:50%}
+dialog .btn{width:100%;margin-top:18px}
+.tabs{gap:4px;position:sticky;top:8px;background:#0b3fab;padding:6px;border-radius:44px;margin:22px 0 24px;z-index:4;box-shadow:0 4px 16px #03112b2b}
+.tabs button{flex:1;flex-direction:column;padding:7px 5px;gap:3px;border-radius:35px;justify-content:center;color:#d7e6ff;font-size:14px}
+.tabs button[aria-pressed=true]{background:#ffffff31;color:#fff;font-weight:600}
+.summary{padding:18px 0;margin:22px 0;border-block:1px solid #ffffff73}
+.summary div{flex:1;text-align:center}
+.summary div+div{border-left:1px solid #ffffff66}
+.summary b{display:block;font-size:23px;margin-top:6px}
+.summary small{font-size:14px}
+.map{padding:18px 24px 26px;display:grid;gap:24px}
+.radar{width:100%;max-width:410px;margin:auto;overflow:visible}
+.radar .ring{fill:#f9fbff;stroke:#cbd6e8;stroke-width:1}
+.axis{stroke:#cbd6e8}
+.aim{fill:#0aae891a;stroke:var(--green);stroke-width:2;stroke-dasharray:5 4;stroke-linejoin:round}
+.mine{fill:#124cbd36;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}
+.handle{fill:var(--blue);stroke:white;stroke-width:1.5}
+.radar text{fill:#222a3a;font:600 15px Arial,sans-serif}
+.legend{gap:18px;justify-content:center;font-size:14px}
+.legend span{gap:6px}
+.legend span:before{content:'';width:17px;border-top:3px solid var(--blue);border-radius:2px}
+.legend span+span:before{border-top:3px dashed var(--green)}
+.hint{padding:20px;margin:22px 0;gap:18px;align-items:flex-start}
+.hint p{font-size:15px}
+.miniArt{width:80px;flex:none;margin-top:4px}
+.miniArt svg{width:100%}
+.breakdown{border-block:1px solid #ffffff50;margin-top:24px}
+.breakdown summary{font-weight:600;padding:17px 0;cursor:pointer}
+.breakdown table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}
+.breakdown th,.breakdown td{padding:11px 6px;text-align:left;border-top:1px solid #ffffff40;font-weight:450}
+.breakdown th[scope=row]{font-weight:550}
+.breakdown thead th{font-size:14px;color:#c0d1e3}
+.breakdown tr>:nth-last-child(-n+2){text-align:right}
+.breakdown td.met{color:#8ce8cf;font-weight:700}
+.breakdown td.practice{color:#ffac6e;font-weight:700}
+.plan{list-style:none;padding:0;margin:22px 0 0;counter-reset:stage}
+.plan li{position:relative;padding:20px 0 20px 52px;border-top:1px solid #ffffff52}
+.plan li:before{counter-increment:stage;content:counter(stage);position:absolute;left:0;top:17px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#123f9e;font-size:19px}
+.resultcard .badge{background:transparent;border-color:#243049;color:var(--ink)}
+.resultcard .btn{margin-top:20px}
+.sourceTop{color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.scoreInfo{gap:12px;justify-content:space-between;margin-bottom:15px}
+.scoreInfo .badge{margin:0}
+.sourceTop{flex-shrink:0}
+.skillStatus{position:sticky;top:6px;z-index:2;display:flex;gap:15px;padding:7px 11px 7px 18px;border-radius:40px;background:#0d40aa;box-shadow:0 3px 15px #0002;margin:20px 0 14px}
+#count{font-size:14px;font-weight:550}
+.skillStatus button{font-size:14px;font-weight:600;min-height:37px;background:#ffffff30;padding:6px 13px;border-radius:50px}
+.meter{flex:1;min-width:20px;background:#ffffff45;border-radius:8px;overflow:hidden}
+.meter i{display:block;height:5px;background:white;border-radius:inherit}
+.skills{display:grid;gap:14px}
+.skill{position:relative;padding:21px 22px 16px;--marker:#455d8b;--rest:#8c9fbf;--fill:var(--rest);scroll-margin-top:74px}
+.skill.marked{--marker:#103fa8;--rest:#abbcd6;--fill:#144bb3}
+.skill.missing{--marker:#ed6600;box-shadow:inset 0 0 0 3px var(--orange)}
+.skill label{display:block;width:fit-content;margin:0 auto 3px;position:relative;max-width:calc(100% - 42px);font-family:var(--bold);font-weight:850;text-align:center;font-size:18px;line-height:1.22;letter-spacing:-.023em}
+.skill label small{display:block;width:fit-content;border:1px solid #27344c;border-radius:20px;margin:0 auto 9px;padding:3px 12px;font:500 14px/1.15 -apple-system,Arial,sans-serif;letter-spacing:0}
+.skill label span{position:absolute;left:calc(100% + 6px);bottom:0;display:grid;place-items:center;opacity:0;background:var(--blue);color:#fff;border-radius:50%;width:21px;height:21px}
+.skill.marked label span{opacity:1}
+.rail{height:48px;position:relative;margin-inline:1px}
+.line{position:absolute;left:10px;right:10px;height:3px;border-radius:2px;top:calc(50% - 1.5px);background:linear-gradient(to right,var(--fill) 0 var(--at),var(--rest) var(--at) 100%);pointer-events:none}
+.line:after{content:'';position:absolute;top:50%;left:var(--at);width:5px;height:32px;transform:translate(-50%,-50%) rotate(-3deg);border-radius:4px;background:var(--marker);box-shadow:0 0 0 2px white}
+.rail:active .line:after,.rail:focus-within .line:after{height:37px;box-shadow:0 0 0 5px #104aac20}
+.rail input{display:block;position:absolute;inset:0;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:pan-y;width:100%;height:48px;border:0;border-radius:8px;background:transparent;margin:0;padding:0}
+.rail input::-webkit-slider-runnable-track{height:48px;background:transparent;border:0}
+.rail input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:48px;background:transparent;border:0;cursor:grab}
+.rail input::-moz-range-track{background:transparent;border:0;height:48px}
+.rail input::-moz-range-progress{background:transparent}
+.rail input::-moz-range-thumb{height:48px;width:20px;border:0;background:transparent;cursor:grab}
+.rail input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.ends{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.ends button{min-width:0;max-width:47%;font-size:15px;color:#282e38;text-align:left;line-height:1.3;padding:4px 0;overflow-wrap:anywhere;text-wrap:pretty}
+.ends button+button{text-align:right}
+.ends button:hover,.ends button:focus-visible{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+
+@media(max-width:570px){
+ body{background-size:100% 430px,100% 545px}
+ .top{padding-top:max(23px,env(safe-area-inset-top))}
+ .logo{gap:12px}.logo>svg{width:49px}.logo strong{font-size:21px}.brandtext{font-size:13px;margin-top:1px}
+ #progress{margin:23px 0 24px}
+ .inline,.steptext{font-size:13px}
+ .hero p,.content>h1+p{font-size:16px;line-height:1.35;margin-top:8px}
+ .grid{gap:12px;margin-top:21px}
+ .sheets .choice{border-radius:13px}
+ .grades .choice{padding:24px 6px 20px}
+ .art{max-width:145px;width:93%;margin-bottom:6px}
+ .name b{font-size:18px}.name small{margin-top:8px;padding:3px 12px;font-size:13px}
+ .radio{right:7px;top:7px;width:21px;height:21px}
+ .subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .subjects .name b{font-size:clamp(14px,3.9vw,17px);line-height:1.16}
+ .options .choice{padding:18px 16px;border-radius:14px}
+ .options .name small{font-size:14px;margin-top:4px}
+ .actions{margin-top:22px;gap:9px}
+ .btn{font-size:16px;padding:14px 13px;min-height:55px}
+ .step-0 .btn{font-size:18px}
+ .step-1 .actions{margin-top:10px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ .interim,.resultcard{padding:22px}
+ .interim h1{font-size:23px}
+ .interim .art{max-width:114px;margin-bottom:10px}
+ .badge{font-size:13px;margin-bottom:14px;padding:5px 11px}
+ .scoreInfo{gap:8px}.scoreInfo a{max-width:90px;font-size:13px;text-align:right}
+ .skillStatus{margin:16px -4px 12px;padding:6px 7px 6px 13px;gap:10px}
+ #count,.skillStatus button{font-size:13px}
+ .skillStatus button{padding:5px 10px}
+ .skill{padding:17px 15px 13px;border-radius:15px}
+ .skill label{font-size:17px}.skill label small{font-size:13px}
+ .ends{gap:14px}.ends button{font-size:14px;line-height:1.3;hyphens:auto}
+ .tabs{margin-block:18px;padding:5px;gap:2px}
+ .tabs button{font-size:13px;padding-block:6px}
+ .summary{margin:18px 0;padding:14px 0}
+ .summary b{font-size:19px}
+ .summary small{font-size:13px}
+ .map{padding:15px 16px 20px}
+ .radar text{font-size:16px}
+ .legend{gap:12px;font-size:13px}
+ .hint{padding:17px;gap:12px}.miniArt{width:55px}
+ .hint p{font-size:14px}
+ h3{font-size:17px}
+ .plan li{padding:17px 0 17px 43px}
+ .plan li:before{width:31px;height:31px;top:14px;font-size:16px}
+ .breakdown table,.breakdown thead th{font-size:14px}
+ .breakdown th,.breakdown td{padding:9px 4px;overflow-wrap:anywhere}
+ .breakdown tr>:first-child{width:22%;max-width:75px}
+ .breakdown .practice,.breakdown .met{min-width:30px}
+}
+@media(max-width:370px){
+ :root{--gutter:16px}
+ .grid{gap:9px}
+ .name b{font-size:16px}
+ .subjects .choice{padding:10px 6px 12px}
+ .grades .name b{font-size:17px}
+ .subjects .name b{font-size:14px}
+ .btn{font-size:15px;padding-inline:10px}
+ .miniArt{display:none}
+ .skillStatus{gap:7px}
+ .scoreInfo .badge{font-size:12px}
+}
+@media(min-width:571px) and (max-height:850px){
+ .top{padding-top:20px}.logo>svg{width:48px}
+ #progress{margin:18px 0 21px}.grid{margin-top:20px}
+ .sheets .art{max-width:142px}
+ .subjects .choice{padding-block:10px 13px}
+ .actions{margin-top:20px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .appear{animation:arrive .2s ease-out}
+ @keyframes arrive{from{opacity:.45;transform:translateY(5px)}}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(forced-colors:active){.line{background:CanvasText}.line:after{background:Highlight;forced-color-adjust:none}}
+@media print{header,#progress,.actions,.tabs,.reset,dialog,.btn{display:none}html,body,body *{background:white!important;color:black!important}main{margin:0;padding:0}}
+
+.reading{text-align:center;font-size:14px;color:#52627b;font-weight:600;font-variant-numeric:tabular-nums;margin-top:8px}
+.marked .reading{color:var(--blue)}
+.tableHelp{font-size:14px;margin:0 0 12px;color:#e1edff}
+.editScore{font-weight:700;min-width:42px;min-height:42px;border-radius:12px;background:#ffffff12;text-decoration:underline;text-underline-offset:3px;scroll-margin-block:100px 16px}
+.editScore:hover,.editScore:focus-visible{background:#ffffff28}
+.breakdown td:has(.editScore){padding-block:4px}
+.breakdown th[scope=row]{hyphens:auto;overflow-wrap:anywhere}
+.editor{padding:24px 18px;max-height:90dvh;overflow:auto}
+.editor h2{text-align:center;font-size:21px}
+.editor .skill{padding:18px 0 0;background:none}
+.editor .actions{margin-top:18px}
+.editor .btn{padding-inline:8px;font-size:16px;min-height:48px;margin-top:0}
+@media(max-width:370px){
+ .editor{padding-inline:12px}
+ .editor .btn{font-size:15px}
+ .skill label{hyphens:auto;overflow-wrap:anywhere}
+}
+
+/* Telegram provides viewport and inset variables, including on rotation. */
+:root{
+ --safe-t:max(env(safe-area-inset-top,0px),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)));
+ --safe-b:max(env(safe-area-inset-bottom,0px),calc(var(--tg-safe-area-inset-bottom,0px) + var(--tg-content-safe-area-inset-bottom,0px)));
+ --safe-l:max(env(safe-area-inset-left,0px),calc(var(--tg-safe-area-inset-left,0px) + var(--tg-content-safe-area-inset-left,0px)));
+ --safe-r:max(env(safe-area-inset-right,0px),calc(var(--tg-safe-area-inset-right,0px) + var(--tg-content-safe-area-inset-right,0px)));
+ --view:var(--tg-viewport-stable-height,100vh);
+ --page:#0b0b0d
+}
+@supports(height:100dvh){:root{--view:var(--tg-viewport-stable-height,100dvh)}}
+html{scroll-padding-top:calc(var(--safe-t) + 12px);scroll-padding-bottom:calc(var(--safe-b) + 12px)}
+body{min-height:var(--view);padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);-webkit-text-size-adjust:100%}
+.tg-app{overscroll-behavior-y:contain}
+.tg-app .top{padding-top:10px}
+.tg-app main{padding-bottom:18px}
+.tg-app .step-1 .actions{padding-bottom:12px}
+.tg-controls #app .actions,.tg-controls #locate,.tg-controls .resultcard a.btn{display:none}
+.tg-controls .skillStatus{min-height:44px;padding-inline:16px}
+.tg-controls .skillStatus .meter{margin-left:5px}
+.tg-controls .reset{margin-top:12px}
+.skillStatus,.tabs{top:calc(var(--safe-t) + 6px)}
+dialog,dialog.editor{
+ max-height:calc(var(--view) - var(--safe-t) - var(--safe-b) - 24px);
+ max-width:calc(100vw - var(--safe-l) - var(--safe-r) - 24px);
+ inset:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+ overflow:auto;overscroll-behavior:contain
+}
+dialog .close{display:grid;place-items:center;width:44px;height:44px;top:10px;right:10px}
+dialog:not(.editor) h2{padding-right:35px}
+html:has(dialog[open]){overflow:hidden}
+.reset,.ends button,.editScore,#locate,.sourceTop{min-height:44px}
+.sourceTop{display:flex;align-items:center}
+.editScore{min-width:44px}
+#help{width:44px;flex-shrink:0}
+.choice,.tabs button,.skillStatus,.rail,.ends,.btn{-webkit-user-select:none;user-select:none}
+.name,.summary div,.map>div,.hint>div,.steptext>*{min-width:0}
+h1,h2,h3,.name,.badge,.hint p,.plan p,.summary b,.btn{overflow-wrap:anywhere;hyphens:auto}
+@media screen and (max-width:570px){
+ :root{--gutter:clamp(14px,4.4vw,22px)}
+ .top{padding-top:14px}
+ .logo{gap:10px}.logo>svg{width:40px}
+ .logo strong{font-size:19px}.brandtext{font-size:12px;margin-top:1px}
+ #help svg{width:29px;height:29px}
+ #progress{margin:13px 0 18px}
+ .steptext{margin-bottom:7px}
+ .progress{gap:4px}.progress i{height:4px}
+ h1{font-size:clamp(23px,6.6vw,28px);line-height:1.16}
+ .hero p,.content>h1+p{font-size:16px;line-height:1.34}
+ .grid{gap:10px;margin-top:17px}
+ .grades .choice{padding:25px 6px 20px;min-height:106px}
+ .grades .name b{font-size:clamp(18px,5.3vw,23px)}
+ .grades .name small{font-size:14px;padding:3px 13px}
+ .grades .radio{top:6px;right:6px;width:19px;height:19px}
+ .subjects .choice{padding:10px 6px 13px}
+ .subjects .art{width:78%;max-width:100px;margin-bottom:4px}
+ .subjects .name b{font-size:clamp(14px,3.9vw,17px)}
+ .options .choice{padding:14px 15px;gap:10px}
+ .options .name b{font-size:17px}
+ .options .name small{margin-top:3px;line-height:1.28}
+ .options .radio{height:23px;width:23px}
+ .badge{margin-bottom:10px}
+ .skillStatus{margin:14px 0 10px;padding:4px 6px 4px 12px}
+ .scoreInfo{margin-bottom:8px}
+ .skill{padding:15px 14px 12px}
+ .skills{gap:11px}
+ .skill label{max-width:calc(100% - 48px);hyphens:auto;overflow-wrap:anywhere}
+ .skill label small{margin-bottom:7px}
+ .line{height:4px;top:calc(50% - 2px)}
+ .line:after{width:9px;height:29px;border-radius:8px;transform:translate(-50%,-50%)}
+ .reading{margin-top:5px}
+ .interim,.resultcard{padding:19px}
+ .interim{margin-bottom:20px}
+ .interim .art{max-width:88px}
+ .tabs{margin:14px 0 16px;padding:4px}
+ .tabs button{flex-direction:row;min-height:44px;gap:4px;padding-inline:2px;font-size:14px}
+ .tabs button svg{width:18px;height:18px}
+ .summary{margin:16px 0;padding:12px 0}
+ .summary b{font-size:18px}
+ .map{gap:16px;padding:12px 14px 18px}
+ .breakdown{margin-top:16px}
+ .breakdown table{table-layout:fixed}
+ .breakdown tr>:first-child{width:23%}
+ .breakdown tr>:nth-child(3){width:54px}
+ .breakdown tr>:nth-child(4){width:44px}
+ .hint{margin:16px 0;gap:10px;padding:15px}
+ .plan{margin-top:16px}
+ .step-1 .actions{bottom:0;padding-bottom:calc(10px + var(--safe-b))}
+ .btn{min-height:50px;padding-block:13px}
+ .actions{margin-top:18px}
+ dialog{padding:21px 17px}
+ dialog p{margin-top:12px}
+}
+@media(max-width:359px){
+ .tabs button svg{display:none}
+ .subjects .name b{font-size:14px}
+ .breakdown th,.breakdown td{font-size:13px;padding-inline:3px}
+ .skillStatus{gap:6px}
+ .grades .choice{padding-top:27px}
+ .steptext,.inline{font-size:12px}
+}
+@media(max-height:520px){
+ .top,.tg-app .top{padding-top:5px}
+ .brandtext{display:none}
+ .logo>svg{width:33px}
+ #progress{margin:6px 0 12px}
+ .grades .choice{padding-block:15px}
+ .skillStatus,.tabs{position:static}
+ .step-1 .actions{position:static;background:none}
+}
+.tg-light{--page:#eef3fb;--muted:#384c66;color-scheme:light;background:var(--page)}
+.tg-light body{color:#112846;background:linear-gradient(155deg,#d5f7f7 0%,#e1ebff 52%,#eef3fb 95%) top center/100% 530px no-repeat}
+.tg-light .brandtext,.tg-light .inline,.tg-light .hero p,.tg-light .content>h1+p,
+.tg-light .tableHelp,.tg-light .breakdown thead th{color:#344a66}
+.tg-light .progress i{background:#103fa826}
+.tg-light .progress .on{background:#103fa8}
+.tg-light #help,.tg-light .sourceTop,.tg-light .reset{color:#103fa8}
+.tg-light .badge{background:#ffffff87;border-color:#9bb7d6;color:#123a74}
+.tg-light .skillStatus{color:white}
+.tg-light .summary,.tg-light .summary div+div,.tg-light .breakdown,.tg-light .breakdown th,
+.tg-light .breakdown td,.tg-light .plan li{border-color:#aebfd6}
+.tg-light .breakdown td.met{color:#006453}
+.tg-light .breakdown td.practice,.tg-light .error{color:#953c00}
+.tg-light .editScore{background:#ffffffcb}
+.tg-light .step-1 .error:not(:empty){background:var(--page)}
+.tg-light .step-1 .actions{background:linear-gradient(transparent,var(--page) 28%)}
+.tg-light .map,.tg-light .hint,.tg-light .interim,.tg-light .skill,.tg-light .resultcard{box-shadow:0 2px 10px #1437730b}
+.tg-light .skill.missing{box-shadow:inset 0 0 0 3px var(--orange)}
+
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="logo"><svg viewBox="0 0 72 72" width="62" height="62" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="squircle"><rect width="72" height="72" rx="19"/></clipPath></defs><g clip-path="url(#squircle)"><rect width="72" height="72" fill="#fff"/><path fill="#ff9d00" d="M-6 92V25L24 39 19 11Q40 23 60 39Q84 57 73 87Z"/><path fill="#ff7900" d="M-3 26 24 39 17 48Z"/><path fill="#fff" d="M20 78C20 51 34 40 47 65C51 38 73 40 75 69L70 86Z"/><ellipse cx="32" cy="72" rx="7.3" ry="13" transform="rotate(-12 32 72)"/><ellipse cx="57" cy="70" rx="7" ry="13" transform="rotate(-10 57 70)"/></g></svg>
+<div><strong>Фоксфорд</strong><div class="brandtext">Подбор курса · 2027</div></div></div>
+<button id="help" aria-label="Как это работает?" title="Как это работает?"></button>
+</div></header>
+<main>
+<div id="progress"></div>
+<section id="app"></section>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div id="dialogBody"></div></dialog>
+
+<script type="text/javascript">
+(()=>{
+'use strict'
+const icons={
+ skills:'<path d="M8 50V18M8 50h49M16 38l12-13 9 6 16-18M42 13h11v11"/>',
+ plan:'<rect x="13" y="9" width="42" height="48" rx="6"/><path d="M23 25h21M23 35h21M23 45h13"/>',
+ study:'<path d="M32 16Q18 8 6 12v38q14-4 26 4 13-8 26-4V12q-14-4-26 4v38"/>',
+ clock:'<circle cx="32" cy="32" r="25"/><path d="M32 16v17l11 7"/>',
+ help:'<circle cx="32" cy="32" r="26"/><path d="M23 24c0-12 20-13 19 0 0 9-10 7-10 15m0 8v1"/>',
+ check:'<path d="M11 33l13 13 30-31"/>',
+ close:'<path d="M14 14l36 36M14 50l36-36"/>',
+ redo:'<path d="M9 14v16h16M9 30a23 23 0 1 1 6 19"/>',
+
+}
+const icon=(name,w=22)=>'<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="'+(['skills','plan','study','help'].includes(name)?3.6:5)+'" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>'
+
+
+
+// Blue pencil figures inside the hand-drawn ovals.
+const sketches={
+ bag:'M-22 23Q-25 12-22-9Q-20-23 0-22Q20-22 21-9Q23 0 21 23Q4 26-22 23ZM-8-22Q-8-34 1-33Q9-33 9-22M-14 20L-14 8Q-14 3-8 3L9 3Q15 3 14 9L14 21M-13 10L13 10M-5-11L6-11M-22 3Q-30 1-29 8L-29 19L-23 19M21 3Q30 0 29 8L29 18L22 18',
+ books:'M0-16Q-14-26-32-23L-34 16Q-15 13 0 24Q17 14 34 17L32-23Q12-26 0-16L0 23M-24-12Q-15-13-8-8M-24-3Q-17-4-9 1M9-8Q16-13 24-12M9 1Q18-4 24-3M-41-14L-42 23Q-21 20-6 29M41-14L42 22Q20 20 5 29',
+ plane:'M-35-4L37-26L12 27L-2 12L-18 24L-15 5L-35-4ZM-15 5L36-25L-6 8L-18 24M-6 8L-2 12M-31 13L-39 20M-27 21L-34 28',
+ cap:'M-40-8L0-26L41-9L-1 10Z M-25 0L-24 16Q0 34 24 15L25-1M-1-9L33-2L34 17M30 24L34 16L38 24',
+ math:'M-31-14Q-21 1-3 22M-4-19Q-15-1-33 24M5-14Q6-29 18-27C32-24 15-10 6-3L28-4',
+ rus:'M19 25L17-25C-31-30-29 5 16 1M4 2L-21 26',
+ social:'M-32-15Q0-11 32-16M0-24L0 23M-15 24L15 24M-25-14L-37 7Q-25 24-12 7L-25-14M-37 7H-12M25-14L12 6Q23 24 38 6L25-14M13 6H36',
+ atom:'M-39 0C-39-18 39-18 39 0C39 18-39 18-39 0ZM-20-30C-3-40 34 21 19 30C4 39-34-22-20-30ZM19-30C34-22-5 41-20 30C-34 21 4-39 19-30ZM-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+ code:'M-20-16L-37-1L-21 16M10-26L-10 26M21-16L38 0L21 16',
+ leaf:'M-20 19C-41-10-5-28 26-26C27 6 8 31-20 19ZM-32 29Q-8 9 16-16M-10 10L-10-8M-10 10L7 10M1-1L1-15M1-1L14-1',
+ time:'M-23-26L22-25M-22 26L22 25M-17-25Q-17-7-3 0Q-17 9-17 25M16-25Q17-8 3 0Q16 10 16 25M-12-14L12-14M-12 23L0 14L12 23M0-9L0-7M0 5L0 7',
+ eng:'M-37 21L-19-23L-5 21M-29 5L-10 5M28 1C24-17 1 0 7 16Q16 29 28 7M29-7L29 16Q30 22 37 17',
+ chem:'M-13-27L13-27M-8-26L-8-9L-29 21Q-31 26-24 26L25 25Q31 25 27 19L8-10L8-26M-18 6Q-10 0 1 5Q10 9 17 4M-8 16L-7 16M6 13L7 13M1-5L1-6',
+ lit:'M-31 29Q-11 5 17-15M-23 19C-29-10-2-31 30-28Q29-10 17 1L5 2L10 7Q-1 20-23 19ZM-11 10L-9-6M-1 0L2-15M-3 27Q12 22 33 26',
+ geo:'M-29 0A29 28 0 1 0 29 0A29 28 0 1 0-29 0M-29 0L29 0M-23-16Q0-10 23-16M-23 16Q0 10 23 16M0-28C-20-16-17 16 0 28C17 16 21-16 0-28',
+ medal:'M-9 8L-20 28L-8 24L-4 30L3 13M10 7L21 27L11 24L6 30L2 15M-21-7A21 20 0 1 0 21-7A21 20 0 1 0-21-7M-10-7L-3 1L11-13',
+ done:'M-28-3L-9 19Q7-6 35-26',
+}
+const subjectInk=['math','rus','social','atom','code','leaf','time','eng','chem','lit','geo']
+function doodle(name,n=0){
+ let seed=8421+n*637
+ const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+ const skew=[-6,-3,-7,-5][n%4]
+ let paths=''
+ for(let layer=0;layer<9;layer++){
+  let d='',start=-.28+random()*.44,rx=84+random()*5,ry=45+random()*4
+  const wobble=random()*5,end=5.73+random()*.48
+  for(let j=0;j<=124;j++){
+   const a=start-(end+start)*j/124
+   const x=Math.cos(a)*(rx+Math.sin(3*a+wobble)*1.8)+random()*1.8-1
+   const y=Math.sin(a)*(ry+Math.cos(2*a+wobble)*1.6)+random()*2-1
+   d+=(j===0?'M':'L')+x.toFixed(1)+' '+y.toFixed(1)
+  }
+  paths+='<path d="'+d+'" opacity="'+(layer<2?.73:.39)+'" stroke-width="'+(layer<2?2.1:1.2)+'"/>'
+ }
+ return `<svg viewBox="-98 -60 196 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="#123f9e" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(${skew})">${paths}</g><g transform="rotate(${[-4,3,-6,-4][n%4]})"><path stroke-width="4.5" d="${sketches[name]}"/><path stroke-width="2" transform="translate(1.3 .7) rotate(-2)" opacity=".45" d="${sketches[name]}"/></g></svg>`
+}
+
+
+function radar(values, goals, labels){
+  const n=values.length, R=92, X=160, Y=124;
+  const spot=(i,d)=>[X+Math.sin(2*Math.PI*i/n)*d,Y-Math.cos(2*Math.PI*i/n)*d].map(v=>+v.toFixed(2));
+  const points=a=>a.map((v,i)=>spot(i,R*v/5)).join(' ');
+  const poly=(a,cls)=>'<polygon class="'+cls+'" points="'+points(a)+'"/>';
+  return '<svg class="radar" viewBox="-24 0 368 252" role="img" aria-label="Карта навыков. '+labels.map((s,i)=>s+': '+(values[i]??'без оценки')+', цель '+goals[i]).join('. ')+'">'+
+    [5,4,3,2,1].map(level=>poly(values.map(()=>level),'ring')).join('')+
+    values.map((_,i)=>'<path d="M160 124 L'+spot(i,R)+'" class="axis"/>').join('')+
+    poly(values,'mine')+poly(goals,'aim')+values.map((v,i)=>{
+      const [x,y]=spot(i,R*(v||0)/5),[a,b]=spot(i,R+18);
+      const t=[labels[i].startsWith('У')?labels[i]:'№ '+labels[i]],anchor=a<146?'end':a>174?'start':'middle';
+      return '<g><circle cx="'+x+'" cy="'+y+'" r="4" class="handle"/>'+
+      '<text x="'+a+'" y="'+(b+4-(t.length-1)*6)+'" text-anchor="'+anchor+'">'+
+      t.map((word,j)=>'<tspan x="'+a+'" dy="'+(j?12:0)+'">'+word+'</tspan>').join('')+'</text></g>'
+    }).join('')+'</svg>'
+}
+function legend(){
+  return '<div class="legend"><span>Твой уровень</span><span>Цель</span></div>'
+}
+
+const grades = [
+ ['8 класс','ОГЭ'], ['9 класс','ОГЭ'],
+ ['10 класс','ЕГЭ'], ['11 класс','ЕГЭ']
+]
+const palette=['#d9f8ed','#fff1c9','#ffe4ef','#eae5ff','#e1f3ff']
+const subjects = [
+ ['Математика','x²'],
+ ['Русский язык','Я'],
+ ['Обществознание','§'],
+ ['Физика','F'],
+ ['Информатика','01'],
+ ['Биология','ДНК'],
+ ['История','XV'],
+ ['Английский язык','Aa'],
+ ['Химия','H₂'],
+ ['Литература','Аа'],
+ ['География','N']
+]
+const timeAnswers=[['До 2 часов','Хватит на короткие занятия'],['2–4 часа','Несколько занятий в неделю'],['4–6 часов','Есть время на практику'],['Больше 6 часов','Готовлюсь интенсивно']]
+const prepAnswers=[['Пока нет','Только начинаю'],['Самостоятельно','По видео, книгам или тестам'],['С репетитором','Занимаюсь индивидуально'],['На курсах','В школе или онлайн']]
+const stressAnswers=[['Спокойно','Знаю, чего ожидать'],['Немного волнуюсь','Но это не мешает заниматься'],['Часто переживаю','Бывает трудно сосредоточиться'],['Очень тревожно','Из-за этого откладываю занятия']]
+const goalsOge=[['Оценка 3','Сдать экзамен'],['Оценка 4','Уверенно решить основные задания'],['Оценка 5','Разобраться и со сложными заданиями']]
+const goalsEge=[['60 баллов','Освоить основное'],['75 баллов','Закрепить типовые задания'],['85 баллов','Научиться решать сложные задачи'],['95+ баллов','Свести ошибки к минимуму']]
+const goalLevels=[2.5,3.5,4,5]
+const fresh=()=>({step:0,grade:null,subject:null,goal:null,scores:Array(skillCount).fill(null),hours:null,prep:null,stress:null,panel:0,mapOnly:false})
+const keys=['grade','subject','goal','scores','hours','prep','stress']
+const oge=()=>s.grade<2
+const exam=()=>oge()?'ОГЭ':'ЕГЭ'
+const goals=()=>oge()?goalsOge:goalsEge
+const target=()=>Array(skillCount).fill(goalLevels[oge()?[0,1,3][s.goal]:s.goal])
+const urlParts=["matematika","russkiy-yazyk","obschestvoznanie","fizika","informatika","biologiya","istoriya","angliyskiy-yazyk","himiya","literatura","geografiya"]
+function courseUrl(){
+ const base='https://foxford.ru/'+(oge()?'oge/':'ege/')+urlParts[s.subject]
+ const exact=s.grade===1||(s.grade===2&&[0,1,5].includes(s.subject))||(s.grade===3&&[1,2,8].includes(s.subject))
+ if(exact)return base+'-courses/'+(s.grade+8)+'-klass'
+ return base+(s.subject===1?'':'-courses')
+}
+const subject=()=>s.subject===0&&!oge()?'Профильная математика':subjects[s.subject][0]
+const goal=()=>goals()[s.goal][0]
+const pace=['Два занятия по 25 минут','Три занятия по 40 минут','Четыре занятия по часу','Пять занятий по 75 минут']
+const routine=[
+ 'На первом занятии посмотри разбор и повтори решение без подсказок.',
+ 'Сохрани свои материалы. После каждого видео реши три задания без подсказок.',
+ 'Принеси репетитору два задания, где не получилось закончить решение. Между встречами повтори их без подсказок.',
+ 'Сверь план с темами курса. Замени один повторный просмотр урока самостоятельной практикой.'
+]
+const calm=[
+ 'Попробуй решить часть варианта на время и запиши, на чём теряешь минуты.',
+ 'Сначала реши знакомые задания. Потом поставь таймер на один короткий блок.',
+ 'Начни без таймера. Когда знакомые задачи станут даваться легче, добавь ограничение по времени.',
+ 'Начни с одного знакомого задания на 10 минут. Попроси близкого человека или учителя вместе разобрать сложные моменты.'
+]
+function assessment(){
+ const diff=s.scores.map((v,i)=>target()[i]-v)
+ const order=diff.map((_,i)=>i).sort((a,b)=>diff[b]-diff[a]||s.scores[a]-s.scores[b]||a-b)
+ const good=order.filter(i=>diff[i]<=0).reverse()
+ const gaps=order.filter(i=>diff[i]>0)
+ const strong=good.length?good[0]:s.scores.indexOf(Math.max(...s.scores))
+ const focus=gaps.length?gaps[0]:order[0]
+ const extra=gaps.length>1?gaps[1]:order[1]
+ let format,why
+ if(s.stress>=2 && s.prep!==2){
+  format='Курс с поддержкой куратора'
+  why='Чтобы волнение меньше мешало учёбе, разбивай задания на небольшие части и задавай вопросы куратору по ходу занятий.'
+ }else if(s.prep>=2||s.hours===0){
+  format='Тематические занятия в записи'
+  why=s.prep>=2?'У тебя уже есть занятия. Выбирай отдельные уроки по нужным темам, чтобы не дублировать всю программу.':'С твоим расписанием удобнее смотреть уроки частями и сразу применять материал на практике.'
+ }else if(gaps.length>=Math.ceil(skillCount/2)){
+  format='Курс с разбором основ'
+  why='Сразу в нескольких темах есть пробелы. Начни с объяснений преподавателя и переходи к самостоятельным заданиям постепенно.'
+ }else if(!gaps.length||s.goal>=2){
+  format='Практикум по сложным заданиям'
+  why='По твоим ответам полезнее больше практиковаться, разбирать спорные решения и сверять их с критериями.'
+ }else{
+  format='Курс с регулярной практикой'
+  why='Чередуй занятия с преподавателем и самостоятельные варианты, чтобы закрепить темы, в которых пока не хватает уверенности.'
+ }
+ return {format,why,good,gaps,strong,focus,extra}
+}
+
+// Номер в демонстрационном варианте ФИПИ 2027, навык, два ориентира для самооценки.
+// У — устная часть. Тексты ориентиров адаптированы для мини-приложения.
+const bank={
+o0: [
+  ["1–5","Данные из условия","Найти нужный размер в таблице","Рассчитать диаметр колеса по маркировке"],
+  ["6","Вычисления с дробями","Умножить десятичную дробь на целое число","Вычислить произведение двух десятичных дробей"],
+  ["7","Числовая прямая","Прочитать координату отмеченной точки","Найти точку, соответствующую заданному числу"],
+  ["9","Линейные уравнения","Раскрыть скобки в выражении","Собрать слагаемые и найти корень уравнения"],
+  ["10","Вероятность события","Посчитать число всех исходов","Найти вероятность по неполным данным о составе группы"],
+  ["11","Графики функций","Узнать график прямой","Соотнести несколько графиков с их формулами"],
+  ["12","Вычисления по формуле","Подставить известные числа","Выразить неизвестную величину и вычислить её"],
+  ["13","Системы неравенств","Решить одно неравенство","Найти пересечение решений на числовой прямой"],
+  ["14","Геометрическая прогрессия","Определить, во сколько раз меняется масса","Найти массу после нескольких периодов уменьшения"],
+  ["16","Квадрат и окружность","Найти диаметр окружности","Вычислить площадь описанного квадрата по радиусу"]
+],
+e0: [
+  ["1","Планиметрия","Отметить известные углы и стороны","Найти неизвестный элемент фигуры с помощью теорем"],
+  ["2","Действия с векторами","Прочитать координаты вектора","Вычислить скалярное произведение по рисунку"],
+  ["3","Объёмы тел","Записать формулу объёма цилиндра","Найти объём шара, вписанного в цилиндр"],
+  ["5","Сложные события","Найти вероятность одного исхода","Найти вероятность сложного события по нескольким условиям"],
+  ["6","Уравнения","Перейти от логарифма к степени","Найти корень и проверить область допустимых значений"],
+  ["7","Преобразование выражений","Применить одно свойство логарифма","Упростить разность логарифмов и вычислить значение"],
+  ["8","График и производная","Найти участок убывания функции","Определить знак производной в отмеченных точках"],
+  ["10","Задачи на движение","Выразить время через путь и скорость","Составить уравнение по разнице времени в пути"],
+  ["12","Экстремумы функции","Вычислить производную многочлена","Найти точку максимума и проверить смену знака"],
+  ["13","Тригонометрические уравнения","Решить простое уравнение с косинусом","Получить все серии решений и отобрать корни на отрезке"]
+],
+o1: [
+  ["1","Сжатое изложение","Выделить главную мысль записи","Сжать текст, сохранив все микротемы"],
+  ["2","Грамматическая основа","Найти подлежащее и сказуемое","Проверить границы основ в сложном предложении"],
+  ["3","Строение предложения","Отличить простое предложение от сложного","Проверить синтаксические характеристики нескольких предложений"],
+  ["4","Правила пунктуации","Объяснить один знак препинания","Сопоставить правила с примерами из разных предложений"],
+  ["5","Расстановка запятых","Выделить оборот запятыми","Расставить все запятые в сложной конструкции"],
+  ["6","Объяснение орфограмм","Найти орфограмму в слове","Проверить объяснение написания каждого слова"],
+  ["8","Формы слов","Определить лицо и число глагола","Поставить глагол с чередованием в нужную форму"],
+  ["9","Связь в словосочетании","Найти главное слово","Заменить управление согласованием без потери смысла"],
+  ["10","Понимание текста","Найти факт в отрывке","Отличить точный пересказ от искажения смысла"],
+  ["13.3","Сочинение-рассуждение","Сформулировать тезис по теме","Пояснить, как каждый из двух примеров подтверждает тезис"]
+],
+e1: [
+  ["1","Связь предложений","Распознать указательное местоимение","Восстановить пропуск по смыслу соседних предложений"],
+  ["2","Значение слова","Объяснить слово вне контекста","Отобрать подходящие толкования с учётом контекста"],
+  ["3","Стилистика текста","Определить цель автора","Проверить суждения о стиле и языковых средствах"],
+  ["4","Ударения","Поставить ударение в знакомом слове","Найти все нормативные варианты в списке"],
+  ["5","Паронимы","Различить значения двух похожих слов","Выбрать точный пароним для данного контекста"],
+  ["6","Лексическая точность","Заметить повтор смысла","Устранить речевую ошибку без изменения мысли"],
+  ["7","Морфологические нормы","Определить форму слова","Исправить ошибку в образовании формы"],
+  ["8","Грамматические ошибки","Заметить нарушение согласования","Соотнести каждое нарушение с его типом"],
+  ["9","Гласные в корне","Выделить корень и подобрать проверочное слово","Найти ряды с одной пропущенной буквой во всех корнях"],
+  ["27","Комментарий в сочинении","Сформулировать позицию автора","Пояснить два примера и смысловую связь между ними"]
+],
+o2: [
+  ["1","Общественные понятия","Выбрать термины по заданной теме","Раскрыть смысл понятия через существенные признаки"],
+  ["2","Символы государства","Назвать государственные символы","Восстановить термин по описанию в таблице"],
+  ["4","Наука и культура","Привести пример научного знания","Отличить науку от других форм духовной культуры"],
+  ["5","Социализация","Узнать пример общения","Объяснить, как усвоение опыта связано с развитием личности"],
+  ["6","Социальная мобильность","Распознать смену статуса","Различить виды перемещений и проверить два суждения"],
+  ["7","Анализ фотографии","Описать действия людей на снимке","Назвать отражённую ценность и обосновать ответ"],
+  ["8","Семейный бюджет","Выделить обязательные расходы","Обосновать вывод об уровне доходов по условию"],
+  ["10","Функции денег","Узнать оплату покупки","Проверить суждения о разных функциях денег"],
+  ["12","Результаты опроса","Считать значения со столбцов","Сравнить две группы и объяснить сходство и различие"],
+  ["17","Аргументация вывода","Увидеть пользу трудовой династии для семьи","Обосновать выводы о её значении для семьи и общества"]
+],
+e2: [
+  ["2","Общественное развитие","Привести пример изменения в обществе","Оценить суждения о критериях прогресса"],
+  ["3","Статус обучающегося","Распознать учебную ситуацию","Соотнести действия с правами и обязанностями"],
+  ["4","Типы общества","Назвать признак информационной экономики","Выбрать совокупность признаков постиндустриального общества"],
+  ["5","Виды безработицы","Узнать ситуацию потери работы","Различить виды безработицы по их причинам"],
+  ["6","Банковская система","Назвать участника банковской системы","Распределить функции между уровнями системы"],
+  ["7","Типы рынков","Определить, что продают на рынке","Установить вид конкуренции по условиям задачи"],
+  ["8","Этнические общности","Привести пример этнической группы","Проверить суждения об отличительных признаках этноса"],
+  ["9","Анализ диаграммы","Найти долю ответивших в одной группе","Проверить выводы о динамике показателей за несколько лет"],
+  ["10","Политическая система","Назвать её элементы","Распознать функции подсистем в нескольких суждениях"],
+  ["11","Избирательные системы","Назвать принцип участия в выборах","Определить, какие признаки сохраняются после реформы"]
+],
+o3: [
+  ["1","Физические понятия","Назвать физическую величину","Сопоставить величину, единицу и измерительный прибор с примерами"],
+  ["2","Принципы работы приборов","Назвать назначение прибора","Связать его действие с физическим явлением"],
+  ["4","Электризация","Определить знак заряда","Объяснить отклонение струи воды у заряженного тела"],
+  ["5","Выталкивающая сила","Сравнить плотности жидкостей","Предсказать изменение равновесия весов при погружении тел"],
+  ["6","График движения","Считать координату в данный момент","Найти модуль скорости на участке графика"],
+  ["7","Равновесие рычага","Найти плечо силы на рисунке","Рассчитать неизвестную силу из равенства моментов"],
+  ["8","Удельная теплоёмкость","Прочитать изменение температуры по графику","Вычислить удельную теплоёмкость по графику и массе"],
+  ["9","Сила тока","Прочитать показания амперметра","Вычислить ток в ветви по показаниям двух приборов"],
+  ["10","Собирающая линза","Найти фокус по ходу лучей","Вычислить оптическую силу по рисунку"],
+  ["12","Энергия маятника","Указать положение наибольшей скорости","Сравнить изменения двух видов энергии при движении"]
+],
+e3: [
+  ["1","График скорости","Считать скорость в два момента","Вычислить проекцию ускорения с учётом знака"],
+  ["2","Второй закон Ньютона","Связать силу, массу и ускорение","Найти ускорение при одновременном изменении силы и массы"],
+  ["3","Сохранение энергии","Записать формулу потенциальной энергии","Найти высоту подъёма по начальной кинетической энергии"],
+  ["4","Моменты сил","Определить силы, действующие на рычаг","Найти плечо по условию равновесия"],
+  ["5","Обработка измерений","Прочитать таблицу скорости и времени","Проверить выводы о характере движения по данным опыта"],
+  ["6","Плавание тел","Назвать действующие на тело силы","Предсказать изменение глубины погружения и силы тяжести"],
+  ["7","Идеальный газ","Записать уравнение состояния","Сравнить количество вещества при изменении трёх параметров"],
+  ["8","Теплообмен","Определить разность температур","Найти массу остывающего тела по количеству теплоты"],
+  ["11","Постоянный ток","Определить способ соединения резисторов","Предсказать показание вольтметра после его переноса"],
+  ["19","Погрешность измерений","Найти цену деления прибора","Записать напряжение с учётом абсолютной погрешности"]
+],
+o4: [
+  ["1","Объём текста","Перевести биты в байты","Восстановить удалённое слово по изменению объёма текста"],
+  ["2","Декодирование","Найти код одной буквы","Разбить сообщение на кодовые слова и прочитать его"],
+  ["3","Логика","Проверить одно условие для числа","Найти наименьшее число, подходящее под всё высказывание"],
+  ["4","Кратчайший путь","Найти длину дороги в таблице","Сравнить маршруты с пересадками и выбрать кратчайший"],
+  ["5","Команды исполнителя","Применить одну команду","Составить программу с ограничением на число команд"],
+  ["6","Ветвление","Проследить один запуск программы","Подобрать параметр по результатам серии запусков"],
+  ["7","Адрес файла","Различить сервер и имя файла","Собрать адрес из перемешанных частей"],
+  ["8","Поисковые запросы","Распознать логические И и ИЛИ","Вычислить число страниц, найденных по обоим словам"],
+  ["9","Подсчёт путей","Проследить маршрут по стрелкам","Посчитать все пути в ориентированном графе"],
+  ["10","Системы счисления","Перевести число в десятичную систему","Вычислить выражение с числами в разных системах"]
+],
+e4: [
+  ["1","Графы и таблицы","Посчитать число дорог из вершины","Сопоставить вершины с таблицей и определить длины дорог"],
+  ["2","Таблицы истинности","Вычислить значение логической формулы","Определить порядок переменных по фрагменту таблицы"],
+  ["3","Связанные таблицы","Отфильтровать записи по дате","Объединить данные нескольких таблиц и рассчитать итог"],
+  ["4","Условие Фано","Проверить пару кодовых слов","Достроить код и найти минимальную длину сообщения"],
+  ["5","Двоичный алгоритм","Записать число в двоичной системе","Найти минимальное значение по результату преобразования"],
+  ["6","Исполнитель Черепаха","Восстановить одну фигуру по командам","Посчитать точки с целыми координатами в пересечении фигур"],
+  ["7","Кодирование звука","Определить число отсчётов","Рассчитать размер стереозаписи с учётом глубины кодирования"],
+  ["8","Комбинаторика слов","Расположить буквы по алфавиту","Найти номер первого слова, удовлетворяющего всем условиям"],
+  ["9","Электронные таблицы","Проверить условие для одной строки","Посчитать строки с несколькими ограничениями"],
+  ["10","Поиск по документу","Найти фрагмент текста","Посчитать только отдельные слова с учётом условий поиска"]
+],
+o5: [
+  ["1","Свойства живого","Описать, как изменилась клетка","Определить общее свойство живых систем по рисунку"],
+  ["2","Царства живой природы","Узнать знакомый организм","Распределить организмы по царствам"],
+  ["3","Систематика организмов","Различить вид и род","Выстроить таксоны от меньшего к большему"],
+  ["4","Чтение графика","Найти значение показателя в заданный момент","Проверить описания динамики по графику"],
+  ["5","План наблюдения","Назвать первый шаг наблюдения","Восстановить порядок действий для наблюдения за прорастанием"],
+  ["6","Научные приборы","Узнать прибор по фотографии","Определить, что с его помощью исследуют"],
+  ["8","Ткани и органы","Назвать тип ткани","Восстановить связь между тканью и органом по аналогии"],
+  ["10","Строение нефрона","Назвать функцию почек","Восстановить пропущенные термины в описании нефрона"],
+  ["11","Развитие животных","Узнать животное с личиночной стадией","Соотнести разных животных с типами развития"],
+  ["12","Симбиоз в природе","Назвать компоненты лишайника","Оценить утверждения о строении и питании лишайников"]
+],
+e5: [
+  ["1","Научные методы","Назвать основные методы биологии","Восстановить название метода по его применению"],
+  ["2","Физиология нагрузки","Назвать работающие при беге мышцы","Сравнить изменение кровоснабжения мышц и желудка"],
+  ["3","Генетический код","Связать кодон с аминокислотой","Рассчитать длину участка иРНК по фрагменту белка"],
+  ["4","Наследование признака","Записать гаметы одной особи","Вычислить вероятность генотипа при скрещивании"],
+  ["5","Органоиды клетки","Узнать клетку на рисунке","Найти аппарат Гольджи среди обозначенных структур"],
+  ["6","Функции органоидов","Назвать одну функцию органоида","Сопоставить признаки со структурами на схеме"],
+  ["7","Строение белков","Назвать мономер белка","Выбрать термины, описывающие разные уровни структуры"],
+  ["8","Клеточный цикл","Распознать одну стадию деления","Расположить события клеточного цикла по порядку"],
+  ["11","Признаки животных","Отличить паука от насекомого","Выбрать признаки, характерные для паукообразных"],
+  ["12","Систематика растений","Различить название вида и рода","Упорядочить группы от самого высокого ранга до вида"]
+],
+o6: [
+  ["1","События и даты","Узнать дату одного события","Сопоставить все события с датами из списка"],
+  ["2","Хронология","Определить более раннее событие","Выстроить события эпохи Петра I по порядку"],
+  ["3","Исторические термины","Узнать название должности","Восстановить термин по функциям и времени появления"],
+  ["4","Государственные деятели","Назвать современника правителя","Определить участников объединения по историческому контексту"],
+  ["5","Поиск лишнего понятия","Узнать термины одной эпохи","Найти понятие, не подходящее по времени или смыслу"],
+  ["6","Тезисы и факты","Отличить факт от обобщения","Подобрать к каждому тезису подтверждающий факт"],
+  ["7","Историческая статистика","Прочитать значение в таблице","Сопоставить показатели и завершить выводы"],
+  ["8","Датировка по карте","Узнать событие по обозначениям","Установить век события по маршрутам на схеме"],
+  ["10","Карта и источник","Найти географический объект в тексте","Соотнести рассказ историка с номером на схеме"],
+  ["13","Памятники культуры","Узнать памятник по изображению","Выбрать памятники, созданные в заданное полувековье"]
+],
+e6: [
+  ["1","Датировка событий","Назвать век события","Сопоставить события разных эпох с точными датами"],
+  ["2","Синхронизация событий","Упорядочить два события истории России","Соотнести российскую и мировую хронологию"],
+  ["3","Процессы и факты","Назвать событие эпохи","Соотнести несколько фактов с историческими процессами"],
+  ["4","Историческая география","Связать событие с местом","Восстановить пропуски в таблице мест, событий и дат"],
+  ["5","Участники событий","Узнать исторического деятеля","Соотнести участников с событиями разных эпох"],
+  ["6","Анализ источника","Выделить факты из воспоминаний","Проверить суждения по тексту и контексту эпохи"],
+  ["7","История культуры","Узнать произведение по названию","Сопоставить памятники культуры с их характеристиками"],
+  ["12","Проверка суждений о карте","Проследить ход событий по стрелкам","Проверить выводы по карте и знаниям об эпохе"],
+  ["15","Всеобщая история по источнику","Узнать географический ориентир в отрывке","Связать его с полководцем и войной другой эпохи"],
+  ["22","Историческая аргументация","Привести факт в поддержку тезиса","Построить два аргумента по истории России и объяснить связь с тезисом"]
+],
+o7: [
+  ["1–4","Короткие аудиотексты","Уловить тему сообщения","Выбрать точный ответ с учётом деталей записи"],
+  ["5","Смысл высказываний","Выделить ключевые слова говорящего","Соотнести каждое мнение с рубрикой, исключив лишнюю"],
+  ["6–11","Детали интервью","Услышать имя или число","Заполнить таблицу словами из интервью без ошибок"],
+  ["12","Поисковое чтение","Найти ключевое слово в абзаце","Сопоставить вопросы с текстами по смыслу"],
+  ["13–19","Проверка утверждений","Найти подтверждение в тексте","Отличить противоречие от отсутствия информации"],
+  ["20–28","Грамматика в тексте","Определить время действия","Преобразовать слова с учётом контекста рассказа"],
+  ["29–34","Словообразование","Определить нужную часть речи","Образовать подходящее по смыслу однокоренное слово"],
+  ["35","Электронное письмо","Ответить на один вопрос друга","Написать связное письмо с ответами на все вопросы"],
+  ["У1","Чтение вслух","Произнести незнакомые слова","Прочитать текст с правильными паузами и ударениями"],
+  ["У3","Устный монолог","Сказать несколько фраз о школе","Раскрыть все пункты плана в связном монологе"]
+],
+e7: [
+  ["1","Аудирование на общий смысл","Понять тему высказывания","Соотнести позиции говорящих с утверждениями"],
+  ["2","Понимание диалога","Услышать прямое подтверждение","Различить опровержение и отсутствие сведений"],
+  ["3–9","Интервью на слух","Выделить отдельный факт","Выбрать точный ответ при перефразировании мысли"],
+  ["10","Подбор заголовков","Назвать тему отрывка","Подобрать заголовки по основной мысли каждого текста"],
+  ["11","Связность текста","Узнать грамматическое продолжение фразы","Восстановить пропуски по грамматике и логике текста"],
+  ["12–18","Детальное чтение","Найти явно названную причину","Понять вывод автора и выбрать точную интерпретацию"],
+  ["19–24","Грамматические формы","Определить нужное время глагола","Восстановить формы слов в связном тексте"],
+  ["25–29","Словообразование","Выбрать подходящую часть речи","Преобразовать основу с учётом смысла и контекста"],
+  ["38","Письменный проект","Описать показатель из таблицы","Сравнить данные, обозначить проблему и предложить решение"],
+  ["У4","Голосовое сообщение","Описать одну из фотографий","Сравнить снимки и обосновать их выбор для проекта"]
+],
+o8: [
+  ["1","Элемент и простое вещество","Узнать химический знак элемента","Отличить свойства вещества от характеристик атома"],
+  ["2","Модель атома","Посчитать электронные слои на рисунке","Определить период и заряд ядра по модели атома"],
+  ["3","Периодические закономерности","Найти элементы в одном периоде","Упорядочить их по усилению неметаллических свойств"],
+  ["4","Степень окисления","Указать степень окисления кислорода в оксиде","Вычислить степень окисления фосфора в разных веществах"],
+  ["5","Химическая связь","Отличить металл от неметалла","Выбрать вещества с ковалентной неполярной связью"],
+  ["6","Сравнение элементов","Описать строение атома натрия","Выделить свойства натрия, отличающие его от хлора"],
+  ["7","Классы соединений","Узнать оксид по формуле","Выделить кислотный оксид и соль среди разных соединений"],
+  ["9","Продукты реакций","Определить тип взаимодействия","Соотнести исходные вещества с продуктами реакции"],
+  ["11","Окисление и восстановление","Сравнить степени окисления до и после реакции","Отличить окислительно-восстановительные реакции от остальных"],
+  ["13","Диссоциация солей","Назвать ионы, входящие в состав соли","Рассчитать количество каждого иона при полной диссоциации"]
+],
+e8: [
+  ["1","Электронное строение","Записать электронную конфигурацию атома","Сравнить число s-электронов в атомах и ионе натрия"],
+  ["2","Атомные радиусы","Найти элементы одного периода","Расположить их по возрастанию радиуса атома"],
+  ["3","Степени окисления","Определить степень окисления по формуле","Найти элементы со степенями окисления обоих знаков"],
+  ["4","Связь и решётка","Распознать полярную ковалентную связь","Найти вещества с такой связью и ионной решёткой"],
+  ["5","Неорганические вещества","Отличить простое вещество от сложного","Распознать несолеобразующий оксид и слабую кислоту"],
+  ["6","Признаки реакций","Отличить выпадение осадка от выделения газа","Восстановить неизвестные реагенты по наблюдениям"],
+  ["7","Свойства соединений","Определить возможность одной реакции","Выбрать набор, в котором подходят все реагенты"],
+  ["8","Прогноз продуктов","Указать класс продукта реакции","Сопоставить несколько пар исходных веществ с продуктами"],
+  ["10","Классы органических веществ","Найти характерную группу в молекуле","Соотнести вещества с общими формулами классов"],
+  ["11","Межклассовая изомерия","Определить молекулярную формулу","Найти изомеры из разных классов по названиям"]
+],
+o9: [
+  ["1.1","Характер персонажа","Назвать черту героя","Подтвердить вывод примерами из сцены"],
+  ["1.2","Проблематика пьесы","Сформулировать тему эпизода","Показать, как сцена раскрывает проблему всей комедии"],
+  ["2.1","Выбор эпизода","Вспомнить другую сцену с героиней","Обосновать её отношение к образованию по новой сцене"],
+  ["2.2","Художественная деталь","Выделить значимую деталь","Объяснить её роль в создании характера"],
+  ["3.1","Лирический герой","Назвать переживание героя","Подтвердить оттенки настроения примерами из стихотворения"],
+  ["3.2","Звуковые образы","Найти слова, передающие звуки","Объяснить, как поэт создаёт звуковую картину"],
+  ["4","Сравнение стихотворений","Найти общий образ природы","Сопоставить восприятие образа и привести примеры из обоих текстов"],
+  ["5.1","Авторское отношение","Назвать поступок героя","В сочинении раскрыть авторскую оценку через детали текста"],
+  ["5.4","Позиция рассказчика","Указать противоречие в образе персонажа","Сопоставить впечатления рассказчика в разных сценах"],
+  ["5.5","Смысл заглавия","Связать название с местом действия","Обосновать трактовку заглавия в сочинении"]
+],
+e9: [
+  ["1","Литературный приём","Заметить контраст в отрывке","Назвать термин для резкого противопоставления"],
+  ["2","Речь персонажей","Узнать героя по одной реплике","Сопоставить цитаты с персонажами романа"],
+  ["3","Направление и жанр","Указать жанр произведения","Определить литературное направление и жанр по контексту"],
+  ["4.1","Авторская ирония","Найти ироничную деталь","Объяснить проявление иронии с опорой на фрагмент"],
+  ["5","Сопоставление героев","Назвать различие характеров","Подтвердить различие примерами из двух произведений"],
+  ["6","Стихотворный метр и лексика","Расставить ударения в строке","Определить метр и вид устаревшего слова"],
+  ["7","Рифмовка","Найти пары рифмующихся строк","Назвать тип рифмовки по схеме строфы"],
+  ["8","Средства выразительности","Распознать отдельный эпитет","Отобрать все приёмы, присутствующие в стихотворении"],
+  ["9.1","Интерпретация финала","Сформулировать смысл последних строк","Раскрыть смысл призыва с опорой на весь текст"],
+  ["10","Сравнение лирики","Подобрать стихотворение для сравнения","Обосновать сходство или различие примерами из двух стихотворений"]
+],
+o10: [
+  ["1","Горные породы","Назвать известную горную породу","Определить породу магматического происхождения"],
+  ["2","Границы России","Показать на карте соседнюю страну","Восстановить название горной системы на границе"],
+  ["5","Карта погоды","Найти центр высокого давления","Определить город в зоне действия антициклона"],
+  ["6","Прогноз погоды","Найти тёплый фронт на карте","Спрогнозировать потепление с учётом движения фронта"],
+  ["7","Координаты","Различить широту и долготу","Найти столицу республики по двум координатам"],
+  ["8","Возраст горных пород","Определить верхний и нижний слои","Расположить породы по возрасту на разрезе"],
+  ["9","Масштаб карты","Измерить отрезок на карте","Перевести длину в метры и округлить результат"],
+  ["10","Ориентирование","Определить направление на север","Установить положение родника относительно точки"],
+  ["11","Профиль рельефа","Прочитать отметки высот","Выбрать профиль вдоль заданной линии по горизонталям"],
+  ["13","Относительная влажность","Найти содержание водяного пара в условии","Вычислить влажность по фактическому и предельному значениям"]
+]
+}
+const skillCount=bank.o0.length
+const skills=()=>bank[(oge()?'o':'e')+s.subject]
+const topics=()=>skills().map(row=>row[1])
+const labels=()=>skills().map(row=>row[0].replace('У','У-'))
+const endpoints=i=>skills()[i].slice(2)
+const scoreText=v=>String(v).replace('.',',')
+const taskNo=i=>{
+ const no=skills()[i][0]
+ return no.startsWith('У')?'Устная часть № '+no.slice(1):'№ '+no
+}
+const fipiCode=['ma','ru','ob','fi','inf','bi','is','aya','hi','li','gg']
+const sourcePage=()=> 'https://fipi.ru/'+(oge()?'oge':'ege')+'/demoversii-specifikacii-kodifikatory'
+const sourceFile=()=>sourcePage().replace('://fipi.ru','://doc.fipi.ru')+'/2027/'+fipiCode[s.subject]+'_'+(oge()?9:11)+'_2027.zip'
+
+
+function chart(){
+ return `<div>${radar(s.scores,target(),labels())}${legend()}</div>`
+}
+const filled=()=>100*s.scores.filter(v=>v!==null).length/skillCount
+const locateText=()=>s.scores.includes(null)?(s.scores.every(v=>v===null)?'Начать':'К пропуску'):'Завершить'
+function countText(){return `Отмечено ${s.scores.filter(v=>v!==null).length} из ${skillCount}`}
+function levelText(i,value){
+ if(value===null)return 'Пока не выбрано'
+ const [left,right]=endpoints(i)
+ return scoreText(value)+' из 5'+(value===1?' — '+left:value===5?' — '+right:'')
+}
+const reading=value=>value===null?'Без оценки':scoreText(value)+' из 5'
+function skillCard(i){
+  const topic=topics()[i]
+  const [left,right]=endpoints(i)
+  const value=s.scores[i]
+  const at=value??3
+  return `<div class="skill${value!==null?' marked':''}" id="row${i}" style="--at:${(at-1)*25}%">
+   <label for="skill${i}"><small>${taskNo(i)}</small> ${topic}<span aria-hidden="true">${icon('check',16)}</span></label>
+   <div class="reading" id="reading${i}" aria-hidden="true">${reading(value)}</div>
+   <div class="rail">
+    <div class="line" aria-hidden="true"></div>
+    <input type="range" id="skill${i}" data-range="${i}" min="1" max="5" step="0.1" value="${at}" aria-valuetext="${levelText(i,value)}" aria-describedby="low${i} high${i}">
+   </div>
+   <div class="ends">
+    <button type="button" id="low${i}" data-end="${i}" data-val="1">${left}</button>
+    <button type="button" id="high${i}" data-end="${i}" data-val="5">${right}</button>
+   </div>
+  </div>`
+}
+function scoring(){
+ return `<div class="scoreInfo">${badge(subject()+' · '+goal())}<a class="sourceTop" href="${sourcePage()}" target="_blank" rel="noopener">ФИПИ · ${exam()} 2027</a></div>`+
+ heading('Что ты уже умеешь?','Оцени 10 навыков из демоверсии. Нажми на пример или передвинь метку туда, где ещё справляешься без подсказок.')+
+ `<div class="skillStatus"><span id="count" aria-live="polite">${countText()}</span>
+ <div class="meter"><i id="filled" style="width:${filled()}%"></i></div>
+ <button id="locate" data-act="locate">${locateText()}</button></div>
+ <div class="skills">`+topics().map((_,i)=>skillCard(i)).join('')+`</div>`+footer('Завершить оценку')
+}
+function rate(i,value){
+ if((s.step!==3&&editing!==i)||!Number.isInteger(i)||i<0||i>=skillCount||!Number.isFinite(value)||value<1||value>5)return
+ const row=$('row'+i),input=$('skill'+i)
+ $('reading'+i).textContent=reading(value)
+ if(+input.value!==value)input.value=String(value)
+ input.setAttribute('aria-valuetext',levelText(i,value))
+ input.removeAttribute('aria-invalid')
+ row.classList.add('marked')
+ row.classList.remove('missing')
+ row.style.setProperty('--at',(value-1)*25+'%')
+ if(editing===i)return
+ const first=s.scores[i]===null
+ s.scores[i]=value
+ $('count').textContent=countText()
+ $('filled').style.width=filled()+'%'
+ $('locate').textContent=locateText()
+ $('error').textContent='';save()
+ if(first){mini.select();mini.update()}
+}
+function readRange(e){
+ const input=e.target.closest('input[data-range]')
+ if(input)rate(+input.dataset.range,+input.value)
+}
+document.addEventListener('input',readRange)
+document.addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('input[data-range]')){
+  e.preventDefault()
+  readRange(e)
+ }
+})
+
+
+// The inline controls remain available until Telegram accepts the native controls.
+const mini=(()=>{
+ let tg, native=false, last='', swipesLocked=false
+ const root=document.documentElement
+ function can(version){return !!tg?.isVersionAtLeast?.(version)}
+ function attempt(fn){try{fn()}catch{}}
+ function theme(){
+  const light=tg.colorScheme==='light'
+  root.classList.toggle('tg-light',light)
+  const base=light?'#eef3fb':'#0b0b0d'
+  if(can('6.9'))attempt(()=>tg.setHeaderColor(light?'#dbf4fa':'#1b7486'))
+  if(can('6.1'))attempt(()=>tg.setBackgroundColor(base))
+  if(can('7.10'))attempt(()=>tg.setBottomBarColor(base))
+ }
+ function primary(){
+  if(s.step===3){
+   const missing=s.scores.indexOf(null)
+   return {text:missing<0?'Завершить оценку':'К навыку '+(missing+1)+' из '+skillCount,selector:'#locate'}
+  }
+  if(s.bridge)return {text:'Продолжить',selector:'[data-act="continue"]'}
+  if(s.step===7){
+   if(mapOnly())return {text:'Подобрать курс',selector:'[data-act="continue"]'}
+   if(s.panel===2)return {text:'Посмотреть курсы Фоксфорда',selector:'.resultcard a'}
+   return {text:s.panel?'Выбрать курс':'Смотреть план',selector:'.actions [data-panel]'}
+  }
+  return {text:s.step===6?'Получить результат':'Дальше',selector:'[data-act="next"]',disabled:s[keys[s.step]]===null}
+ }
+ function press(){
+  if(!native||$('modal').open)return
+  const action=primary()
+  if(!action.disabled)$('app').querySelector(action.selector)?.click()
+ }
+ function goBack(){
+  if(!native)return
+  if($('modal').open)$('modal').close()
+  else if(s.step>0)back()
+ }
+ function sync(){
+  if(!native)return
+  const modal=$('modal').open, showBack=modal||s.step>0
+  const action=primary()
+  const state=[modal,showBack,action.text,!!action.disabled].join('|')
+  if(state===last)return
+  try{
+   if(showBack)tg.BackButton.show()
+   else tg.BackButton.hide()
+   if(modal)tg.MainButton.hide()
+   else tg.MainButton.setParams({text:action.text,is_visible:true,is_active:!action.disabled,
+    color:action.disabled?'#536479':'#ff791b',text_color:action.disabled?'#ffffff':'#211608'})
+   root.classList.add('tg-controls')
+   last=state
+  }catch{
+   native=false
+   root.classList.remove('tg-controls')
+   attempt(()=>tg.MainButton.hide())
+   attempt(()=>tg.BackButton.hide())
+  }
+ }
+ function update(){
+  if(!tg)return
+  const lock=s.step===3||editing!==null
+  if(lock!==swipesLocked&&can('7.7'))attempt(()=>{
+   if(lock)tg.disableVerticalSwipes()
+   else tg.enableVerticalSwipes()
+   swipesLocked=lock
+  })
+  sync()
+ }
+ function select(){
+  if(can('6.1'))attempt(()=>tg.HapticFeedback.selectionChanged())
+ }
+ function init(){
+  const sdk=window.Telegram?.WebApp
+  if(tg||!sdk||!sdk.platform||sdk.platform==='unknown')return
+  tg=sdk
+  root.classList.add('tg-app')
+  theme()
+  attempt(()=>tg.onEvent('themeChanged',theme))
+  if(can('6.1')&&tg.MainButton&&tg.BackButton)attempt(()=>{
+   tg.BackButton.onClick(goBack)
+   tg.MainButton.onClick(press)
+   native=true
+  })
+  document.addEventListener('click',event=>{
+   const link=event.target.closest('a[href]')
+   if(!link||event.defaultPrevented||!can('6.1')||link.protocol!=='https:')return
+   attempt(()=>{tg.openLink(link.href);event.preventDefault()})
+  },true)
+  update()
+  attempt(()=>tg.ready())
+  attempt(()=>tg.expand())
+ }
+ function start(){
+  if(!root)return
+  document.getElementById('telegram-sdk')?.addEventListener('load',init,{once:true})
+  init()
+ }
+ return {start,update,select}
+})()
+
+
+const $=id=>document.getElementById(id)
+let s=fresh(), editing=null
+const storageKey='fox-course-fipi27-v3'
+try{
+ const saved=JSON.parse(sessionStorage.getItem(storageKey))
+ if(saved&&Number.isInteger(saved.step)&&saved.step>=0&&saved.step<=7&&Array.isArray(saved.scores)&&saved.scores.length===skillCount&&saved.scores.every(x=>x===null||(Number.isFinite(x)&&x>=1&&x<=5))&&['grade','subject','goal','hours','prep','stress','panel'].every((k,i)=>saved[k]===null||(Number.isInteger(saved[k])&&saved[k]>=0&&saved[k]<[4,11,4,4,4,4,3][i])))s=saved
+}catch{}
+function save(){try{sessionStorage.setItem(storageKey,JSON.stringify(s))}catch{}}
+
+$('help').innerHTML=icon('help',34)
+function showModal(kind){
+ const reset=kind==='reset'
+ $('dialogBody').innerHTML=`<button class="light close" data-act="close" aria-label="Закрыть">${icon('close',20)}</button>
+ <h2 id="modalTitle">${reset?'Начать заново?':'Как это работает?'}</h2>`+
+ (reset?'<p>Текущие ответы и план будут удалены.</p><button class="btn" data-act="reset">Начать заново</button><button class="btn light" data-act="close">Отмена</button>':
+ `<p>Выбери класс, предмет и цель. Затем сравни задания по десяти навыкам из демоверсии ФИПИ. Передвинь метку на шкале или нажми на текст задания, чтобы выбрать крайнее положение.</p>
+ <p>На карте синим отмечены твои ответы, зелёным — примерный уровень для выбранной цели. Это ориентир для подготовки. Чтобы изменить оценку, раскрой список навыков под картой и нажми на нужное число.</p>
+ <p>Ещё три вопроса помогут подобрать темп и формат занятий. Ответы сохраняются на время сеанса.</p>
+ <button class="btn" data-act="close">Понятно</button>`)
+ $('modal').showModal()
+ mini.update()
+}
+$('help').onclick=()=>showModal('help')
+$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').close()}
+function editSkill(i){
+ if(s.step!==7||s.panel!==0||!Number.isInteger(i)||i<0||i>=skillCount)return
+ editing=i
+ $('dialogBody').innerHTML=`<h2 id="modalTitle">Изменить оценку</h2>
+ ${skillCard(i)}
+ <div class="actions"><button class="btn light" data-act="close">Отмена</button><button class="btn" data-act="apply">Сохранить</button></div>`
+ $('modal').classList.add('editor')
+ $('modal').showModal()
+ mini.update()
+ $('skill'+i).focus()
+}
+$('modal').onclose=()=>{
+ editing=null
+ $('modal').classList.remove('editor')
+ $('dialogBody').innerHTML=''
+ mini.update()
+}
+function applySkill(){
+ if(editing===null)return
+ const i=editing,value=Number($('skill'+i).value)
+ if(!Number.isFinite(value)||value<1||value>5)return
+ s.scores[i]=value
+ $('modal').close()
+ editing=null
+ render(false)
+ document.querySelector('.breakdown').open=true
+ $('edit'+i).focus({preventScroll:true})
+ $('edit'+i).scrollIntoView({block:'nearest'})
+ $('updated').textContent='Оценка обновлена. '+topics()[i]+' — '+reading(value)+'. На уровне цели — '+assessment().good.length+' из '+skillCount+'.'
+}
+const badge=content=>`<span class="badge">${content}</span>`
+const error='<div class="error" id="error" role="alert"></div>'
+const heading=(title,sub='')=>`<h1 tabindex="-1">${title}</h1>${sub?`<p>${sub}</p>`:''}`
+function footer(label='Дальше',back=s.step>0){
+ return error+`<div class="actions">${back?'<button class="btn light back" data-act="back">Назад</button>':''}<button class="btn primary" data-act="next">${label}</button></div>`
+}
+
+function grid(items,key,cls=''){
+ const paper=key==='grade'||key==='subject'
+ return `<div class="grid ${cls} ${paper?'sheets':'options'}" role="group" aria-label="Варианты ответа">`+items.map(([title,label],i)=>{
+  const on=s[key]===i
+  return `<button class="choice${on?' selected':''}" data-choice="${i}" aria-pressed="${on}">
+   ${key==='subject'?`<span class="art">${doodle(subjectInk[i],i)}</span>`:''}
+   <span class="name"><b>${title}</b>${label?`<small>${label}</small>`:''}</span>
+   <span class="radio">${icon('check',16)}</span>
+  </button>`
+ }).join('')+'</div>'
+}
+
+function pick(i){
+ const key=keys[s.step]
+ if(s[key]!==i){
+  if(s.step===0 && oge()!==(i<2)){s.goal=null;s.scores=fresh().scores;if(s.subject===10)s.subject=null}
+  if(s.step===1){s.scores=fresh().scores}
+  s[key]=i
+  mini.select()
+ }
+ document.querySelectorAll('[data-choice]').forEach(el=>{
+  const on=Number(el.dataset.choice)===i
+  el.classList.toggle('selected',on);el.setAttribute('aria-pressed',on)
+ })
+ $('error').textContent=''
+ save()
+ mini.update()
+}
+function preliminary(){
+ const a=assessment()
+ return `<div class="hero interim"><div class="art">${doodle('done',3)}</div><div>${heading(a.gaps.length?'Карта навыков готова!':'Все темы на уровне цели!',a.gaps.length?`Начни с темы «${topics()[a.focus]}». Здесь больше всего возможностей для роста.`:'Сохрани темп и проверь себя на пробном варианте.')}</div></div>
+ <div class="content">${headingSmall('Ещё 3 вопроса для подбора курса','Расскажи о своём расписании, занятиях и волнении перед экзаменом. Так мы подберём подходящий формат подготовки.')}
+ <div class="actions"><button class="btn light back" data-act="back">Назад</button><button class="btn" data-act="continue">Продолжить</button></div>
+ <button class="reset" data-act="short">Посмотреть карту без подбора курса</button></div>`
+}
+function headingSmall(t,p){return `<h2>${t}</h2><p>${p}</p>`}
+
+function breakdown(){
+ return `<details class="breakdown"><summary>Все ${skillCount} навыков по заданиям</summary>
+ <p class="tableHelp" id="updated" role="status">Нажми на свою оценку, чтобы изменить её.</p>
+ <table><thead><tr><th>Задание</th><th>Навык</th><th>Ты</th><th>Цель</th></tr></thead>
+ <tbody>${topics().map((t,i)=>`<tr><td>${taskNo(i)}</td><th scope="row">${t}</th><td class="${s.scores[i]>=target()[i]?'met':'practice'}"><button class="editScore" id="edit${i}" data-edit="${i}" aria-label="Изменить оценку по теме «${t}», ${reading(s.scores[i])}">${scoreText(s.scores[i])}</button></td><td>${scoreText(target()[i])}</td></tr>`).join('')}</tbody></table></details>`
+}
+function feedback(a){
+ const name=i=>`«${topics()[i]}» (${taskNo(i)})`
+ const strengths=!a.good.length&&new Set(s.scores).size===1?`Все навыки ты оцениваешь одинаково — на ${scoreText(s.scores[0])} из 5. Реши один вариант, чтобы проверить себя.`:a.good.length?`На уровне цели — ${a.good.slice(0,2).map(name).join(' и ')}${a.good.length>2?'. Остальные результаты есть в списке навыков':''}.`:`Лучший результат у тебя по теме ${name(a.strong)} — ${scoreText(s.scores[a.strong])} из 5.`
+ const next=a.gaps.length?`Начни с темы ${name(a.focus)}. Твоя оценка — ${scoreText(s.scores[a.focus])} из 5, ориентир — ${scoreText(target()[a.focus])} из 5.${a.gaps.length>1?' Затем переходи к теме '+name(a.extra)+'.':''}`:'Реши целый вариант без подсказок. Сверь решения с критериями и вернись к заданиям, на которых потеряешь баллы.'
+ return `<div class="summary"><div><small>Твоя цель</small><b>${goal()}</b></div><div><small>На уровне цели</small><b>${a.good.length} из ${skillCount}</b></div></div>
+ <div class="map">${chart()}<div><h3>${a.good.length?'Сильные стороны':'На что опереться'}</h3><p>${strengths}</p><br><h3>${a.gaps.length?'Что подтянуть':'Как закрепить результат'}</h3><p>${next}</p></div></div>
+ ${breakdown()}
+ <div class="hint"><span class="miniArt">${doodle('medal',1)}</span><p>На карте указаны номера заданий. Это самооценка по шкале от 1 до 5. Проверь свой результат на пробном варианте ${exam()}.</p></div>`
+}
+
+function pathway(a){
+ const focus=topics()[a.focus], extra=topics()[a.extra]
+ return headingSmall('План на первую неделю',pace[s.hours]+'. '+(s.grade%2?'Используй задания из пробного варианта.':'Начни со знакомых тем школьной программы.'))+
+ `<ol class="plan"><li><h3>${a.gaps.length?'Разбери тему':'Проверь тему'} «${focus}»</h3><p>Открой демоверсию ${exam()} 2027. Ориентир — ${taskNo(a.focus)}. Твоя задача — ${endpoints(a.focus)[1][0].toLowerCase()+endpoints(a.focus)[1].slice(1)}. ${routine[s.prep]}</p></li>
+ <li><h3>Потренируйся на заданиях</h3><p>Реши ${['3 задания','5 заданий','8 заданий','10 заданий'][s.hours]} по теме «${focus}». ${a.gaps.length===1?'Повтори самый трудный пример через день.':`Затем добавь задания по теме «${extra}» (${taskNo(a.extra)}).`}</p></li>
+ <li><h3>Проверь себя</h3><p>${calm[s.stress]} Отметь ошибки и запланируй их повторение через неделю.</p></li></ol>`
+}
+function recommend(a){
+ return `<div class="resultcard">${badge(exam()+' · '+subject())}<h2>${a.format}</h2><p>${a.why}</p><a class="btn" href="${courseUrl()}" rel="noopener noreferrer" target="_blank">Посмотреть курсы Фоксфорда</a></div>
+ <div class="hint"><span class="miniArt">${doodle('books',2)}</span><div><h3>Как выбрать программу</h3><p>Проверь, что курс рассчитан на ${grades[s.grade][0].toLowerCase()} и в программе есть тема «${topics()[a.focus]}». Сверь расписание со своим планом — ${timeAnswers[s.hours][0].toLowerCase()} в неделю.</p></div></div>`
+}
+const mapOnly=()=>s.mapOnly===true||s.stress===null||s.hours===null||s.prep===null
+function result(){
+ const a=assessment(),short=mapOnly()
+ const part=short?0:s.panel
+ return badge(grades[s.grade][0]+' · '+exam()+' · '+subject())+heading(short?'Твоя карта навыков':'Твой план подготовки')+
+ (short?'':`<div class="tabs" role="group" aria-label="Разделы результата">${['Навыки','План','Курс'].map((x,i)=>`<button data-panel="${i}" aria-pressed="${i===part}">${icon(['skills','plan','study'][i],22)}${x}</button>`).join('')}</div>`)+
+ [()=>feedback(a),()=>pathway(a),()=>recommend(a)][part]()+
+ `<div class="actions"><button class="btn light back" data-act="back">Назад</button>`+
+ (short?'<button class="btn" data-act="continue">Подобрать курс</button>':part<2?`<button class="btn" data-panel="${part+1}">${part?'Выбрать курс':'Смотреть план'}</button>`:'')+
+ `</div>${short?'<button class="reset" data-act="download">Скачать оценки и советы (.txt)</button>':''}<button class="reset" data-act="restart">${icon('redo',18)} Пройти заново</button>`
+}
+function screen(){
+ switch(s.step){
+ case 0:return `<div class="hero"><div>${heading('В каком ты классе?','Подберём курс подготовки к ОГЭ или ЕГЭ под твои цели и расписание.')}</div></div><div class="content">${grid(grades,'grade','grades')+footer()}</div>`
+ case 1:return badge(grades[s.grade][0]+' · '+exam())+heading('Какой предмет сдаёшь?','Выбери один предмет для диагностики.')+grid(subjects.slice(0,oge()?11:10).map(([t],i)=>[i===0&&!oge()?'Математика (профиль)':t]),'subject','subjects')+footer()
+ case 2:return badge(exam()+' · '+subject())+heading(oge()?'На какую оценку хочешь сдать?':'Сколько баллов хочешь набрать?','По твоей цели определим, на какие темы обратить внимание.')+grid(goals(),'goal')+footer()
+ case 3:return scoring()
+ case 4:return s.bridge?preliminary():heading('Сколько времени у тебя есть?','Сколько часов в неделю можешь выделить на этот предмет помимо школы?')+grid(timeAnswers,'hours')+footer()
+ case 5:return heading('Уже готовишься к экзамену?','Выбери основной способ подготовки помимо школьных уроков.')+grid(prepAnswers,'prep')+footer()
+ case 6:return heading('Как ты себя чувствуешь перед экзаменом?','Учтём это при выборе нагрузки и поддержки.')+grid(stressAnswers,'stress')+footer('Получить результат')
+ case 7:return result()
+ }
+}
+function render(focus=true){
+ const done=s.step===7, current=s.bridge?4:Math.min(s.step+1,7)
+ $('progress').innerHTML=`<div class="steptext"><span>${done?'Результат':s.bridge?'Карта навыков':`Шаг ${current} из 7`}</span><span class="inline">${done?icon('check',18)+' Готово':icon('clock',18)+(current<=3?'Около 5 минут':s.bridge||current>=5?'Меньше минуты':'Около 3 минут')}</span></div>
+ <div class="progress" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="7" aria-valuenow="${current}">${keys.map((_,i)=>`<i class="${i<current?'on':''}"></i>`).join('')}</div>`
+ $('app').innerHTML='<div class="appear step-'+s.step+'">'+(s.step===0||s.bridge?screen():'<div class="content">'+screen()+'</div>')+'</div>'
+ if(focus){window.scrollTo(0,0);document.querySelector('h1')?.focus({preventScroll:true})}
+ save()
+ mini.update()
+}
+function next(){
+ const lost=s.scores.indexOf(null)
+ if(s.step===3&&lost!==-1){
+  $('error').textContent='Оцени все навыки. Осталось отметить — '+s.scores.filter(x=>x===null).length+'.'
+  $('row'+lost).classList.add('missing')
+  $('skill'+lost).setAttribute('aria-invalid','true')
+  $('skill'+lost).focus({preventScroll:true});$('row'+lost).scrollIntoView({block:'center'});return
+ }
+ if(s[keys[s.step]]===null){$('error').textContent='Сначала выбери вариант ответа.';return}
+ s.bridge=s.step===3;s.step++;s.panel=0;render()
+}
+function back(){
+ if(s.step===7&&s.panel>0)s.panel--
+ else if(s.step===7&&mapOnly())s.step=3
+ else if(s.step===4&&!s.bridge)s.bridge=true
+ else{s.bridge=false;s.step=Math.max(0,s.step-1)}
+ render()
+}
+function download(){
+ if(s.step!==7||!mapOnly())return
+ const a=assessment()
+ const content=document.createElement('div')
+ content.innerHTML=feedback(a)
+ content.querySelectorAll('svg,.legend,a,.breakdown').forEach(el=>el.remove())
+ const plain=Array.from(content.querySelectorAll('h2,h3,p')).map(el=>(el.tagName==='H2'||el.tagName==='H3'?'\n':'')+el.textContent).join('\n')
+ const file=new Blob(['\ufeff',exam()+' · '+subject()+' · '+grades[s.grade][0]+' · '+goal()+'\n\n',...topics().map((t,i)=>taskNo(i)+' · '+t+': '+scoreText(s.scores[i])+'/5, цель '+scoreText(target()[i])+'/5\n'),'\n',plain,'\n\nЦелевые уровни — ориентиры для самооценки.\nМатериалы ФИПИ 2027 (ZIP)\n',sourceFile()],{type:'text/plain;charset=utf-8'})
+ const link=document.createElement('a');link.href=URL.createObjectURL(file);link.download='Карта-навыков-'+exam()+'-'+subject()+'.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+document.addEventListener('click',event=>{
+ const el=event.target.closest('button,input[data-range]')
+ if(!el)return
+ const d=el.dataset
+ if(d.choice!==undefined)return pick(+d.choice)
+ if(d.range!==undefined)return readRange(event)
+ if(d.edit!==undefined)return editSkill(Number(d.edit))
+ if(d.end!==undefined)return rate(+d.end,+d.val)
+ if(d.panel!==undefined){s.panel=+d.panel;render();return}
+ switch(d.act){
+ case 'next':next();break
+ case 'locate':{
+  const missing=s.scores.indexOf(null)
+  if(missing===-1){next();break}
+  $('skill'+missing).focus({preventScroll:true})
+  $('row'+missing).scrollIntoView({block:'center'})
+  break
+ }
+ case 'back':back();break
+ case 'apply':applySkill();break
+ case 'continue':s.mapOnly=false;s.bridge=false;s.step=4;render();break
+ case 'short':s.bridge=false;s.step=7;s.mapOnly=true;s.panel=0;render();break
+ case 'restart':showModal('reset');break
+ case 'reset':$('modal').close();s=fresh();render();break
+ case 'close':$('modal').close();break
+ case 'download':download();break
+ }
+})
+try{render(false)}catch{ s=fresh();render(false) }
+mini.start()
+
+
+})()
+</script>
+</body></html>
