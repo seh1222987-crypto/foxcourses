@@ -408,6 +408,78 @@ h1,h2,h3,.name,.badge,.hint p,.plan p,.summary b,.btn{overflow-wrap:anywhere;hyp
 .tg-light .step-1 .actions{background:linear-gradient(transparent,var(--page) 28%)}
 .tg-light .map,.tg-light .hint,.tg-light .interim,.tg-light .skill,.tg-light .resultcard{box-shadow:0 2px 10px #1437730b}
 .tg-light .skill.missing{box-shadow:inset 0 0 0 3px var(--orange)}
+.exactLine{display:flex;align-items:center;gap:9px;margin:16px 0;font-size:15px}
+.exactLine input{width:78px;min-height:44px;padding:10px 8px;margin-left:auto;font:inherit;font-size:17px;text-align:center;background:#fff;border:1px solid #b2c5e0;color:var(--ink);border-radius:12px}
+.exactLine input::placeholder{color:#6c788b}
+.step-7 .content>h2{margin:18px 0 12px}
+.paperBlock,.priorityList li{background:var(--paper);color:var(--ink);padding:20px;border-radius:18px;box-shadow:0 2px 6px #03112b13;overflow-wrap:anywhere}
+.paperBlock{margin-block:16px}
+.paperBlock p,.priorityList p{color:#34415b;line-height:1.43}
+.paperBlock p+p,.coach p,.priorityList p{margin-top:7px}
+.priorityList,.loadKey ul,.weekTopics ul{list-style:none;padding:0}
+.priorityList,.compareList{display:grid;gap:12px;margin:17px 0}
+.priorityList li{padding-block:16px}
+.topicTop,.author,.loadKey li,.weekTopics li{display:flex;align-items:center;gap:9px}
+.topicTop{justify-content:space-between;font-size:14px;font-weight:650;margin-bottom:10px;color:var(--blue)}
+.topicTop span:first-child{display:inline-block;border:1px solid #a1b6da;padding:3px 10px;border-radius:24px;background:#f1f6ff}
+.priorityList h3{font-size:18px}
+.loadCard h2{font-size:clamp(19px,5vw,24px)}
+.contextLine{font-size:14px;font-weight:600}
+.loadBody{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:18px;margin-block:20px}
+.wheel{width:100%;max-width:205px;position:relative;margin:auto}
+.wheel svg{width:100%;height:auto}
+.wheel div{position:absolute;inset:20%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.wheel strong{font-family:var(--bold);font-weight:900;font-size:clamp(21px,6.5vw,29px);line-height:1.2;letter-spacing:-.04em;white-space:nowrap}
+.wheel span{font-size:13px;color:#37445b;margin-top:4px}
+.loadKey ul{margin:10px 0 0}
+.loadKey p{font-size:14px;font-weight:650}
+.loadKey li{gap:8px;padding-block:7px;font-size:15px;line-height:1.3}
+.loadKey li+li{border-top:1px solid #183f761a}
+.loadKey li b{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.loadKey i{width:12px;height:12px;border-radius:100%;flex:none}
+.loadAdvice{border-top:1px solid #183f7626;padding-top:14px}
+.author{gap:12px;color:var(--blue);font-size:17px;margin-bottom:11px}
+.stamp{width:50px}
+.stamp svg{width:100%}
+.portrait{display:grid;place-items:center;position:relative;width:48px;height:48px;overflow:hidden;border-radius:50%;background:#d6e5ff;font-size:21px;font-weight:800}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 6%;background:#dae8ff}
+.coach p{color:#202b40}
+.weekTopics{padding-block:5px}
+.weekTopics li{align-items:flex-start;margin-block:12px;font-weight:650;color:#93efdb;line-height:1.3}
+.weekTopics li svg{margin-top:1px;stroke-width:8}
+.tg-light .weekTopics li{color:#006956}
+.weekTopics ul{margin:14px 0}
+.weekTopics p,.shared,.checkoutInfo{margin-top:12px}
+.textBtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 0;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.paperBlock .textBtn,.tg-light .textBtn{color:var(--blue)}
+.eyeline{display:inline-block;background:#e6efff;color:#103fa8;border-radius:20px;padding:4px 11px;font-size:14px;font-weight:700;margin-bottom:10px}
+.selectedOffer h3,.compareList h3{font-size:22px;color:#0f358a}
+.compareList .paperBlock{margin:0}
+.compareList .picked{box-shadow:inset 0 0 0 3px var(--orange)}
+.compareList .btn{width:100%;margin-top:16px}
+.secondaryLinks{display:flex;flex-direction:column;align-items:center;margin-top:11px;text-align:center}
+.tg-controls .secondaryLinks{margin:16px 0 5px}
+#draft{user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
+#copyState{display:block;font-size:14px;color:#124b75}
+.step-7 .actions .btn{line-height:1.22}
+.supportChoices .radio{width:17px;height:17px}
+@media(max-width:580px){
+ .loadBody{grid-template-columns:minmax(0,1fr);gap:12px;margin-block:14px}
+ .loadKey p{text-align:center}
+ .paperBlock,.priorityList li{padding:17px 16px;border-radius:15px}
+ .wheel{max-width:205px}
+ .loadKey li{font-size:15px}
+ .loadAdvice,.loadAdvice+p{font-size:15px}
+ .step-7 .actions .btn{font-size:16px;padding:13px 10px}
+ .step-7 .actions .btn.back:not(:only-child){flex-basis:25%}
+ .weekTopics h3,.priorityList h3{font-size:18px}
+}
+@media(max-width:360px){
+ .loadKey li{font-size:14px;gap:6px}
+ .loadKey i{width:10px;height:10px}
+ .step-7 .actions{flex-direction:column-reverse;align-items:stretch}
+ .step-7 .actions .btn.back{flex-basis:auto}
+}
 
 </style>
 </head>
@@ -526,7 +598,7 @@ const stressAnswers=[['Спокойно','Знаю, чего ожидать'],['
 const goalsOge=[['Оценка 3','Сдать экзамен'],['Оценка 4','Уверенно решить основные задания'],['Оценка 5','Разобраться и со сложными заданиями']]
 const goalsEge=[['60 баллов','Освоить основное'],['75 баллов','Закрепить типовые задания'],['85 баллов','Научиться решать сложные задачи'],['95+ баллов','Свести ошибки к минимуму']]
 const goalLevels=[2.5,3.5,4,5]
-const fresh=()=>({step:0,grade:null,subject:null,goal:null,scores:Array(skillCount).fill(null),hours:null,prep:null,stress:null,panel:0,mapOnly:false})
+const fresh=()=>({step:0,grade:null,subject:null,goal:null,scores:Array(skillCount).fill(null),hours:null,prep:null,stress:null,panel:0,mapOnly:false,view:"week",tariff:null,preference:null,exact:null})
 const keys=['grade','subject','goal','scores','hours','prep','stress']
 const oge=()=>s.grade<2
 const exam=()=>oge()?'ОГЭ':'ЕГЭ'
@@ -541,13 +613,6 @@ function courseUrl(){
 }
 const subject=()=>s.subject===0&&!oge()?'Профильная математика':subjects[s.subject][0]
 const goal=()=>goals()[s.goal][0]
-const pace=['Два занятия по 25 минут','Три занятия по 40 минут','Четыре занятия по часу','Пять занятий по 75 минут']
-const routine=[
- 'На первом занятии посмотри разбор и повтори решение без подсказок.',
- 'Сохрани свои материалы. После каждого видео реши три задания без подсказок.',
- 'Принеси репетитору два задания, где не получилось закончить решение. Между встречами повтори их без подсказок.',
- 'Сверь план с темами курса. Замени один повторный просмотр урока самостоятельной практикой.'
-]
 const calm=[
  'Попробуй решить часть варианта на время и запиши, на чём теряешь минуты.',
  'Сначала реши знакомые задания. Потом поставь таймер на один короткий блок.',
@@ -562,24 +627,8 @@ function assessment(){
  const strong=good.length?good[0]:s.scores.indexOf(Math.max(...s.scores))
  const focus=gaps.length?gaps[0]:order[0]
  const extra=gaps.length>1?gaps[1]:order[1]
- let format,why
- if(s.stress>=2 && s.prep!==2){
-  format='Курс с поддержкой куратора'
-  why='Чтобы волнение меньше мешало учёбе, разбивай задания на небольшие части и задавай вопросы куратору по ходу занятий.'
- }else if(s.prep>=2||s.hours===0){
-  format='Тематические занятия в записи'
-  why=s.prep>=2?'У тебя уже есть занятия. Выбирай отдельные уроки по нужным темам, чтобы не дублировать всю программу.':'С твоим расписанием удобнее смотреть уроки частями и сразу применять материал на практике.'
- }else if(gaps.length>=Math.ceil(skillCount/2)){
-  format='Курс с разбором основ'
-  why='Сразу в нескольких темах есть пробелы. Начни с объяснений преподавателя и переходи к самостоятельным заданиям постепенно.'
- }else if(!gaps.length||s.goal>=2){
-  format='Практикум по сложным заданиям'
-  why='По твоим ответам полезнее больше практиковаться, разбирать спорные решения и сверять их с критериями.'
- }else{
-  format='Курс с регулярной практикой'
-  why='Чередуй занятия с преподавателем и самостоятельные варианты, чтобы закрепить темы, в которых пока не хватает уверенности.'
- }
- return {format,why,good,gaps,strong,focus,extra}
+ const priorities=(gaps.length?gaps:order).slice(0,3)
+ return {good,gaps,strong,focus,extra,priorities}
 }
 
 // Номер в демонстрационном варианте ФИПИ 2027, навык, два ориентира для самооценки.
@@ -911,6 +960,7 @@ function rate(i,value){
  if(first){mini.select();mini.update()}
 }
 function readRange(e){
+ if(e.target.id==='exactHours'){updateHours(e.target);return}
  const input=e.target.closest('input[data-range]')
  if(input)rate(+input.dataset.range,+input.value)
 }
@@ -922,6 +972,161 @@ document.addEventListener('keydown',e=>{
  }
 })
 
+
+// Subject-specific data is kept separate from the self-assessment.
+// The published curriculum for 17228 is the source until the detailed КТП arrives.
+const courseIndex={
+ '11:1':{
+  url:'https://foxford.ru/courses/17228/landing',
+  teacher:'Даша Ильичёва',
+  avatar:'https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2205/7562b75705adb5d4.png',
+  matched:{'1':'Связь предложений в тексте','2':'Значение слова в контексте','3':'Стиль текста','4':'Ударения','5':'Паронимы','6':'Точность выбора слов','7':'Формы слов','8':'Грамматические ошибки в предложениях','9':'Гласные в корне слова','27':'Комментарий к позиции автора в сочинении'},
+  self:'Занятия в записи, автоматическая проверка заданий и общий чат с учениками.',
+  guided:'Эфиры с чатом и записи, личный чат с куратором и ручная проверка заданий второй части.',
+  common:'В обоих тарифах есть записи, домашние задания, тренажёры и пробники.',
+  demo:true,
+  checkout:{}
+ }
+}
+const offer=()=>courseIndex[`${8+s.grade}:${s.subject}`]
+const chosen=()=>['self','guided'].includes(s.tariff)?s.tariff:null
+const preferred=()=>['self','guided'].includes(s.preference)?s.preference:null
+const modeName=k=>k==='guided'?'С поддержкой':'Самостоятельный'
+const onCourse=()=>s.step===7&&!mapOnly()&&s.panel===2
+const currentView=()=>onCourse()&&['tariffs','compare','message'].includes(s.view)?s.view:'week'
+const focusTopics=a=>a.priorities.map(i=>topics()[i])
+const duration=m=>[Math.floor(m/60)?Math.floor(m/60)+' ч':'',m%60?m%60+' мин':''].filter(Boolean).join(' ')
+const exactHours=()=>Number.isFinite(s.exact)&&s.exact>=0.5&&s.exact<=168?s.exact:null
+function invitation(n){
+ if(!Number.isInteger(n)||n<=0)return 'это время'
+ const d=n%10,h=n%100
+ if(h>=11&&h<=14)return `эти ${n} часов`
+ return d===1?`этот ${n} час`:`эти ${n} ${d>=2&&d<=4?'часа':'часов'}`
+}
+function allocation(){
+ const n=exactHours(), minutes=n!==null?Math.round(n*60):[90,180,300,420][s.hours]||180
+ const label=n!==null?scoreText(n)+' ч':['до 2 ч','2–4 ч','4–6 ч','> 6 ч'][s.hours]||'Не указано'
+ // The ranges are user answers. Minutes are an explicitly marked example.
+ const weights=([[8,10,4,2],[5,12,5,2],[6,12,4,2],[5,11,6,2]][s.prep]||[6,12,4,2]).slice()
+ if(s.stress>=2&&s.prep!==2){weights[1]--;weights[3]++}
+ const parts=weights.map(w=>minutes*w/24)
+ const mins=parts.map(Math.floor)
+ const order=parts.map((p,i)=>i).sort((i,j)=>(parts[j]-mins[j])-(parts[i]-mins[i]))
+ const left=minutes-mins.reduce((a,b)=>a+b,0)
+ for(const i of order.slice(0,left))mins[i]++
+ return {minutes,mins,label,n}
+}
+function workload(a){
+ const {minutes,mins,label,n}=allocation()
+ const kinds=['Теория','Практика','Разбор ошибок','Работа с волнением']
+ const colors=['#184bb7','#008874','#eb6600','#a84686']
+ let start=0
+ const arcs=mins.map((m,i)=>{
+  const arc=`<circle cx="60" cy="60" r="49" pathLength="${minutes}" stroke="${colors[i]}" stroke-dasharray="${m} ${minutes-m}" stroke-dashoffset="${-start}"/>`
+  start+=m
+  return arc
+ }).join('')
+ const focus=topics()[a.focus]
+ const note=[
+  `Начни с короткого разбора по теме «${focus}». Затем закрой конспект и попробуй выполнить задание самостоятельно.`,
+  `По теме «${focus}» сначала реши задание без подсказок. Посмотри разбор только того шага, на котором возникла трудность.`,
+  `Занятия с репетитором входят в общее время. Если теорию уже разобрали вместе, между встречами потренируйся на заданиях по теме «${focus}».`,
+  `Учти в этом времени занятия на курсах. Если тему «${focus}» уже прошли, замени повторный просмотр самостоятельной практикой.`
+ ][s.prep]
+ return `<section class="paperBlock loadCard"><h2>Как распределить время</h2>
+ <p class="contextLine">${subject()} · ${s.prep===0?'Начинаю подготовку':prepAnswers[s.prep][0]}</p>
+ <div class="loadBody"><div class="wheel" aria-hidden="true">
+ <svg viewBox="0 0 120 120" fill="none" stroke-width="15"><g transform="rotate(-90 60 60)">${arcs}</g></svg>
+ <div><strong>${label}</strong><span>в неделю</span></div></div>
+ <div class="loadKey"><p>${n===null?'Пример на '+duration(minutes):'Рекомендация на неделю'}</p>
+ <ul>${mins.map((m,i)=>`<li><i style="background:${colors[i]}"></i><span>${kinds[i]}</span><b>${duration(m)}</b></li>`).join('')}</ul></div></div>
+ <p class="loadAdvice">${note}</p><p>${calm[s.stress]}</p></section>`
+}
+function coach(words){
+ const c=offer()
+ return `<section class="paperBlock coach"><div class="author">${c?.avatar?`<span class="portrait" aria-hidden="true">${c.teacher[0]}<img src="${c.avatar}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span>`:`<span class="stamp">${doodle('books',2)}</span>`}<strong>${c?.teacher||'Фоксфорд'}</strong></div><p>${words}</p></section>`
+}
+function pathway(a){
+ const themes=a.priorities.map((i,j)=>{
+  const task=endpoints(i)[1]
+  return `<li><div class="topicTop"><span>${taskNo(i)}</span><span>${scoreText(s.scores[i])} из 5</span></div><h3>${topics()[i]}</h3><p>${['Попробуй','Следующая цель —','Для закрепления попробуй'][j]} ${task[0].toLowerCase()+task.slice(1)}.</p></li>`
+ }).join('')
+ const invitationText=offer()?`Твой план готов! На моём курсе есть всё, чтобы его реализовать. Давай проведём ${invitation(exactHours())} с максимальной пользой 💜`:`Твой план готов! Давай проведём ${invitation(exactHours())} с максимальной пользой. Посмотри, с чего можно начать на курсе.`
+ return `<h2>План на первую неделю</h2><p>${a.gaps.length?'Начни с того, что пока даётся сложнее.':'Все навыки уже на уровне цели. Проверь их на практике.'} Порядок тем можно менять.</p>
+ <ol class="priorityList">${themes}</ol>${workload(a)}${coach(invitationText)}`
+}
+function firstWeek(a){
+ const c=offer(),focus=topics()[a.focus]
+ const topicsToShow=c?a.priorities.map(i=>c.matched[skills()[i][0]]).filter(Boolean):[]
+ const phrase=c?`Я бы начала с темы «${focus}». Выбери задание, в котором чаще сомневаешься, посмотри разбор и попробуй решить похожее без подсказок.`:
+ `Попробуй начать с темы «${focus}». Посмотри разбор, выполни похожее задание самостоятельно и сверь решение с ответом.`
+ const format=c?`<h3>Как устроен курс</h3><p>В годовой программе есть видео, тренажёры и пробные варианты. Прошедшие занятия можно смотреть в записи. На тарифе «С поддержкой» доступны и прямые эфиры с чатом.</p>`:
+ `<h3>Как выбрать курс</h3><p>Открой программу для своего класса и сверь её с этими темами. Проверь, есть ли практика, разбор ошибок и удобный тебе формат занятий.</p>`
+ return `<h2>Твоя первая неделя с Фоксфордом</h2>${coach(phrase)}
+ <section class="weekTopics"><h3>${topicsToShow.length?'Уже есть в программе':'Темы из твоего плана'}</h3>
+ <ul>${(topicsToShow.length?topicsToShow:focusTopics(a)).map(t=>`<li>${icon('check',20)}${t}</li>`).join('')}</ul>
+ <p>${['Начни с вводного разбора.','Сначала попробуй решить задание без подсказок.','Принеси на встречу с репетитором два вопроса по практике.','Сверь темы с тем, что вы уже разобрали на занятиях.'][s.prep]} Порядок тем выбираешь ты${c?' — самостоятельно или вместе с куратором':''}.</p></section>
+ <section class="paperBlock">${format}</section>`
+}
+const compareButton=()=>'<button type="button" class="textBtn" data-act="compare">Сравнить тарифы</button>'
+function tariffChoice(a){
+ const c=offer(),focus=topics()[a.focus],current=chosen()
+ if(!current)return `<h2>Твой вариант подготовки</h2>
+ <div class="paperBlock"><h3>Хочешь сам выбирать порядок тем или нужна помощь куратора?</h3>
+ <p>Например, решить, когда перейти от темы «${focus}» к следующей.</p></div>
+ <div class="grid options supportChoices">${[['self','Выберу сам','Мне удобно заниматься в своём темпе'],['guided','Нужна помощь куратора','Хочу обсудить порядок тем и получить обратную связь']].map(([k,t,h])=>`<button class="choice" data-prefer="${k}"><span class="name"><b>${t}</b><small>${h}</small></span><span class="radio">${icon('check',16)}</span></button>`).join('')}</div>`
+ const personal=preferred()===current
+ const explanation=current==='guided'?
+ (personal?'Ты хочешь, чтобы тебе помогли расставить приоритеты. ':'')+(c?`В личном чате с куратором можно обсудить тему «${focus}» и решить, что повторить дальше.`:`Ищи курс, где можно обсудить тему «${focus}» с куратором и получить разбор решения.`):
+ (personal?'Тебе удобно самому выбирать порядок тем. ':'')+(c?`Можно пересматривать записи по теме «${focus}» и проверять себя на тренажёрах.`:`Подбери курс с записями и заданиями для самопроверки. Начни с темы «${focus}».`)
+ return `<h2>Твой вариант подготовки</h2>
+ <section class="paperBlock selectedOffer"><span class="eyeline">${personal?'Рекомендуем':'Твой выбор'}</span><h3>${modeName(current)}</h3><p>${explanation}</p></section>
+ <p class="shared">${c?c.common:'Это ориентир для выбора. Условия зависят от курса в каталоге.'}</p>${compareButton()}
+ ${c?coach('Я уже жду тебя на курсе!'):''}
+ <p class="checkoutInfo">${c?'На странице курса выбери тариф':'В каталоге найди подходящий курс. Твой ориентир — формат'} «${modeName(current)}».</p>`
+}
+function compareTariffs(){
+ const c=offer()
+ return `<h2>Сравни тарифы</h2><p>${c?c.common:'Сравни два способа подготовки. Точное наполнение смотри на странице выбранного курса.'}</p>
+ <div class="compareList">${['self','guided'].map(k=>`<section class="paperBlock ${chosen()===k?'picked':''}">
+ ${preferred()===k?'<span class="eyeline">Рекомендуем</span>':''}<h3>${modeName(k)}</h3>
+ <p>${c?c[k]:k==='self'?'Ты сам выбираешь, что повторить, и проверяешь решения по ответам.':'При выборе программы проверь, есть ли обратная связь и помощь куратора с планом.'}</p>
+ <button class="btn ${chosen()===k?'':'light'}" data-select="${k}">${chosen()===k?'Оставить выбранный тариф':'Выбрать тариф'}</button></section>`).join('')}</div>`
+}
+function managerDraft(a){
+ const c=offer()
+ return `Здравствуйте! Помогите подобрать ${c?'тариф на курс Даши Ильичёвой':'курс'} для подготовки к ${exam()}. ${grades[s.grade][0]}, ${subject()}. Мне подходит вариант «${modeName(chosen())}». Хочу начать с темы «${topics()[a.focus]}». Подскажите, как записаться? ${c?.url||courseUrl()}`
+}
+function messageView(a){
+ return `<h2>Обсудить с менеджером</h2><section class="paperBlock"><h3>Текст для обращения</h3><p id="draft">${managerDraft(a)}</p>
+ <button class="textBtn" data-act="copy">Скопировать текст</button><span role="status" id="copyState"></span></section>
+ <p>Откроется чат поддержки Фоксфорда. Если бот попросит нажать «Старт», вставь текст после запуска. Проверь сообщение перед отправкой.</p>`
+}
+const courseViews={week:firstWeek,tariffs:tariffChoice,compare:compareTariffs,message:messageView}
+function actionInfo(){
+ if(!onCourse())return {text:s.panel===1?'Посмотреть занятия на курсе':'Смотреть план',panel:s.panel+1}
+ const c=offer()
+ switch(currentView()){
+  case 'week':return {text:'Узнать, какой тариф мне подходит',act:'tariffs'}
+  case 'compare':return null
+  case 'message':return {text:'Открыть Telegram',href:'https://t.me/foxfordhelp_bot?text='+encodeURIComponent(managerDraft(assessment()))}
+  default:
+   if(!chosen())return {text:'Сравнить тарифы',act:'compare'}
+   if(c?.checkout?.[chosen()])return {text:'В корзину',href:c.checkout[chosen()]}
+   return {text:c?'Перейти к оформлению':'Посмотреть курсы Фоксфорда',href:c?.url||courseUrl()}
+ }
+}
+function renderAction(action){
+ if(!action)return ''
+ if(action.href)return `<a class="btn" href="${action.href}" target="_blank" rel="noopener noreferrer">${action.text}</a>`
+ return `<button class="btn" ${action.act?`data-act="${action.act}"`:`data-panel="${action.panel}"`}>${action.text}</button>`
+}
+function moreLinks(){
+ if(!onCourse()||currentView()!=='tariffs'||!chosen())return ''
+ const c=offer()
+ return `<div class="secondaryLinks"><button class="textBtn" data-act="message">Обсудить с менеджером</button>
+ ${c?.demo?`<a href="${c.url}" class="textBtn" target="_blank" rel="noopener noreferrer">Попробовать бесплатно на сайте курса</a>`:''}</div>`
+}
 
 // The inline controls remain available until Telegram accepts the native controls.
 const mini=(()=>{
@@ -945,15 +1150,16 @@ const mini=(()=>{
   if(s.bridge)return {text:'Продолжить',selector:'[data-act="continue"]'}
   if(s.step===7){
    if(mapOnly())return {text:'Подобрать курс',selector:'[data-act="continue"]'}
-   if(s.panel===2)return {text:'Посмотреть курсы Фоксфорда',selector:'.resultcard a'}
-   return {text:s.panel?'Выбрать курс':'Смотреть план',selector:'.actions [data-panel]'}
+   const action=actionInfo()
+   if(!action)return null
+   return {text:action.text,selector:action.href?'.actions a':action.act?'[data-act="'+action.act+'"]':'.actions [data-panel]'}
   }
   return {text:s.step===6?'Получить результат':'Дальше',selector:'[data-act="next"]',disabled:s[keys[s.step]]===null}
  }
  function press(){
   if(!native||$('modal').open)return
   const action=primary()
-  if(!action.disabled)$('app').querySelector(action.selector)?.click()
+  if(action&&!action.disabled)$('app').querySelector(action.selector)?.click()
  }
  function goBack(){
   if(!native)return
@@ -964,12 +1170,12 @@ const mini=(()=>{
   if(!native)return
   const modal=$('modal').open, showBack=modal||s.step>0
   const action=primary()
-  const state=[modal,showBack,action.text,!!action.disabled].join('|')
+  const state=[modal,showBack,action?.text,!!action?.disabled].join('|')
   if(state===last)return
   try{
    if(showBack)tg.BackButton.show()
    else tg.BackButton.hide()
-   if(modal)tg.MainButton.hide()
+   if(modal||!action)tg.MainButton.hide()
    else tg.MainButton.setParams({text:action.text,is_visible:true,is_active:!action.disabled,
     color:action.disabled?'#536479':'#ff791b',text_color:action.disabled?'#ffffff':'#211608'})
    root.classList.add('tg-controls')
@@ -1009,7 +1215,11 @@ const mini=(()=>{
   document.addEventListener('click',event=>{
    const link=event.target.closest('a[href]')
    if(!link||event.defaultPrevented||!can('6.1')||link.protocol!=='https:')return
-   attempt(()=>{tg.openLink(link.href);event.preventDefault()})
+   attempt(()=>{
+    if(link.hostname==='t.me'&&typeof tg.openTelegramLink==='function')tg.openTelegramLink(link.href)
+    else tg.openLink(link.href)
+    event.preventDefault()
+   })
   },true)
   update()
   attempt(()=>tg.ready())
@@ -1088,7 +1298,7 @@ function footer(label='Дальше',back=s.step>0){
 function grid(items,key,cls=''){
  const paper=key==='grade'||key==='subject'
  return `<div class="grid ${cls} ${paper?'sheets':'options'}" role="group" aria-label="Варианты ответа">`+items.map(([title,label],i)=>{
-  const on=s[key]===i
+  const on=s[key]===i&&!(key==="hours"&&exactHours()!==null)
   return `<button class="choice${on?' selected':''}" data-choice="${i}" aria-pressed="${on}">
    ${key==='subject'?`<span class="art">${doodle(subjectInk[i],i)}</span>`:''}
    <span class="name"><b>${title}</b>${label?`<small>${label}</small>`:''}</span>
@@ -1099,6 +1309,8 @@ function grid(items,key,cls=''){
 
 function pick(i){
  const key=keys[s.step]
+ if(key==='hours'){s.exact=null;$('exactHours').value=''}
+ if((key==='grade'||key==='subject')&&s[key]!==i){s.tariff=null;s.preference=null;s.view='week'}
  if(s[key]!==i){
   if(s.step===0 && oge()!==(i<2)){s.goal=null;s.scores=fresh().scores;if(s.subject===10)s.subject=null}
   if(s.step===1){s.scores=fresh().scores}
@@ -1138,27 +1350,30 @@ function feedback(a){
  <div class="hint"><span class="miniArt">${doodle('medal',1)}</span><p>На карте указаны номера заданий. Это самооценка по шкале от 1 до 5. Проверь свой результат на пробном варианте ${exam()}.</p></div>`
 }
 
-function pathway(a){
- const focus=topics()[a.focus], extra=topics()[a.extra]
- return headingSmall('План на первую неделю',pace[s.hours]+'. '+(s.grade%2?'Используй задания из пробного варианта.':'Начни со знакомых тем школьной программы.'))+
- `<ol class="plan"><li><h3>${a.gaps.length?'Разбери тему':'Проверь тему'} «${focus}»</h3><p>Открой демоверсию ${exam()} 2027. Ориентир — ${taskNo(a.focus)}. Твоя задача — ${endpoints(a.focus)[1][0].toLowerCase()+endpoints(a.focus)[1].slice(1)}. ${routine[s.prep]}</p></li>
- <li><h3>Потренируйся на заданиях</h3><p>Реши ${['3 задания','5 заданий','8 заданий','10 заданий'][s.hours]} по теме «${focus}». ${a.gaps.length===1?'Повтори самый трудный пример через день.':`Затем добавь задания по теме «${extra}» (${taskNo(a.extra)}).`}</p></li>
- <li><h3>Проверь себя</h3><p>${calm[s.stress]} Отметь ошибки и запланируй их повторение через неделю.</p></li></ol>`
-}
-function recommend(a){
- return `<div class="resultcard">${badge(exam()+' · '+subject())}<h2>${a.format}</h2><p>${a.why}</p><a class="btn" href="${courseUrl()}" rel="noopener noreferrer" target="_blank">Посмотреть курсы Фоксфорда</a></div>
- <div class="hint"><span class="miniArt">${doodle('books',2)}</span><div><h3>Как выбрать программу</h3><p>Проверь, что курс рассчитан на ${grades[s.grade][0].toLowerCase()} и в программе есть тема «${topics()[a.focus]}». Сверь расписание со своим планом — ${timeAnswers[s.hours][0].toLowerCase()} в неделю.</p></div></div>`
-}
 const mapOnly=()=>s.mapOnly===true||s.stress===null||s.hours===null||s.prep===null
 function result(){
  const a=assessment(),short=mapOnly()
  const part=short?0:s.panel
  return badge(grades[s.grade][0]+' · '+exam()+' · '+subject())+heading(short?'Твоя карта навыков':'Твой план подготовки')+
  (short?'':`<div class="tabs" role="group" aria-label="Разделы результата">${['Навыки','План','Курс'].map((x,i)=>`<button data-panel="${i}" aria-pressed="${i===part}">${icon(['skills','plan','study'][i],22)}${x}</button>`).join('')}</div>`)+
- [()=>feedback(a),()=>pathway(a),()=>recommend(a)][part]()+
+ [()=>feedback(a),()=>pathway(a),()=>courseViews[currentView()](a)][part]()+
  `<div class="actions"><button class="btn light back" data-act="back">Назад</button>`+
- (short?'<button class="btn" data-act="continue">Подобрать курс</button>':part<2?`<button class="btn" data-panel="${part+1}">${part?'Выбрать курс':'Смотреть план'}</button>`:'')+
- `</div>${short?'<button class="reset" data-act="download">Скачать оценки и советы (.txt)</button>':''}<button class="reset" data-act="restart">${icon('redo',18)} Пройти заново</button>`
+ (short?'<button class="btn" data-act="continue">Подобрать курс</button>':renderAction(actionInfo()))+
+ `</div>${short?'<button class="reset" data-act="download">Скачать оценки и советы (.txt)</button>':moreLinks()}<button class="reset" data-act="restart">${icon('redo',18)} Пройти заново</button>`
+}
+function exactField(){
+ return '<label class="exactLine" for="exactHours"><span>Или укажи точное время</span><input id="exactHours" type="text" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="6" value="'+(exactHours()===null?'':scoreText(s.exact))+'"><span>ч</span></label>'
+}
+function updateHours(input){
+ const raw=input.value.trim().replace(',','.')
+ const n=Number(raw)
+ s.exact=/^\d{1,3}(\.\d{1,2})?$/.test(raw)&&n>=0.5&&n<=168?n:null
+ s.hours=s.exact===null?null:n<=2?0:n<=4?1:n<=6?2:3
+ document.querySelectorAll('[data-choice]').forEach(b=>{
+  b.classList.remove('selected');b.setAttribute('aria-pressed','false')
+ })
+ $('error').textContent=raw&&s.exact===null?'Укажи от 0,5 до 168 часов или выбери диапазон.':''
+ save();mini.update()
 }
 function screen(){
  switch(s.step){
@@ -1166,7 +1381,7 @@ function screen(){
  case 1:return badge(grades[s.grade][0]+' · '+exam())+heading('Какой предмет сдаёшь?','Выбери один предмет для диагностики.')+grid(subjects.slice(0,oge()?11:10).map(([t],i)=>[i===0&&!oge()?'Математика (профиль)':t]),'subject','subjects')+footer()
  case 2:return badge(exam()+' · '+subject())+heading(oge()?'На какую оценку хочешь сдать?':'Сколько баллов хочешь набрать?','По твоей цели определим, на какие темы обратить внимание.')+grid(goals(),'goal')+footer()
  case 3:return scoring()
- case 4:return s.bridge?preliminary():heading('Сколько времени у тебя есть?','Сколько часов в неделю можешь выделить на этот предмет помимо школы?')+grid(timeAnswers,'hours')+footer()
+ case 4:return s.bridge?preliminary():heading('Сколько времени у тебя есть?','Сколько часов в неделю можешь выделить на этот предмет помимо школы?')+grid(timeAnswers,'hours')+exactField()+footer()
  case 5:return heading('Уже готовишься к экзамену?','Выбери основной способ подготовки помимо школьных уроков.')+grid(prepAnswers,'prep')+footer()
  case 6:return heading('Как ты себя чувствуешь перед экзаменом?','Учтём это при выборе нагрузки и поддержки.')+grid(stressAnswers,'stress')+footer('Получить результат')
  case 7:return result()
@@ -1190,10 +1405,12 @@ function next(){
   $('skill'+lost).focus({preventScroll:true});$('row'+lost).scrollIntoView({block:'center'});return
  }
  if(s[keys[s.step]]===null){$('error').textContent='Сначала выбери вариант ответа.';return}
- s.bridge=s.step===3;s.step++;s.panel=0;render()
+ s.view='week';s.bridge=s.step===3;s.step++;s.panel=0;render()
 }
 function back(){
- if(s.step===7&&s.panel>0)s.panel--
+ if(onCourse()&&currentView()!=='week')s.view=currentView()==='tariffs'?'week':'tariffs'
+ else if(onCourse()&&s.fromSkills){s.panel=0;s.fromSkills=false}
+ else if(s.step===7&&s.panel>0)s.panel--
  else if(s.step===7&&mapOnly())s.step=3
  else if(s.step===4&&!s.bridge)s.bridge=true
  else{s.bridge=false;s.step=Math.max(0,s.step-1)}
@@ -1217,7 +1434,26 @@ document.addEventListener('click',event=>{
  if(d.range!==undefined)return readRange(event)
  if(d.edit!==undefined)return editSkill(Number(d.edit))
  if(d.end!==undefined)return rate(+d.end,+d.val)
- if(d.panel!==undefined){s.panel=+d.panel;render();return}
+ if(d.panel!==undefined){
+  if(+d.panel===2&&s.panel!==2)s.fromSkills=s.panel===0
+  s.view='week';s.panel=+d.panel;render();return
+ }
+ if(onCourse()){
+  const option=d.prefer||d.select
+  if(['self','guided'].includes(option)){
+   if(d.prefer)s.preference=option
+   s.tariff=option;s.view='tariffs';mini.select();render();return
+  }
+  if(['tariffs','compare','message'].includes(d.act)){
+   s.view=d.act;render();return
+  }
+  if(d.act==='copy'){
+   const msg=$('copyState')
+   try{navigator.clipboard.writeText($('draft').textContent).then(()=>msg.textContent='Текст скопирован',()=>msg.textContent='Выдели и скопируй текст выше.')}
+   catch{msg.textContent='Выдели и скопируй текст выше.'}
+   return
+  }
+ }
  switch(d.act){
  case 'next':next();break
  case 'locate':{
@@ -1237,6 +1473,9 @@ document.addEventListener('click',event=>{
  case 'download':download();break
  }
 })
+if(!chosen())s.tariff=null
+if(!preferred())s.preference=null
+if(!s.tariff&&s.view==='message')s.view='tariffs'
 try{render(false)}catch{ s=fresh();render(false) }
 mini.start()
 
