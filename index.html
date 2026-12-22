@@ -110,6 +110,11 @@ main{padding-bottom:max(38px,env(safe-area-inset-bottom))}
 .interim p,.resultcard p,.hint p,.map p,dialog p{color:#384052}
 .interim+.content>p{margin-top:11px}
 .reset{margin:22px auto 0;padding:6px 0;display:flex;gap:7px;align-items:center;justify-content:center;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#auOptions[hidden]{display:none}
+#auOptions{min-height:44px}
+#prefStatus:empty{display:none}
+#auSupport{display:flex;justify-content:center;align-items:center;text-decoration:none}
+#dialogBody #draft{overflow-wrap:anywhere}
 dialog{width:min(440px,91vw);padding:30px;color-scheme:light;border:0;box-shadow:0 20px 100px #0005}
 dialog::backdrop{background:#020819b8;backdrop-filter:blur(4px)}
 dialog h2{padding-right:24px}dialog p{margin-top:16px}
@@ -139,15 +144,25 @@ dialog .btn{width:100%;margin-top:18px}
 .hint p{font-size:15px}
 .miniArt{width:80px;flex:none;margin-top:4px}
 .miniArt svg{width:100%}
-.breakdown{border-block:1px solid #ffffff50;margin-top:24px}
-.breakdown summary{font-weight:600;padding:17px 0;cursor:pointer}
-.breakdown table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}
-.breakdown th,.breakdown td{padding:11px 6px;text-align:left;border-top:1px solid #ffffff40;font-weight:450}
+.breakdown{min-width:0;border-top:1px solid #c2cede}
+.breakdown summary{font-weight:650;cursor:pointer;padding:15px 0 0;min-height:44px}
+.breakdown summary::marker{color:var(--blue)}
+.breakdown[open] summary{padding-bottom:12px}
+.breakdown table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:clamp(13px,3.55vw,15px);line-height:1.35}
+.breakdown th,.breakdown td{padding:10px 3px;text-align:left;border-top:1px solid #cbd6e5;font-weight:450;overflow-wrap:anywhere;hyphens:auto}
 .breakdown th[scope=row]{font-weight:550}
-.breakdown thead th{font-size:14px;color:#c0d1e3}
-.breakdown tr>:nth-last-child(-n+2){text-align:right}
-.breakdown td.met{color:#8ce8cf;font-weight:700}
-.breakdown td.practice{color:#ffac6e;font-weight:700}
+.breakdown thead th{font-size:min(1em,14px);color:#384c66}
+.breakdown thead th:first-child{width:clamp(64px,23%,105px)}
+.breakdown thead th:nth-child(3){width:52px}
+.breakdown thead th:last-child{width:44px}
+.breakdown tr>:nth-child(3){text-align:center}
+.breakdown tr>:last-child{text-align:right}
+.breakdown td.met,.breakdown td.practice{padding-block:4px;font-weight:700}
+.breakdown td.met{color:#006453}
+.breakdown td.practice{color:#953c00}
+.breakdown .tableHelp{font-size:14px;margin:0 0 12px}
+.editScore{font-weight:700;border-radius:12px;background:#e8eef8;text-decoration:underline;text-underline-offset:3px;scroll-margin-block:100px 16px}
+.editScore:hover,.editScore:focus-visible{background:#d6e3f7}
 .plan{list-style:none;padding:0;margin:22px 0 0;counter-reset:stage}
 .plan li{position:relative;padding:20px 0 20px 52px;border-top:1px solid #ffffff52}
 .plan li:before{counter-increment:stage;content:counter(stage);position:absolute;left:0;top:17px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#123f9e;font-size:19px}
@@ -231,10 +246,7 @@ dialog .btn{width:100%;margin-top:18px}
  h3{font-size:17px}
  .plan li{padding:17px 0 17px 43px}
  .plan li:before{width:31px;height:31px;top:14px;font-size:16px}
- .breakdown table,.breakdown thead th{font-size:14px}
- .breakdown th,.breakdown td{padding:9px 4px;overflow-wrap:anywhere}
- .breakdown tr>:first-child{width:22%;max-width:75px}
- .breakdown .practice,.breakdown .met{min-width:30px}
+
 }
 @media(max-width:370px){
  :root{--gutter:16px}
@@ -265,11 +277,6 @@ dialog .btn{width:100%;margin-top:18px}
 
 .reading{text-align:center;font-size:14px;color:#52627b;font-weight:600;font-variant-numeric:tabular-nums;margin-top:8px}
 .marked .reading{color:var(--blue)}
-.tableHelp{font-size:14px;margin:0 0 12px;color:#e1edff}
-.editScore{font-weight:700;min-width:42px;min-height:42px;border-radius:12px;background:#ffffff12;text-decoration:underline;text-underline-offset:3px;scroll-margin-block:100px 16px}
-.editScore:hover,.editScore:focus-visible{background:#ffffff28}
-.breakdown td:has(.editScore){padding-block:4px}
-.breakdown th[scope=row]{hyphens:auto;overflow-wrap:anywhere}
 .editor{padding:24px 18px;max-height:90dvh;overflow:auto}
 .editor h2{text-align:center;font-size:21px}
 .editor .skill{padding:18px 0 0;background:none}
@@ -360,11 +367,6 @@ h1,h2,h3,.name,.badge,.hint p,.plan p,.summary b,.btn{overflow-wrap:anywhere;hyp
  .summary{margin:16px 0;padding:12px 0}
  .summary b{font-size:18px}
  .map{gap:16px;padding:12px 14px 18px}
- .breakdown{margin-top:16px}
- .breakdown table{table-layout:fixed}
- .breakdown tr>:first-child{width:23%}
- .breakdown tr>:nth-child(3){width:54px}
- .breakdown tr>:nth-child(4){width:44px}
  .hint{margin:16px 0;gap:10px;padding:15px}
  .plan{margin-top:16px}
  .step-1 .actions{bottom:0;padding-bottom:calc(10px + var(--safe-b))}
@@ -376,7 +378,7 @@ h1,h2,h3,.name,.badge,.hint p,.plan p,.summary b,.btn{overflow-wrap:anywhere;hyp
 @media(max-width:359px){
  .tabs button svg{display:none}
  .subjects .name b{font-size:14px}
- .breakdown th,.breakdown td{font-size:13px;padding-inline:3px}
+ .breakdown thead th:first-child{font-size:12px;width:60px}
  .skillStatus{gap:6px}
  .grades .choice{padding-top:27px}
  .steptext,.inline{font-size:12px}
@@ -392,18 +394,14 @@ h1,h2,h3,.name,.badge,.hint p,.plan p,.summary b,.btn{overflow-wrap:anywhere;hyp
 }
 .tg-light{--page:#eef3fb;--muted:#384c66;color-scheme:light;background:var(--page)}
 .tg-light body{color:#112846;background:linear-gradient(155deg,#d5f7f7 0%,#e1ebff 52%,#eef3fb 95%) top center/100% 530px no-repeat}
-.tg-light .brandtext,.tg-light .inline,.tg-light .hero p,.tg-light .content>h1+p,
-.tg-light .tableHelp,.tg-light .breakdown thead th{color:#344a66}
+.tg-light .brandtext,.tg-light .inline,.tg-light .hero p,.tg-light .content>h1+p{color:#344a66}
 .tg-light .progress i{background:#103fa826}
 .tg-light .progress .on{background:#103fa8}
 .tg-light #help,.tg-light .sourceTop,.tg-light .reset{color:#103fa8}
 .tg-light .badge{background:#ffffff87;border-color:#9bb7d6;color:#123a74}
 .tg-light .skillStatus{color:white}
-.tg-light .summary,.tg-light .summary div+div,.tg-light .breakdown,.tg-light .breakdown th,
-.tg-light .breakdown td,.tg-light .plan li{border-color:#aebfd6}
-.tg-light .breakdown td.met{color:#006453}
-.tg-light .breakdown td.practice,.tg-light .error{color:#953c00}
-.tg-light .editScore{background:#ffffffcb}
+.tg-light .summary,.tg-light .summary div+div,.tg-light .plan li{border-color:#aebfd6}
+.tg-light .error{color:#953c00}
 .tg-light .step-1 .error:not(:empty){background:var(--page)}
 .tg-light .step-1 .actions{background:linear-gradient(transparent,var(--page) 28%)}
 .tg-light .map,.tg-light .hint,.tg-light .interim,.tg-light .skill,.tg-light .resultcard{box-shadow:0 2px 10px #1437730b}
@@ -425,7 +423,7 @@ h1,h2,h3,.name,.badge,.hint p,.plan p,.summary b,.btn{overflow-wrap:anywhere;hyp
 .priorityList h3{font-size:18px}
 .loadCard h2{font-size:clamp(19px,5vw,24px)}
 .contextLine{font-size:14px;font-weight:600}
-.loadBody{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:18px;margin-block:20px}
+.loadBody{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:18px;margin-top:20px}
 .wheel{width:100%;max-width:205px;position:relative;margin:auto}
 .wheel svg{width:100%;height:auto}
 .wheel div{position:absolute;inset:20%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -437,19 +435,24 @@ h1,h2,h3,.name,.badge,.hint p,.plan p,.summary b,.btn{overflow-wrap:anywhere;hyp
 .loadKey li+li{border-top:1px solid #183f761a}
 .loadKey li b{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 .loadKey i{width:12px;height:12px;border-radius:100%;flex:none}
-.loadAdvice{border-top:1px solid #183f7626;padding-top:14px}
 .author{gap:12px;color:var(--blue);font-size:17px;margin-bottom:11px}
 .stamp{width:50px}
 .stamp svg{width:100%}
 .portrait{display:grid;place-items:center;position:relative;width:48px;height:48px;overflow:hidden;border-radius:50%;background:#d6e5ff;font-size:21px;font-weight:800}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 6%;background:#dae8ff}
 .coach p{color:#202b40}
+.step-7 .content>.coach+h2{margin-top:26px}
 .weekTopics{padding-block:5px}
 .weekTopics li{align-items:flex-start;margin-block:12px;font-weight:650;color:#93efdb;line-height:1.3}
 .weekTopics li svg{margin-top:1px;stroke-width:8}
 .tg-light .weekTopics li{color:#006956}
 .weekTopics ul{margin:14px 0}
 .weekTopics p,.shared,.checkoutInfo{margin-top:12px}
+.cartSummary .author:last-child{margin-bottom:0}
+.cartSummary .portrait{flex:none}
+.cartSummary h3{font-size:17px;line-height:1.28;margin-bottom:3px}
+.cartSummary .author>div>span{font-size:15px;font-weight:600;color:var(--blue)}
+.cartSummary p{font-size:15px;margin-top:12px}
 .textBtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 0;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .paperBlock .textBtn,.tg-light .textBtn{color:var(--blue)}
 .eyeline{display:inline-block;background:#e6efff;color:#103fa8;border-radius:20px;padding:4px 11px;font-size:14px;font-weight:700;margin-bottom:10px}
@@ -464,12 +467,11 @@ h1,h2,h3,.name,.badge,.hint p,.plan p,.summary b,.btn{overflow-wrap:anywhere;hyp
 .step-7 .actions .btn{line-height:1.22}
 .supportChoices .radio{width:17px;height:17px}
 @media(max-width:580px){
- .loadBody{grid-template-columns:minmax(0,1fr);gap:12px;margin-block:14px}
+ .loadBody{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
  .loadKey p{text-align:center}
  .paperBlock,.priorityList li{padding:17px 16px;border-radius:15px}
  .wheel{max-width:205px}
  .loadKey li{font-size:15px}
- .loadAdvice,.loadAdvice+p{font-size:15px}
  .step-7 .actions .btn{font-size:16px;padding:13px 10px}
  .step-7 .actions .btn.back:not(:only-child){flex-basis:25%}
  .weekTopics h3,.priorityList h3{font-size:18px}
@@ -491,12 +493,11 @@ h1,h2,h3,.name,.badge,.hint p,.plan p,.summary b,.btn{overflow-wrap:anywhere;hyp
 .levelGuide button b{color:var(--blue)}
 .levelGuide button:hover{background:#edf4ff}
 .levelGuide button:focus-visible,.levelKeys button:focus-visible{outline:2px solid var(--blue)}
-.levelBody .breakdown table td:first-child{white-space:normal;width:25%}
-.levelBody .breakdown table th{hyphens:auto;overflow-wrap:anywhere}
 .levelBody .skill label small{font-size:13px;line-height:1.35}
 .levelBody .skillStatus{z-index:3}
 
-.topicTop span:last-child{white-space:nowrap}.levelBody .breakdown table{table-layout:fixed}.levelBody .breakdown table th:first-child{width:26%}.levelBody .breakdown table th:nth-child(2){width:40%}.levelBody .breakdown table td:first-child{overflow-wrap:anywhere}.levelBody .breakdown table td,.levelBody .breakdown table th{padding-inline:3px}.levelBody .breakdown table{font-size:clamp(12px,3.55vw,15px)}.levelGuide button{color:var(--ink)}
+.topicTop span:last-child{white-space:nowrap}
+.levelGuide button{color:var(--ink)}
 
 </style>
 </head>
@@ -509,6 +510,7 @@ h1,h2,h3,.name,.badge,.hint p,.plan p,.summary b,.btn{overflow-wrap:anywhere;hyp
 <main>
 <div id="progress"></div>
 <section id="app"></section>
+<button class="reset" id="auOptions" type="button" hidden></button>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle"><div id="dialogBody"></div></dialog>
 
@@ -550,7 +552,7 @@ const sketches={
  medal:'M-9 8L-20 28L-8 24L-4 30L3 13M10 7L21 27L11 24L6 30L2 15M-21-7A21 20 0 1 0 21-7A21 20 0 1 0-21-7M-10-7L-3 1L11-13',
  done:'M-28-3L-9 19Q7-6 35-26',
 }
-const subjectInk=['math','rus','social','atom','code','leaf','time','eng','chem','lit','geo']
+const subjectInk=['math','rus','social','atom','code','leaf','time','eng','chem','lit','geo','math']
 function doodle(name,n=0){
  let seed=8421+n*637
  const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
@@ -607,21 +609,23 @@ const subjects = [
  ['Английский язык','Aa'],
  ['Химия','H₂'],
  ['Литература','Аа'],
- ['География','N']
+ ['География','N'],
+ ['Базовая математика','x²']
 ]
-const timeAnswers=[['До 2 часов','Хватит на короткие занятия'],['2–4 часа','Несколько занятий в неделю'],['4–6 часов','Есть время на практику'],['Больше 6 часов','Готовлюсь интенсивно']]
-const prepAnswers=[['Пока нет','Только начинаю'],['Самостоятельно','По видео, книгам или тестам'],['С репетитором','Занимаюсь индивидуально'],['На курсах','В школе или онлайн']]
+const timeAnswers=[['До 2 часов'],['2–4 часа'],['4–6 часов'],['Больше 6 часов']]
+const prepAnswers=[['Пока нет','Только начинаю'],['Самостоятельно','По открытым занятиям, тестам и учебникам'],['С репетитором','Занимаюсь индивидуально'],['На курсах','В школе или онлайн']]
 const stressAnswers=[['Спокойно','Знаю, чего ожидать'],['Немного волнуюсь','Но это не мешает заниматься'],['Часто переживаю','Бывает трудно сосредоточиться'],['Очень тревожно','Из-за этого откладываю занятия']]
-const goalsOge=[['Оценка 3','Сдать экзамен'],['Оценка 4','Уверенно решить основные задания'],['Оценка 5','Разобраться и со сложными заданиями']]
-const goalsEge=[['60 баллов','Освоить основное'],['75 баллов','Закрепить типовые задания'],['85 баллов','Научиться решать сложные задачи'],['95+ баллов','Свести ошибки к минимуму']]
+const goalsOge=[['Оценка 3'],['Оценка 4'],['Оценка 5']]
+const goalsEge=[['60 баллов'],['75 баллов'],['85 баллов'],['95+ баллов']]
 const goalLevels=[2.5,3.5,4,5]
 const fresh=()=>({step:0,grade:null,subject:null,goal:null,scores:Array(skillCount).fill(null),hours:null,prep:null,stress:null,panel:0,mapOnly:false,view:"week",tariff:null,preference:null,exact:null})
 const keys=['grade','subject','goal','scores','hours','prep','stress']
 const oge=()=>s.grade<2
 const exam=()=>oge()?'ОГЭ':'ЕГЭ'
-const goals=()=>oge()?goalsOge:goalsEge
-const target=()=>Array(skillCount).fill(goalLevels[oge()?[0,1,3][s.goal]:s.goal])
-const urlParts=["matematika","russkiy-yazyk","obschestvoznanie","fizika","informatika","biologiya","istoriya","angliyskiy-yazyk","himiya","literatura","geografiya"]
+const gradeScale=()=>oge()||s.subject===11
+const goals=()=>gradeScale()?goalsOge:goalsEge
+const target=()=>Array(skillCount).fill(goalLevels[gradeScale()?[0,1,3][s.goal]:s.goal])
+const urlParts=["matematika","russkiy-yazyk","obschestvoznanie","fizika","informatika","biologiya","istoriya","angliyskiy-yazyk","himiya","literatura","geografiya","matematika"]
 function courseUrl(){
  const base='https://foxford.ru/'+(oge()?'oge/':'ege/')+urlParts[s.subject]
  const exact=s.grade===1||(s.grade===2&&[0,1,5].includes(s.subject))||(s.grade===3&&[1,2,8].includes(s.subject))
@@ -630,22 +634,15 @@ function courseUrl(){
 }
 const subject=()=>s.subject===0&&!oge()?'Профильная математика':subjects[s.subject][0]
 const goal=()=>goals()[s.goal][0]
-const calm=[
- 'Попробуй решить часть варианта на время и запиши, на чём теряешь минуты.',
- 'Сначала реши знакомые задания. Потом поставь таймер на один короткий блок.',
- 'Начни без таймера. Когда знакомые задачи станут даваться легче, добавь ограничение по времени.',
- 'Начни с одного знакомого задания на 10 минут. Попроси близкого человека или учителя вместе разобрать сложные моменты.'
-]
 function assessment(){
  const diff=s.scores.map((v,i)=>target()[i]-v)
  const order=diff.map((_,i)=>i).sort((a,b)=>diff[b]-diff[a]||s.scores[a]-s.scores[b]||skills()[b][2]-skills()[a][2]||a-b)
  const good=order.filter(i=>diff[i]<=0).reverse()
  const gaps=order.filter(i=>diff[i]>0)
- const strong=good.length?good[0]:s.scores.indexOf(Math.max(...s.scores))
  const focus=gaps.length?gaps[0]:order[0]
  const extra=gaps.length>1?gaps[1]:order[1]
  const priorities=(gaps.length?gaps:order).slice(0,3)
- return {good,gaps,strong,focus,extra,priorities}
+ return {good,gaps,focus,extra,priorities}
 }
 
 // Original self-assessment steps. Maximum points come from the 2027 exam specifications.
@@ -901,6 +898,18 @@ o10:[
   ["19, 23–25","Население и миграция",4,["Найти численность города","Сравнить плотность населения регионов","Рассчитать естественный прирост","Определить миграционный прирост или убыль","Разделить вклад миграции и естественного движения в изменение численности"]],
   ["20–21, 27","Страны, регионы и хозяйство",3,["Узнать страну по достопримечательности","Найти регион по положению на карте","Сопоставить город с отраслью промышленности","Выделить существенные признаки из описания территории","Определить страну или регион по сочетанию природных и хозяйственных признаков"]],
   ["22","Географические понятия в тексте",1,["Найти ключевой термин","Объяснить географический термин своими словами","Отличить пример понятия от похожего явления","Выбрать фрагменты, описывающие нужный процесс","Проверить все утверждения по признакам понятия, например режима реки"]]
+],
+e11:[
+  ["1, 2, 6","Расчёты и выбор варианта",3,["Найти в условии цену и количество","Перевести величины в одни единицы","Рассчитать стоимость нужного количества упаковок","Сравнить варианты с учётом доставки","Найти самый выгодный вариант и проверить все ограничения"]],
+  ["3, 7","Графики и диаграммы",2,["Назвать величины на осях","Прочитать значение с учётом масштаба","Найти, когда величина росла или убывала","Сопоставить график с описанием процесса","Связать знак производной с поведением функции"]],
+  ["4, 14, 16","Вычисления и формулы",3,["Выбрать порядок действий","Выполнить действия с дробями","Подставить данные в формулу","Упростить выражение со степенями или корнями","Вычислить выражение с логарифмами и проверить результат"]],
+  ["5","Вероятность",1,["Назвать возможные исходы опыта","Выделить подходящие исходы","Найти долю подходящих равновозможных исходов","Использовать вероятность противоположного события","Решить задачу с несколькими исходами и проверить, что нет повторов"]],
+  ["8, 21","Логика и смекалка",2,["Выделить условия задачи","Проверить одно утверждение на примере","Найти контрпример к неверному выводу","Упорядочить варианты в таблице","Исключить все невозможные варианты и объяснить ответ"]],
+  ["9, 10, 12","Планиметрия",3,["Назвать элементы фигуры","Найти площадь по клеткам","Вычислить длину по теореме Пифагора","Применить подобие треугольников к практической задаче","Выбрать дополнительное построение и проверить ответ по чертежу"]],
+  ["11, 13","Стереометрия",2,["Узнать призму, цилиндр и конус","Найти высоту и основание тела","Рассчитать объём по формуле","Сравнить объёмы при изменении размеров","Связать площадь сечения и размеры тела для вычисления объёма"]],
+  ["15, 20","Проценты и текстовые задачи",2,["Определить, что принято за 100 процентов","Найти процент от числа","Восстановить число по его части","Составить уравнение для задачи на движение или работу","Решить задачу в несколько действий и проверить единицы ответа"]],
+  ["17, 18","Уравнения и неравенства",2,["Отметить число на прямой","Решить линейное уравнение","Решить квадратное уравнение","Отметить решение неравенства на прямой","Проверить допустимость корней и граничных точек"]],
+  ["19","Свойства чисел",1,["Различить цифру и число","Проверить делимость на 2, 3 или 5","Подобрать цифру по признаку делимости","Совместить несколько условий делимости","Найти подходящее число систематическим перебором и проверить все условия"]]
 ]
 }
 
@@ -921,7 +930,7 @@ const primaryPoints=n=>n+' '+(n%100>=11&&n%100<=14?'первичных балл�
 const sharedTask=()=>examKey()==='o9'
 const maxPoints=()=>skills().reduce((sum,r,i)=>sum+(sharedTask()&&i%2?0:r[2]),0)
 const taskWeight=i=>primaryPoints(skills()[i][2])+(sharedTask()?' за всё задание':'')
-const fipiCode=['ma','ru','ob','fi','inf','bi','is','aya','hi','li','gg']
+const fipiCode=['ma','ru','ob','fi','inf','bi','is','aya','hi','li','gg','ma']
 const sourcePage=()=> 'https://fipi.ru/'+(oge()?'oge':'ege')+'/demoversii-specifikacii-kodifikatory'
 const sourceFile=()=>sourcePage().replace('://fipi.ru','://doc.fipi.ru')+'/2027/'+fipiCode[s.subject]+'_'+(oge()?9:11)+'_2027.zip'
 
@@ -1004,9 +1013,53 @@ document.addEventListener('keydown',e=>{
 
 
 // KTP start
-const curriculum={"8:0":{"id":"17204","teacher":"Миша Будул","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2780/94d20025201c7f52.png","topics":{"Числа и выражения":"Степень с целым показателем","Уравнения и неравенства":"Квадратные уравнения","Вероятность":"Статистика и вероятность","Функции и графики":"Свойства функций","Текстовые задачи":"Текстовые задачи","Геометрия на чертеже":"Теорема Пифагора"}},"9:0":{"id":"17207","teacher":"Миша Будул","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2780/94d20025201c7f52.png","topics":{"Практические задачи":"Расчёты на примере выбора печи для бани","Числа и выражения":"Арифметический квадратный корень","Уравнения и неравенства":"Квадратные неравенства","Вероятность":"Классическая вероятность","Функции и графики":"Построение графиков функций","Формулы и последовательности":"Арифметическая прогрессия","Текстовые задачи":"Задачи на движение по воде","Геометрия на чертеже":"Геометрия треугольника","Геометрические доказательства":"Доказательства в задачах с несколькими фигурами","Сложные задачи на геометрию":"Сложные задачи на комбинации фигур"}},"10:0":{"id":"17241","teacher":"Борис Трушин","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/17/034b6d8f05124ce5.png","topics":{"Планиметрия":"Задачи на окружности","Векторы и стереометрия":"Площади и объёмы призм","Вероятность событий":"Классическая вероятность","Вычисления и преобразования":"Преобразование рациональных выражений","Графики и производная":"Геометрический смысл производной","Модели и финансовые задачи":"Проценты и кредиты","Уравнения с отбором корней":"Тригонометрические уравнения","Неравенства":"Решение неравенств","Задачи с параметром":"Системы уравнений с параметром"}},"11:0":{"id":"17226","teacher":"Нина Максимова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/1010/b5d2baf12033a6e1.png","topics":{"Планиметрия":"Свойства треугольников","Векторы и стереометрия":"Векторы на плоскости","Вероятность событий":"Вычисление вероятности","Вычисления и преобразования":"Преобразование логарифмических выражений","Графики и производная":"Функция и её производная","Модели и финансовые задачи":"Задачи на кредиты","Уравнения с отбором корней":"Отбор корней тригонометрического уравнения","Неравенства":"Метод интервалов","Задачи с параметром":"Уравнения с параметром","Свойства чисел и доказательства":"Делимость и остатки"}},"8:1":{"id":"17203","teacher":"Вероника Авраменко","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/school_program_photo/2770/ba7051338fab43d4.png","topics":{"Сжатое изложение":"Сжатое изложение","Грамматическая основа и синтаксис":"Главные члены предложения","Пунктуация":"Обособление обстоятельств","Орфография":"Н и НН в суффиксах разных частей речи","Связь в словосочетании":"Типы связи в словосочетании","Сочинение-рассуждение":"Сочинение-рассуждение"}},"9:1":{"id":"17208","teacher":"Даша Ильичёва","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2205/7562b75705adb5d4.png","topics":{"Сжатое изложение":"Приёмы сжатия текста","Грамматическая основа и синтаксис":"Способы выражения подлежащего","Пунктуация":"Пунктуационный анализ предложения","Орфография":"Правописание приставок","Формы слов":"Грамматические нормы","Связь в словосочетании":"Замена словосочетания с сохранением смысла","Понимание прочитанного":"Анализ содержания текста","Выразительность и лексика":"Средства выразительности","Сочинение-рассуждение":"Три вида сочинения ОГЭ","Грамотность и точность обеих работ":"Разбор сильных изложений и сочинений"}},"10:1":{"id":"17245","teacher":"Даша Ильичёва","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2205/7562b75705adb5d4.png","topics":{"Корни, приставки и окончания":"Личные окончания глаголов","НЕ, слитное написание и Н/НН":"Н и НН в разных частях речи","Запятые в простом предложении":"Запятые при обособленных членах предложения","Пунктуация сложного предложения":"Запятые в сложноподчинённом предложении","Смысл и логика текста":"Смысловая связь частей текста","Сочинение по исходному тексту":"Позиция автора в сочинении"}},"11:1":{"id":"17228","teacher":"Даша Ильичёва","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2205/7562b75705adb5d4.png","topics":{"Связность и стиль текста":"Как определить стиль текста","Ударения и точность речи":"Ударения и паронимы","Грамматические нормы":"Грамматические ошибки в предложении","Корни, приставки и окончания":"Гласные и согласные в корнях и приставках","НЕ, слитное написание и Н/НН":"Н и НН в разных частях речи","Запятые в простом предложении":"Запятые при обособленных членах предложения","Пунктуация сложного предложения":"Запятые в сложноподчинённом предложении","Лексика и средства выразительности":"Средства выразительности","Смысл и логика текста":"Смысловая связь частей текста","Сочинение по исходному тексту":"Комментарий к позиции автора в сочинении"}},"9:2":{"id":"17215","teacher":"Полина Кузнецова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2195/2aea8b2ba36dd3be.png","topics":{"Общественные понятия":"Право и его источники","Человек, общество и культура":"Духовная культура","Социализация и группы":"Социализация личности","Семейный бюджет и экономика":"Деньги и финансы","Государство и органы власти":"Органы государственной власти","Данные опроса":"Выводы по результатам опроса","Права и ответственность":"Правонарушения и ответственность","Аргументация вывода":"Обоснование ответа в открытых заданиях","План текста и примеры":"Работа с текстом и составление плана"}},"10:2":{"id":"17248","teacher":"Полина Кузнецова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2195/2aea8b2ba36dd3be.png","topics":{"Человек и общество":"Деятельность человека","Экономика":"Прибыль и издержки","Социальные отношения и опросы":"Социализация и социальные роли","Политика и устройство государства":"Политическая система и государство","Правовые ситуации":"Трудовое право","График рынка и задача по ситуации":"Спрос и предложение","Принципы Конституции":"Основы конституционного строя"}},"11:2":{"id":"17231","teacher":"Полина Кузнецова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2195/2aea8b2ba36dd3be.png","topics":{"Человек и общество":"Деятельность человека","Экономика":"Прибыль и издержки","Социальные отношения и опросы":"Социализация и социальные роли","Политика и устройство государства":"Политическая система и государство","Правовые ситуации":"Трудовое право","График рынка и задача по ситуации":"Спрос и предложение","Принципы Конституции":"Основы конституционного строя"}},"8:3":{"id":null,"teacher":"Макс Глухов","avatar":"","topics":{"Величины, явления и приборы":"Температура тел","Объяснение явлений":"Смачивание и капиллярные явления","Тепло, ток, свет и атом":"Закон Ома для участка цепи","Изменение физических величин":"Тепловое расширение тел","Физика в тексте и в жизни":"Принцип работы тепловых двигателей","Расчётные задачи":"Уравнение теплового баланса"}},"9:3":{"id":"17212","teacher":"Михаил Пенкин","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/85/05a7a28c37df2003.png","topics":{"Величины, явления и приборы":"Масса, плотность и измерения","Объяснение явлений":"Качественные задачи по электричеству","Движение и силы":"Законы Ньютона","Тепло, ток, свет и атом":"Отражение и преломление света","Изменение физических величин":"Графики равномерного движения","Измерения и выводы из опыта":"Электрические схемы в эксперименте","Экспериментальная задача":"Экспериментальные задачи по электричеству","Физика в тексте и в жизни":"Линзы и оптические приборы","Расчётные задачи":"Уравнение теплового баланса","Комбинированная задача":"Комбинированные задачи на постоянный ток"}},"10:3":{"id":"17247","teacher":"Михаил Пенкин","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/85/05a7a28c37df2003.png","topics":{"Движение, силы и энергия":"Равноускоренное движение","Равновесие и механические процессы":"Условия равновесия тела","Молекулярная физика и тепло":"Термодинамика","Электричество и магнетизм":"Напряжённость электрического поля","Расчёт с развёрнутым решением":"Задачи на тепловой баланс"}},"11:3":{"id":"17229","teacher":"Михаил Пенкин","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/85/05a7a28c37df2003.png","topics":{"Движение, силы и энергия":"Равноускоренное движение","Равновесие и механические процессы":"Условия равновесия тела","Молекулярная физика и тепло":"Термодинамика","Электричество и магнетизм":"Магнитное поле","Электромагнитные явления и оптика":"Отражение и преломление света","Атом и ядро":"Физика атома и ядра","Расчёт с развёрнутым решением":"Расчёты по уравнению теплового баланса","Задачи высокой сложности":"Задачи на несколько законов механики"}},"9:5":{"id":"17217","teacher":"Лера Луканцева","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2773/9e874a0d79371125.png","topics":{"Признаки живого и систематика":"Систематика растений","Методы изучения природы":"Наблюдение и эксперимент","Строение и функции организмов":"Строение и функции клетки","Определение организмов по признакам":"Как определить животное по внешним признакам","Органы и поведение человека":"Нервная система человека","Человек и практическая биология":"Профилактика заболеваний","Экосистемы":"Природные сообщества","Объяснение результатов опыта":"Анализ биологического эксперимента","Биологический текст и таблицы":"Работа с биологическим текстом и таблицами","Задача о питании и энергии":"Расчёты по таблице в задании о питании"}},"10:5":{"id":"17249","teacher":"Лера Луканцева","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2773/9e874a0d79371125.png","topics":{"Методы биологии и данные":"Методы биологии","Молекулярная биология и цитология":"Задачи на биосинтез белка","Генетика":"Сцепленное наследование","Клетка и процессы в организме":"Фотосинтез и хемосинтез","Многообразие организмов":"Бактерии","Эволюция и экология":"Формы видообразования","Задача на общебиологические закономерности":"Связи организмов в экосистемах"}},"11:5":{"id":"17233","teacher":"Лера Луканцева","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2773/9e874a0d79371125.png","topics":{"Методы биологии и данные":"Сравнительные и статистические методы в биологии","Молекулярная биология и цитология":"Задачи по молекулярной биологии","Генетика":"Законы Менделя","Клетка и процессы в организме":"Фотосинтез и обмен веществ","Многообразие организмов":"Ткани растений","Анатомия и физиология человека":"Нервная система человека","Эволюция и экология":"Движущие силы эволюции","Анализ исследования":"Анализ биологического эксперимента","Задача на общебиологические закономерности":"Круговорот веществ в экосистемах"}},"9:6":{"id":"17219","teacher":"Елизавета Куликова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2771/dbb66980013eb652.png","topics":{"События и даты":"Отечественная война 1812 года","Термины и исторические деятели":"Владимир Святославич и Ярослав Мудрый","Карта и исторический текст":"Работа с исторической картой","Изображения, схемы и культура":"Памятники культуры на иллюстрациях","Всеобщая история":"Всемирная история начала XX века","Историческая ситуация":"Причины начала Смуты"}},"10:6":{"id":"17251","teacher":"Елизавета Куликова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2771/dbb66980013eb652.png","topics":{"Хронология России и мира":"Древний мир и Средние века","Процессы, места и участники":"Правление Владимира и Ярослава Мудрого","Культура и изображения":"Культура Руси в иллюстрациях","Историческая карта":"Восточные славяне на исторической карте","Причинные связи и понятия":"Реформы Ивана Грозного и их последствия"}},"11:6":{"id":"17237","teacher":"Елизавета Куликова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2771/dbb66980013eb652.png","topics":{"Хронология России и мира":"Отечественная война 1812 года","Процессы, места и участники":"Восточные славяне и становление Руси","Письменный источник по истории России":"Анализ источников по истории Древней Руси","Культура и изображения":"Культура Древней Руси","Великая Отечественная война":"Коренной перелом в Великой Отечественной войне","Историческая карта":"Восточные славяне на исторической карте","Причинные связи и понятия":"Причины раздробленности русских земель","Сравнение событий":"Сравнение событий на примере Московского княжества","Историческая аргументация":"Аргументы по истории русских земель XIII–XIV веков"}},"9:7":{"id":"17221","teacher":"Виктория Симакова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/1763/15ff939449725a0a.png","topics":{"Короткие записи на слух":"Понимание коротких записей на слух","Детали интервью":"Поиск деталей в интервью","Поиск информации в тексте":"Поиск информации в тексте","Проверка утверждений":"Проверка утверждений по тексту","Грамматические формы":"Present Simple и Present Continuous","Словообразование":"Правила словообразования","Письмо другу":"Структура электронного письма","Чтение вслух":"Чтение вслух","Устное интервью":"Ответы на вопросы электронного опроса","Устный монолог":"Устный монолог"}},"10:7":{"id":"17244","teacher":"Виктория Симакова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/1763/15ff939449725a0a.png","topics":{"Главная мысль и факты на слух":"Проверка фактов на слух","Детали интервью":"Детали интервью","Структура текста":"Подбор заголовков к текстам","Детальное чтение":"Чтение с полным пониманием текста","Грамматика в контексте":"Глаголы действия и состояния","Словообразование":"Образование наречий","Лексика и сочетаемость":"Выбор слова по контексту","Личное электронное письмо":"Личное электронное письмо","Письменный проект по данным":"Описание данных из таблицы","Устная часть":"Ответы на вопросы электронного интервью"}},"11:7":{"id":"17244","teacher":"Виктория Симакова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/1763/15ff939449725a0a.png","topics":{"Главная мысль и факты на слух":"Проверка фактов на слух","Детали интервью":"Детали интервью","Структура текста":"Подбор заголовков к текстам","Детальное чтение":"Чтение с полным пониманием текста","Грамматика в контексте":"Глаголы действия и состояния","Словообразование":"Образование наречий","Лексика и сочетаемость":"Выбор слова по контексту","Личное электронное письмо":"Личное электронное письмо","Письменный проект по данным":"Описание данных из таблицы","Устная часть":"Ответы на вопросы электронного интервью"}},"9:8":{"id":"17218","teacher":"Александр Чорбу","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/1105/d13b648951037787.png","topics":{"Атом и периодическая система":"Строение атома и периодическая система","Степень окисления и связь":"Ионная и металлическая связь","Классы и свойства веществ":"Химические свойства оксидов","Продукты и типы реакций":"Реакции замещения и обмена","Признаки реакций":"Выпадение осадка и выделение газа","Диссоциация и ионный обмен":"Ионные уравнения реакций обмена","Окисление и восстановление":"Окисление и восстановление в реакциях металлов","Безопасность и практическая работа":"Правила безопасности в лаборатории","Расчёты и данные о веществах":"Массовая доля вещества в растворе","Цепочка превращений":"Цепочки превращений неорганических веществ"}},"10:8":{"id":"17250","teacher":"Александр Чорбу","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/1105/d13b648951037787.png","topics":{"Строение атома и химическая связь":"Строение атома углерода","Формула и строение органического вещества":"Вывод формулы органического вещества","Цепочки реакций в органике":"Цепочки превращений органических веществ","Перенос электронов и электролиз":"Окисление алкенов","Распознавание и применение веществ":"Качественные реакции альдегидов"}},"11:8":{"id":"17236","teacher":"Александр Чорбу","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/1105/d13b648951037787.png","topics":{"Строение атома и химическая связь":"Виды химической связи","Реакции неорганических веществ":"Химические свойства оксидов","Формула и строение органического вещества":"Изомеры и гомологи","Цепочки реакций в органике":"Цепочки превращений органических веществ","Скорость и равновесие реакций":"Химическое равновесие и принцип Ле Шателье","Перенос электронов и электролиз":"Электролиз","Растворы, pH и ионный обмен":"Реакции ионного обмена","Распознавание и применение веществ":"Как различить спирты и фенол","Короткие задачи на расчёты":"Массовая доля вещества в растворе","Большая расчётная задача":"Расчёты по уравнениям реакций в сложной задаче"}},"9:9":{"id":"17224","teacher":"Василиса Кравченко","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/3013/9c143597c8048cee.png","topics":{"Смысл фрагмента":"Анализ фрагмента пьесы или прозы","Доказательство по тексту":"Подбор доказательств из текста","Выбор другого эпизода":"Выбор эпизода для ответа","Роль эпизода в произведении":"Роль эпизода в произведении","Лирический герой и образы":"Образы в лирике","Язык поэтического текста":"Тропы в стихотворении","Основание сравнения":"Как выбрать основание для сравнения стихотворений","Сравнение с опорой на оба текста":"Сопоставительный анализ двух стихотворений","Раскрытие темы сочинения":"Как раскрыть тему сочинения","Логика и грамотность сочинения":"Разбор ошибок в развёрнутом ответе"}},"10:9":{"id":"17238","teacher":"Василиса Кравченко","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/3013/9c143597c8048cee.png","topics":{"Литературные приёмы":"Литературные термины и приёмы","Герои и события":"Образ Катерины в «Грозе»","Жанр, направление и поэтика":"От классицизма до модернизма","Анализ эпизода":"Анализ фрагмента в письменном ответе","Сопоставление героев и произведений":"Сопоставление на примере «Недоросля»","Стихотворная форма":"Основы анализа лирики","Выразительные средства":"Средства выразительности в стихотворении","Интерпретация лирики":"Мотивы лирики Пушкина и Лермонтова","Сопоставление стихотворений":"Сопоставление двух стихотворений","Сочинение по литературе":"Сочинение по критериям ЕГЭ"}},"11:9":{"id":"17238","teacher":"Василиса Кравченко","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/3013/9c143597c8048cee.png","topics":{"Литературные приёмы":"Литературные термины и приёмы","Герои и события":"Образ Катерины в «Грозе»","Жанр, направление и поэтика":"От классицизма до модернизма","Анализ эпизода":"Анализ фрагмента в письменном ответе","Сопоставление героев и произведений":"Сопоставление на примере «Недоросля»","Стихотворная форма":"Основы анализа лирики","Выразительные средства":"Средства выразительности в стихотворении","Интерпретация лирики":"Мотивы лирики Пушкина и Лермонтова","Сопоставление стихотворений":"Сопоставление двух стихотворений","Сочинение по литературе":"Сочинение по критериям ЕГЭ"}},"9:10":{"id":"17240","teacher":"Влад Сафьянов","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2772/b221fc60e5f1c8a0.png","topics":{"Горные породы и рельеф":"Залегание горных пород","Границы и координаты":"Географические координаты","Природные зоны и деятельность человека":"Природопользование","Погода и атмосфера":"Чтение синоптической карты","Масштаб и профиль рельефа":"Построение профиля рельефа","Выбор участка на карте":"Рельеф и растительность на топографической карте","Климат, освещённость и время":"Движение Земли и продолжительность дня","Население и миграция":"Миграционный и естественный прирост","Страны, регионы и хозяйство":"Регионы России","Географические понятия в тексте":"Как извлечь географическую информацию из текста"}}}
+const curriculum={"8:0":{"id":"17204","teacher":"Миша Будул","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2780/94d20025201c7f52.png","topics":{"Числа и выражения":"Степень с целым показателем","Уравнения и неравенства":"Квадратные уравнения","Вероятность":"Статистика и вероятность","Функции и графики":"Свойства функций","Текстовые задачи":"Текстовые задачи","Геометрия на чертеже":"Теорема Пифагора"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17204"},"9:0":{"id":"17207","teacher":"Миша Будул","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2780/94d20025201c7f52.png","topics":{"Практические задачи":"Расчёты на примере выбора печи для бани","Числа и выражения":"Арифметический квадратный корень","Уравнения и неравенства":"Квадратные неравенства","Вероятность":"Классическая вероятность","Функции и графики":"Построение графиков функций","Формулы и последовательности":"Арифметическая прогрессия","Текстовые задачи":"Задачи на движение по воде","Геометрия на чертеже":"Геометрия треугольника","Геометрические доказательства":"Доказательства в задачах с несколькими фигурами","Сложные задачи на геометрию":"Сложные задачи на комбинации фигур"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17207"},"10:0":{"id":"17241","teacher":"Борис Трушин","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/17/034b6d8f05124ce5.png","topics":{"Планиметрия":"Задачи на окружности","Векторы и стереометрия":"Площади и объёмы призм","Вероятность событий":"Классическая вероятность","Вычисления и преобразования":"Преобразование рациональных выражений","Графики и производная":"Геометрический смысл производной","Модели и финансовые задачи":"Проценты и кредиты","Уравнения с отбором корней":"Тригонометрические уравнения","Неравенства":"Решение неравенств","Задачи с параметром":"Системы уравнений с параметром"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17241"},"11:0":{"id":"17225","teacher":"Борис Трушин","cart":"https://foxford.ru/cart_items/purchase/entire_course/17225","topics":{"Планиметрия":"Геометрия на плоскости в задаче 17","Векторы и стереометрия":"Задачи с призмами","Вероятность событий":"Расчёт вероятностей в заданиях 4 и 5","Графики и производная":"Применение производной в оптимизации","Модели и финансовые задачи":"Решение задач про кредиты","Уравнения с отбором корней":"Уравнения из задания 13","Неравенства":"Неравенства из задания 15","Задачи с параметром":"Параметры в задании 18","Свойства чисел и доказательства":"Теория чисел для задания 19"},"avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/17/034b6d8f05124ce5.png"},"8:1":{"id":"17203","teacher":"Вероника Авраменко","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/school_program_photo/2770/ba7051338fab43d4.png","topics":{"Сжатое изложение":"Сжатое изложение","Грамматическая основа и синтаксис":"Главные члены предложения","Пунктуация":"Обособление обстоятельств","Орфография":"Н и НН в суффиксах разных частей речи","Связь в словосочетании":"Типы связи в словосочетании","Сочинение-рассуждение":"Сочинение-рассуждение"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17203"},"9:1":{"id":"17209","teacher":"Вероника Авраменко","cart":"https://foxford.ru/cart_items/purchase/entire_course/17209","topics":{"Сжатое изложение":"Как сократить текст изложения","Грамматическая основа и синтаксис":"Основа простого предложения","Орфография":"Разбор орфограмм в заданиях 6 и 7","Формы слов":"Нормы образования форм слов","Связь в словосочетании":"Преобразование словосочетаний","Сочинение-рассуждение":"Работа над сочинением 13.3"},"avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/school_program_photo/2770/ba7051338fab43d4.png"},"10:1":{"id":"17245","teacher":"Даша Ильичёва","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2205/7562b75705adb5d4.png","topics":{"Корни, приставки и окончания":"Личные окончания глаголов","НЕ, слитное написание и Н/НН":"Н и НН в разных частях речи","Запятые в простом предложении":"Запятые при обособленных членах предложения","Пунктуация сложного предложения":"Запятые в сложноподчинённом предложении","Смысл и логика текста":"Смысловая связь частей текста","Сочинение по исходному тексту":"Позиция автора в сочинении"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17245"},"11:1":{"id":"17228","teacher":"Даша Ильичёва","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2205/7562b75705adb5d4.png","topics":{"Связность и стиль текста":"Как определить стиль текста","Ударения и точность речи":"Ударения и паронимы","Грамматические нормы":"Грамматические ошибки в предложении","Корни, приставки и окончания":"Гласные и согласные в корнях и приставках","НЕ, слитное написание и Н/НН":"Н и НН в разных частях речи","Запятые в простом предложении":"Запятые при обособленных членах предложения","Пунктуация сложного предложения":"Запятые в сложноподчинённом предложении","Лексика и средства выразительности":"Средства выразительности","Смысл и логика текста":"Смысловая связь частей текста","Сочинение по исходному тексту":"Комментарий к позиции автора в сочинении"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17228"},"9:2":{"id":"17215","teacher":"Полина Кузнецова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2195/2aea8b2ba36dd3be.png","topics":{"Общественные понятия":"Право и его источники","Человек, общество и культура":"Духовная культура","Социализация и группы":"Социализация личности","Семейный бюджет и экономика":"Деньги и финансы","Государство и органы власти":"Органы государственной власти","Данные опроса":"Выводы по результатам опроса","Права и ответственность":"Правонарушения и ответственность","Аргументация вывода":"Обоснование ответа в открытых заданиях","План текста и примеры":"Работа с текстом и составление плана"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17215"},"10:2":{"id":"17248","teacher":"Полина Кузнецова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2195/2aea8b2ba36dd3be.png","topics":{"Человек и общество":"Деятельность человека","Экономика":"Прибыль и издержки","Социальные отношения и опросы":"Социализация и социальные роли","Политика и устройство государства":"Политическая система и государство","Правовые ситуации":"Трудовое право","График рынка и задача по ситуации":"Спрос и предложение","Принципы Конституции":"Основы конституционного строя"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17248"},"11:2":{"id":"17231","teacher":"Полина Кузнецова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2195/2aea8b2ba36dd3be.png","topics":{"Человек и общество":"Деятельность человека","Экономика":"Прибыль и издержки","Социальные отношения и опросы":"Социализация и социальные роли","Политика и устройство государства":"Политическая система и государство","Правовые ситуации":"Трудовое право","График рынка и задача по ситуации":"Спрос и предложение","Принципы Конституции":"Основы конституционного строя"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17231"},"8:3":{"id":null,"teacher":"Макс Глухов","avatar":"","topics":{"Величины, явления и приборы":"Температура тел","Объяснение явлений":"Смачивание и капиллярные явления","Тепло, ток, свет и атом":"Закон Ома для участка цепи","Изменение физических величин":"Тепловое расширение тел","Физика в тексте и в жизни":"Принцип работы тепловых двигателей","Расчётные задачи":"Уравнение теплового баланса"},"cart":null},"9:3":{"id":"17212","teacher":"Михаил Пенкин","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/85/05a7a28c37df2003.png","topics":{"Величины, явления и приборы":"Масса, плотность и измерения","Объяснение явлений":"Качественные задачи по электричеству","Движение и силы":"Законы Ньютона","Тепло, ток, свет и атом":"Отражение и преломление света","Изменение физических величин":"Графики равномерного движения","Измерения и выводы из опыта":"Электрические схемы в эксперименте","Экспериментальная задача":"Экспериментальные задачи по электричеству","Физика в тексте и в жизни":"Линзы и оптические приборы","Расчётные задачи":"Уравнение теплового баланса","Комбинированная задача":"Комбинированные задачи на постоянный ток"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17212"},"10:3":{"id":"17247","teacher":"Михаил Пенкин","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/85/05a7a28c37df2003.png","topics":{"Движение, силы и энергия":"Равноускоренное движение","Равновесие и механические процессы":"Условия равновесия тела","Молекулярная физика и тепло":"Термодинамика","Электричество и магнетизм":"Напряжённость электрического поля","Расчёт с развёрнутым решением":"Задачи на тепловой баланс"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17247"},"11:3":{"id":"17229","teacher":"Михаил Пенкин","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/85/05a7a28c37df2003.png","topics":{"Движение, силы и энергия":"Равноускоренное движение","Равновесие и механические процессы":"Условия равновесия тела","Молекулярная физика и тепло":"Термодинамика","Электричество и магнетизм":"Магнитное поле","Электромагнитные явления и оптика":"Отражение и преломление света","Атом и ядро":"Физика атома и ядра","Расчёт с развёрнутым решением":"Расчёты по уравнению теплового баланса","Задачи высокой сложности":"Задачи на несколько законов механики"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17229"},"9:5":{"id":"17217","teacher":"Лера Луканцева","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2773/9e874a0d79371125.png","topics":{"Признаки живого и систематика":"Систематика растений","Методы изучения природы":"Наблюдение и эксперимент","Строение и функции организмов":"Строение и функции клетки","Определение организмов по признакам":"Как определить животное по внешним признакам","Органы и поведение человека":"Нервная система человека","Человек и практическая биология":"Профилактика заболеваний","Экосистемы":"Природные сообщества","Объяснение результатов опыта":"Анализ биологического эксперимента","Биологический текст и таблицы":"Работа с биологическим текстом и таблицами","Задача о питании и энергии":"Расчёты по таблице в задании о питании"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17217"},"10:5":{"id":"17249","teacher":"Лера Луканцева","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2773/9e874a0d79371125.png","topics":{"Методы биологии и данные":"Методы биологии","Молекулярная биология и цитология":"Задачи на биосинтез белка","Генетика":"Сцепленное наследование","Клетка и процессы в организме":"Фотосинтез и хемосинтез","Многообразие организмов":"Бактерии","Эволюция и экология":"Формы видообразования","Задача на общебиологические закономерности":"Связи организмов в экосистемах"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17249"},"11:5":{"id":"17233","teacher":"Лера Луканцева","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2773/9e874a0d79371125.png","topics":{"Методы биологии и данные":"Сравнительные и статистические методы в биологии","Молекулярная биология и цитология":"Задачи по молекулярной биологии","Генетика":"Законы Менделя","Клетка и процессы в организме":"Фотосинтез и обмен веществ","Многообразие организмов":"Ткани растений","Анатомия и физиология человека":"Нервная система человека","Эволюция и экология":"Движущие силы эволюции","Анализ исследования":"Анализ биологического эксперимента","Задача на общебиологические закономерности":"Круговорот веществ в экосистемах"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17233"},"9:6":{"id":"17219","teacher":"Елизавета Куликова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2771/dbb66980013eb652.png","topics":{"События и даты":"Отечественная война 1812 года","Термины и исторические деятели":"Владимир Святославич и Ярослав Мудрый","Карта и исторический текст":"Работа с исторической картой","Изображения, схемы и культура":"Памятники культуры на иллюстрациях","Всеобщая история":"Всемирная история начала XX века","Историческая ситуация":"Причины начала Смуты"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17219"},"10:6":{"id":"17251","teacher":"Елизавета Куликова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2771/dbb66980013eb652.png","topics":{"Хронология России и мира":"Древний мир и Средние века","Процессы, места и участники":"Правление Владимира и Ярослава Мудрого","Культура и изображения":"Культура Руси в иллюстрациях","Историческая карта":"Восточные славяне на исторической карте","Причинные связи и понятия":"Реформы Ивана Грозного и их последствия"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17251"},"11:6":{"id":"17237","teacher":"Елизавета Куликова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2771/dbb66980013eb652.png","topics":{"Хронология России и мира":"Отечественная война 1812 года","Процессы, места и участники":"Восточные славяне и становление Руси","Письменный источник по истории России":"Анализ источников по истории Древней Руси","Культура и изображения":"Культура Древней Руси","Великая Отечественная война":"Коренной перелом в Великой Отечественной войне","Историческая карта":"Восточные славяне на исторической карте","Причинные связи и понятия":"Причины раздробленности русских земель","Сравнение событий":"Сравнение событий на примере Московского княжества","Историческая аргументация":"Аргументы по истории русских земель XIII–XIV веков"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17237"},"9:7":{"id":"17221","teacher":"Виктория Симакова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/1763/15ff939449725a0a.png","topics":{"Короткие записи на слух":"Понимание коротких записей на слух","Детали интервью":"Поиск деталей в интервью","Поиск информации в тексте":"Поиск информации в тексте","Проверка утверждений":"Проверка утверждений по тексту","Грамматические формы":"Present Simple и Present Continuous","Словообразование":"Правила словообразования","Письмо другу":"Структура электронного письма","Чтение вслух":"Чтение вслух","Устное интервью":"Ответы на вопросы электронного опроса","Устный монолог":"Устный монолог"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17221"},"10:7":{"id":"17244","teacher":"Виктория Симакова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/1763/15ff939449725a0a.png","topics":{"Главная мысль и факты на слух":"Проверка фактов на слух","Детали интервью":"Детали интервью","Структура текста":"Подбор заголовков к текстам","Детальное чтение":"Чтение с полным пониманием текста","Грамматика в контексте":"Глаголы действия и состояния","Словообразование":"Образование наречий","Лексика и сочетаемость":"Выбор слова по контексту","Личное электронное письмо":"Личное электронное письмо","Письменный проект по данным":"Описание данных из таблицы","Устная часть":"Ответы на вопросы электронного интервью"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17244"},"11:7":{"id":"17244","teacher":"Виктория Симакова","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/1763/15ff939449725a0a.png","topics":{"Главная мысль и факты на слух":"Проверка фактов на слух","Детали интервью":"Детали интервью","Структура текста":"Подбор заголовков к текстам","Детальное чтение":"Чтение с полным пониманием текста","Грамматика в контексте":"Глаголы действия и состояния","Словообразование":"Образование наречий","Лексика и сочетаемость":"Выбор слова по контексту","Личное электронное письмо":"Личное электронное письмо","Письменный проект по данным":"Описание данных из таблицы","Устная часть":"Ответы на вопросы электронного интервью"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17244"},"9:8":{"id":"17223","teacher":"Тима Руднев","cart":"https://foxford.ru/cart_items/purchase/entire_course/17223","topics":{"Атом и периодическая система":"Положение элемента в периодической системе","Степень окисления и связь":"Как определить степень окисления","Классы и свойства веществ":"Классификация сложных веществ","Продукты и типы реакций":"Реакции замещения и обмена","Диссоциация и ионный обмен":"Сокращённые ионные уравнения","Окисление и восстановление":"Окислители и восстановители","Безопасность и практическая работа":"Правила работы в лаборатории","Расчёты и данные о веществах":"Расчёт массовой доли элемента"},"avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2774/9a3d4db99d86675b.png"},"10:8":{"id":"17250","teacher":"Александр Чорбу","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/1105/d13b648951037787.png","topics":{"Строение атома и химическая связь":"Строение атома углерода","Формула и строение органического вещества":"Вывод формулы органического вещества","Цепочки реакций в органике":"Цепочки превращений органических веществ","Перенос электронов и электролиз":"Окисление алкенов","Распознавание и применение веществ":"Качественные реакции альдегидов"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17250"},"11:8":{"id":"17236","teacher":"Александр Чорбу","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/1105/d13b648951037787.png","topics":{"Строение атома и химическая связь":"Виды химической связи","Реакции неорганических веществ":"Химические свойства оксидов","Формула и строение органического вещества":"Изомеры и гомологи","Цепочки реакций в органике":"Цепочки превращений органических веществ","Скорость и равновесие реакций":"Химическое равновесие и принцип Ле Шателье","Перенос электронов и электролиз":"Электролиз","Растворы, pH и ионный обмен":"Реакции ионного обмена","Распознавание и применение веществ":"Как различить спирты и фенол","Короткие задачи на расчёты":"Массовая доля вещества в растворе","Большая расчётная задача":"Расчёты по уравнениям реакций в сложной задаче"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17236"},"9:9":{"id":"17224","teacher":"Василиса Кравченко","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/3013/9c143597c8048cee.png","topics":{"Смысл фрагмента":"Анализ фрагмента пьесы или прозы","Доказательство по тексту":"Подбор доказательств из текста","Выбор другого эпизода":"Выбор эпизода для ответа","Роль эпизода в произведении":"Роль эпизода в произведении","Лирический герой и образы":"Образы в лирике","Язык поэтического текста":"Тропы в стихотворении","Основание сравнения":"Как выбрать основание для сравнения стихотворений","Сравнение с опорой на оба текста":"Сопоставительный анализ двух стихотворений","Раскрытие темы сочинения":"Как раскрыть тему сочинения","Логика и грамотность сочинения":"Разбор ошибок в развёрнутом ответе"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17224"},"10:9":{"id":"17238","teacher":"Василиса Кравченко","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/3013/9c143597c8048cee.png","topics":{"Литературные приёмы":"Литературные термины и приёмы","Герои и события":"Образ Катерины в «Грозе»","Жанр, направление и поэтика":"От классицизма до модернизма","Анализ эпизода":"Анализ фрагмента в письменном ответе","Сопоставление героев и произведений":"Сопоставление на примере «Недоросля»","Стихотворная форма":"Основы анализа лирики","Выразительные средства":"Средства выразительности в стихотворении","Интерпретация лирики":"Мотивы лирики Пушкина и Лермонтова","Сопоставление стихотворений":"Сопоставление двух стихотворений","Сочинение по литературе":"Сочинение по критериям ЕГЭ"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17238"},"11:9":{"id":"17238","teacher":"Василиса Кравченко","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/3013/9c143597c8048cee.png","topics":{"Литературные приёмы":"Литературные термины и приёмы","Герои и события":"Образ Катерины в «Грозе»","Жанр, направление и поэтика":"От классицизма до модернизма","Анализ эпизода":"Анализ фрагмента в письменном ответе","Сопоставление героев и произведений":"Сопоставление на примере «Недоросля»","Стихотворная форма":"Основы анализа лирики","Выразительные средства":"Средства выразительности в стихотворении","Интерпретация лирики":"Мотивы лирики Пушкина и Лермонтова","Сопоставление стихотворений":"Сопоставление двух стихотворений","Сочинение по литературе":"Сочинение по критериям ЕГЭ"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17238"},"9:10":{"id":"17240","teacher":"Влад Сафьянов","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2772/b221fc60e5f1c8a0.png","topics":{"Горные породы и рельеф":"Залегание горных пород","Границы и координаты":"Географические координаты","Природные зоны и деятельность человека":"Природопользование","Погода и атмосфера":"Чтение синоптической карты","Масштаб и профиль рельефа":"Построение профиля рельефа","Выбор участка на карте":"Рельеф и растительность на топографической карте","Климат, освещённость и время":"Движение Земли и продолжительность дня","Население и миграция":"Миграционный и естественный прирост","Страны, регионы и хозяйство":"Регионы России","Географические понятия в тексте":"Как извлечь географическую информацию из текста"},"cart":"https://foxford.ru/cart_items/purchase/entire_course/17240"},"10:4":{"id":"17243","teacher":"Сергей Горбачёв","topics":{"Поиск и связи данных":"Графы в первом задании","Кодирование и объём памяти":"Кодирование по условию Фано","Алгоритмы исполнителей":"Исполнители и задание 6","Таблицы и зависимости":"Функции электронных таблиц"},"avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2769/cd8a80d8a2123ec9.png","cart":"https://foxford.ru/cart_items/purchase/entire_course/17243"},"11:4":{"id":"17255","teacher":"Сергей Горбачёв","topics":{"Поиск и связи данных":"Отбор записей в базе данных","Логические выражения":"Логика в задачах на делимость","Кодирование и объём памяти":"Кодирование звука и изображений","Алгоритмы исполнителей":"Алгоритмы исполнителей на Python, задание 6","Перебор и системы счисления":"Системы счисления в задании 14","Таблицы и зависимости":"Обработка таблиц в задании 9","Рекурсия и подсчёт программ":"Расчёт рекурсивных функций","Стратегия игры":"Игра с одной кучей","Поиск по числам и строкам":"Поиск закономерностей в строках","Обработка больших наборов данных":"Кластеризация данных в задании 27"},"avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2769/cd8a80d8a2123ec9.png","cart":"https://foxford.ru/cart_items/purchase/entire_course/17255"},"9:4":{"id":"17257","teacher":"Сергей Горбачёв","topics":{"Объём текста и декодирование":"Кодирование и расшифровка данных","Логика и поиск":"Проверка логического выражения","Маршруты на графе":"Разбор графов и схем","Команды и ветвления":"Линейные команды исполнителя","Адреса и запись чисел":"Сравнение чисел в разных системах счисления","Поиск файлов и информации":"Поисковые запросы с двумя множествами","Электронные таблицы":"Работа в Excel","Программа для исполнителя":"Путь Робота в КуМире","Программирование":"Циклы на Python"},"avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/2769/cd8a80d8a2123ec9.png","cart":"https://foxford.ru/cart_items/purchase/entire_course/17257"},"10:11":{"id":"17242","teacher":"Нина Максимова","cart":"https://foxford.ru/cart_items/purchase/entire_course/17242","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/1010/b5d2baf12033a6e1.png","topics":{"Расчёты и выбор варианта":"Единицы измерения и сравнение вариантов","Графики и диаграммы":"Чтение таблиц и диаграмм","Вычисления и формулы":"Вычисления с числами и формулами","Вероятность":"Как найти вероятность события","Логика и смекалка":"Разбор логических утверждений","Планиметрия":"Треугольники и их углы","Стереометрия":"Задачи на многогранники","Проценты и текстовые задачи":"Решение текстовых задач","Уравнения и неравенства":"Неравенства на числовой прямой","Свойства чисел":"Задачи на свойства целых чисел"}},"11:11":{"id":"17242","teacher":"Нина Максимова","cart":"https://foxford.ru/cart_items/purchase/entire_course/17242","avatar":"https://uploads-foxford-ru.ngcdn.ru/uploads/teacher/transparent_photo/1010/b5d2baf12033a6e1.png","topics":{"Расчёты и выбор варианта":"Единицы измерения и сравнение вариантов","Графики и диаграммы":"Чтение таблиц и диаграмм","Вычисления и формулы":"Вычисления с числами и формулами","Вероятность":"Как найти вероятность события","Логика и смекалка":"Разбор логических утверждений","Планиметрия":"Треугольники и их углы","Стереометрия":"Задачи на многогранники","Проценты и текстовые задачи":"Решение текстовых задач","Уравнения и неравенства":"Неравенства на числовой прямой","Свойства чисел":"Задачи на свойства целых чисел"}}}
+const lessonIndex={"17203":{"Сжатое изложение":{"numbers":[8]},"Главные члены предложения":{"numbers":[16]},"Обособление обстоятельств":{"numbers":[29]},"Н и НН в суффиксах разных частей речи":{"numbers":[1]},"Типы связи в словосочетании":{"numbers":[10]},"Сочинение-рассуждение":{"numbers":[6]}},"17204":{"Степень с целым показателем":{"numbers":[6]},"Квадратные уравнения":{"numbers":[3]},"Статистика и вероятность":{"numbers":[31]},"Свойства функций":{"numbers":[22]},"Текстовые задачи":{"numbers":[17]},"Теорема Пифагора":{"numbers":[18]}},"17207":{"Расчёты на примере выбора печи для бани":{"numbers":[17]},"Арифметический квадратный корень":{"numbers":[5]},"Квадратные неравенства":{"numbers":[14]},"Классическая вероятность":{"numbers":[29]},"Построение графиков функций":{"numbers":[55]},"Арифметическая прогрессия":{"numbers":[35]},"Задачи на движение по воде":{"numbers":[48]},"Геометрия треугольника":{"numbers":[8]},"Доказательства в задачах с несколькими фигурами":{"numbers":[47]},"Сложные задачи на комбинации фигур":{"numbers":[49]}},"17209":{"Как сократить текст изложения":{"numbers":[1]},"Основа простого предложения":{"numbers":[30]},"Разбор орфограмм в заданиях 6 и 7":{"numbers":[7]},"Нормы образования форм слов":{"numbers":[23]},"Преобразование словосочетаний":{"numbers":[25]},"Работа над сочинением 13.3":{"numbers":[18]}},"17215":{"Право и его источники":{"numbers":[59]},"Духовная культура":{"numbers":[8]},"Социализация личности":{"numbers":[40]},"Деньги и финансы":{"numbers":[18]},"Органы государственной власти":{"numbers":[55]},"Выводы по результатам опроса":{"numbers":[13]},"Правонарушения и ответственность":{"numbers":[59]},"Обоснование ответа в открытых заданиях":{"numbers":[42]},"Работа с текстом и составление плана":{"numbers":[19]}},"17217":{"Систематика растений":{"numbers":[10]},"Наблюдение и эксперимент":{"numbers":[2]},"Строение и функции клетки":{"numbers":[4]},"Как определить животное по внешним признакам":{"numbers":[51]},"Нервная система человека":{"numbers":[45]},"Профилактика заболеваний":{"numbers":[48]},"Природные сообщества":{"numbers":[8]},"Анализ биологического эксперимента":{"numbers":[53]},"Работа с биологическим текстом и таблицами":{"numbers":[50,52]},"Расчёты по таблице в задании о питании":{"numbers":[50]}},"17219":{"Отечественная война 1812 года":{"numbers":[38]},"Владимир Святославич и Ярослав Мудрый":{"numbers":[5]},"Работа с исторической картой":{"numbers":[58]},"Памятники культуры на иллюстрациях":{"numbers":[3]},"Всемирная история начала XX века":{"numbers":[53]},"Причины начала Смуты":{"numbers":[19]}},"17221":{"Понимание коротких записей на слух":{"numbers":[6]},"Поиск деталей в интервью":{"numbers":[33]},"Поиск информации в тексте":{"numbers":[8]},"Проверка утверждений по тексту":{"numbers":[10]},"Present Simple и Present Continuous":{"numbers":[6]},"Правила словообразования":{"numbers":[16]},"Структура электронного письма":{"numbers":[9]},"Чтение вслух":{"numbers":[17]},"Ответы на вопросы электронного опроса":{"numbers":[17]},"Устный монолог":{"numbers":[24]}},"17223":{"Положение элемента в периодической системе":{"numbers":[4]},"Как определить степень окисления":{"numbers":[12]},"Классификация сложных веществ":{"numbers":[18]},"Реакции замещения и обмена":{"numbers":[20]},"Сокращённые ионные уравнения":{"numbers":[29]},"Окислители и восстановители":{"numbers":[34]},"Правила работы в лаборатории":{"numbers":[26]},"Расчёт массовой доли элемента":{"numbers":[13]}},"17224":{"Анализ фрагмента пьесы или прозы":{"numbers":[4]},"Подбор доказательств из текста":{"numbers":[17]},"Выбор эпизода для ответа":{"numbers":[4]},"Роль эпизода в произведении":{"numbers":[4]},"Образы в лирике":{"numbers":[8]},"Тропы в стихотворении":{"numbers":[5]},"Как выбрать основание для сравнения стихотворений":{"numbers":[9]},"Сопоставительный анализ двух стихотворений":{"numbers":[9]},"Как раскрыть тему сочинения":{"numbers":[10]},"Разбор ошибок в развёрнутом ответе":{"numbers":[17]}},"17225":{"Геометрия на плоскости в задаче 17":{"numbers":[11]},"Задачи с призмами":{"numbers":[16]},"Расчёт вероятностей в заданиях 4 и 5":{"numbers":[24]},"Применение производной в оптимизации":{"numbers":[20]},"Решение задач про кредиты":{"numbers":[15]},"Уравнения из задания 13":{"numbers":[4]},"Неравенства из задания 15":{"numbers":[7]},"Параметры в задании 18":{"numbers":[12]},"Теория чисел для задания 19":{"numbers":[1]}},"17228":{"Как определить стиль текста":{"numbers":[23]},"Ударения и паронимы":{"numbers":[10,46]},"Грамматические ошибки в предложении":{"numbers":[1]},"Гласные и согласные в корнях и приставках":{"numbers":[64,66]},"Н и НН в разных частях речи":{"numbers":[57]},"Запятые при обособленных членах предложения":{"numbers":[34]},"Запятые в сложноподчинённом предложении":{"numbers":[30]},"Средства выразительности":{"numbers":[50]},"Смысловая связь частей текста":{"numbers":[6]},"Комментарий к позиции автора в сочинении":{"numbers":[6,11]}},"17231":{"Деятельность человека":{"numbers":[6]},"Прибыль и издержки":{"numbers":[26]},"Социализация и социальные роли":{"numbers":[13]},"Политическая система и государство":{"numbers":[36]},"Трудовое право":{"numbers":[61]},"Спрос и предложение":{"numbers":[23]},"Основы конституционного строя":{"numbers":[45]}},"17233":{"Сравнительные и статистические методы в биологии":{"numbers":[10]},"Законы Менделя":{"numbers":[12]},"Фотосинтез и обмен веществ":{"numbers":[5]},"Ткани растений":{"numbers":[41]},"Нервная система человека":{"numbers":[25]},"Движущие силы эволюции":{"numbers":[57]},"Анализ биологического эксперимента":{"numbers":[10]},"Круговорот веществ в экосистемах":{"numbers":[52]}},"17236":{"Виды химической связи":{"numbers":[4]},"Химические свойства оксидов":{"numbers":[23]},"Изомеры и гомологи":{"numbers":[34]},"Цепочки превращений органических веществ":{"numbers":[49]},"Химическое равновесие и принцип Ле Шателье":{"numbers":[10]},"Электролиз":{"numbers":[18]},"Реакции ионного обмена":{"numbers":[12]},"Как различить спирты и фенол":{"numbers":[46]},"Массовая доля вещества в растворе":{"numbers":[20]},"Расчёты по уравнениям реакций в сложной задаче":{"numbers":[21,71]}},"17237":{"Отечественная война 1812 года":{"numbers":[29]},"Восточные славяне и становление Руси":{"numbers":[2]},"Анализ источников по истории Древней Руси":{"numbers":[3]},"Культура Древней Руси":{"numbers":[8]},"Коренной перелом в Великой Отечественной войне":{"numbers":[54]},"Восточные славяне на исторической карте":{"numbers":[2]},"Причины раздробленности русских земель":{"numbers":[4]},"Сравнение событий на примере Московского княжества":{"numbers":[6]},"Аргументы по истории русских земель XIII–XIV веков":{"numbers":[5]}},"17238":{"Литературные термины и приёмы":{"numbers":[2]},"Образ Катерины в «Грозе»":{"numbers":[4]},"От классицизма до модернизма":{"numbers":[3]},"Анализ фрагмента в письменном ответе":{"numbers":[5,6]},"Сопоставление на примере «Недоросля»":{"numbers":[8,9]},"Основы анализа лирики":{"numbers":[6]},"Средства выразительности в стихотворении":{"numbers":[5]},"Мотивы лирики Пушкина и Лермонтова":{"numbers":[10]},"Сопоставление двух стихотворений":{"numbers":[11]},"Сочинение по критериям ЕГЭ":{"numbers":[12]}},"17240":{"Залегание горных пород":{"numbers":[1]},"Географические координаты":{"numbers":[7]},"Природопользование":{"numbers":[25]},"Чтение синоптической карты":{"numbers":[2]},"Построение профиля рельефа":{"numbers":[8]},"Рельеф и растительность на топографической карте":{"numbers":[9]},"Движение Земли и продолжительность дня":{"numbers":[12]},"Миграционный и естественный прирост":{"numbers":[5]},"Регионы России":{"numbers":[34]},"Как извлечь географическую информацию из текста":{"numbers":[16]}},"17241":{"Задачи на окружности":{"numbers":[10]},"Площади и объёмы призм":{"numbers":[16]},"Классическая вероятность":{"numbers":[22]},"Преобразование рациональных выражений":{"numbers":[2]},"Геометрический смысл производной":{"numbers":[19]},"Проценты и кредиты":{"numbers":[14]},"Тригонометрические уравнения":{"numbers":[4]},"Решение неравенств":{"numbers":[29]},"Системы уравнений с параметром":{"numbers":[12]}},"17242":{"Единицы измерения и сравнение вариантов":{"numbers":[16,17]},"Чтение таблиц и диаграмм":{"numbers":[30]},"Вычисления с числами и формулами":{"numbers":[1]},"Как найти вероятность события":{"numbers":[22]},"Разбор логических утверждений":{"numbers":[36]},"Треугольники и их углы":{"numbers":[10]},"Задачи на многогранники":{"numbers":[18]},"Решение текстовых задач":{"numbers":[5]},"Неравенства на числовой прямой":{"numbers":[27]},"Задачи на свойства целых чисел":{"numbers":[34]}},"17244":{"Проверка фактов на слух":{"numbers":[15]},"Детали интервью":{"numbers":[18]},"Подбор заголовков к текстам":{"numbers":[27]},"Чтение с полным пониманием текста":{"numbers":[19]},"Глаголы действия и состояния":{"numbers":[2]},"Образование наречий":{"numbers":[19]},"Выбор слова по контексту":{"numbers":[38]},"Личное электронное письмо":{"numbers":[8]},"Описание данных из таблицы":{"numbers":[20]},"Ответы на вопросы электронного интервью":{"numbers":[32]}},"17245":{"Личные окончания глаголов":{"numbers":[1]},"Н и НН в разных частях речи":{"numbers":[29]},"Запятые при обособленных членах предложения":{"numbers":[39]},"Запятые в сложноподчинённом предложении":{"numbers":[48]},"Смысловая связь частей текста":{"numbers":[6]},"Позиция автора в сочинении":{"numbers":[11]}},"17248":{"Деятельность человека":{"numbers":[5]},"Прибыль и издержки":{"numbers":[23]},"Социализация и социальные роли":{"numbers":[12]},"Политическая система и государство":{"numbers":[32]},"Трудовое право":{"numbers":[54]},"Спрос и предложение":{"numbers":[21]},"Основы конституционного строя":{"numbers":[40]}},"17249":{"Методы биологии":{"numbers":[1]},"Задачи на биосинтез белка":{"numbers":[12]},"Сцепленное наследование":{"numbers":[20]},"Фотосинтез и хемосинтез":{"numbers":[10]},"Бактерии":{"numbers":[7]},"Формы видообразования":{"numbers":[25]},"Связи организмов в экосистемах":{"numbers":[29]}},"17250":{"Строение атома углерода":{"numbers":[1]},"Вывод формулы органического вещества":{"numbers":[5]},"Цепочки превращений органических веществ":{"numbers":[35]},"Окисление алкенов":{"numbers":[12]},"Качественные реакции альдегидов":{"numbers":[26]}},"17251":{"Древний мир и Средние века":{"section":"1.1"},"Правление Владимира и Ярослава Мудрого":{"section":"1.3"},"Культура Руси в иллюстрациях":{"section":"1.2"},"Восточные славяне на исторической карте":{"section":"1.2"},"Реформы Ивана Грозного и их последствия":{"section":"2.3"}}}
 // KTP end
-const program=()=>curriculum[`${8+s.grade}:${s.subject}`]
+// Корзины курсов экзаменов.xlsx. Программа и описание тарифов привязаны к ID курса.
+const otherIds={'11:0':['17241']}
+const courseLabels={"17204":"Школьная программа","17207":"ОГЭ 2027","17241":"ЕГЭ 2027 · С 0 до 70","17225":"ЕГЭ 2027 · С 60 до 100","17203":"Школьная программа","17209":"ОГЭ 2027","17245":"ЕГЭ 2028","17228":"ЕГЭ 2027","17215":"ОГЭ 2027","17248":"ЕГЭ 2028","17231":"ЕГЭ 2027","17212":"ОГЭ 2027","17247":"ЕГЭ 2028","17229":"ЕГЭ 2027","17217":"ОГЭ 2027","17249":"ЕГЭ 2028","17233":"ЕГЭ 2027","17219":"ОГЭ 2027","17251":"ЕГЭ 2028","17237":"ЕГЭ 2027","17221":"ОГЭ 2027","17244":"ЕГЭ 2027","17223":"ОГЭ 2027","17250":"ЕГЭ 2028","17236":"ЕГЭ 2027","17224":"ОГЭ 2027","17238":"ЕГЭ 2027","17240":"ОГЭ 2027","17243":"ЕГЭ 2028","17255":"ЕГЭ 2027","17257":"ОГЭ 2027","17242":"ЕГЭ 2027"}
+const byId=new Map(Object.values(curriculum).filter(p=>p.id).map(p=>[p.id,p]))
+const courseKey=()=> (8+s.grade)+':'+s.subject
+const courseChoices=()=>{
+ const key=courseKey(),main=curriculum[key]
+ return main?[main,...(otherIds[key]||[]).map(id=>byId.get(id)).filter(Boolean)]:[]
+}
+function program(){
+ const list=courseChoices()
+ return list.find(p=>p.id===s.courseId)||(s.grade===3&&s.subject===0&&s.goal===0?list[1]:list[0])
+}
+function normalizeSelection(id=s.courseId){
+ if(s.subject!==null&&!subjectOptions().some(row=>row[2]===s.subject)){
+  s.subject=null;s.goal=null;s.scores=fresh().scores;s.step=1;s.bridge=false
+ }
+ if(s.goal!==null&&!goals()[s.goal]){s.goal=null;s.step=2;s.bridge=false}
+ if(id&&courseChoices().some(p=>p.id===id))s.courseId=id
+ else if(id){delete s.courseId;s.tariff=null;s.preference=null;s.view='week'}
+}
+const instructor=()=>program()||curriculum['9:'+s.subject]
+
+const courseTitle=p=>p.id==='17241'?'Математика с 0 до 70':p.id==='17225'?'Математика с 60 до 100':subject()
+function coursePicker(a){
+ const list=courseChoices(),p=program()
+ if(!p?.id)return ''
+ if(list.length===1)return `<section class="paperBlock cartSummary"><h3>${courseTitle(p)} · ${courseLabels[p.id].split(' · ')[0]}</h3>${s.grade===0?'<p>Это курс по школьной программе 8 класса. Он поможет повторить основы. Задания ОГЭ нужно отрабатывать отдельно.</p>':''}</section>`
+ return `<div class="grid options supportChoices" role="group" aria-label="Выбери курс">${list.map(item=>{
+  const active=item.id===p.id
+  return `<button type="button" class="choice${active?' selected':''}" data-course="${item.id}" aria-pressed="${active}"><span class="name"><b>${courseTitle(item)}</b><small>${item.teacher} · ЕГЭ 2027</small></span><span class="radio">${icon('check',16)}</span></button>`
+ }).join('')}</div>`
+}
+function switchCourse(id){
+ if(!courseChoices().some(p=>p.id&&p.id===id)||id===program()?.id)return
+ s.courseId=id
+ s.tariff=null
+ s.preference=null
+ s.view='week'
+ mini.select()
+ render(false)
+ document.querySelector('[data-course="'+id+'"]')?.focus({preventScroll:true})
+}
+const changeCourse=()=>courseChoices().length>1?'<button type="button" class="textBtn" data-act="courses">Выбрать другой курс</button>':''
 const courseLink=()=>program()?.id?'https://foxford.ru/courses/'+program().id+'/landing':courseUrl()
 const matchingTopics=a=>[...new Set(a.priorities.map(i=>program()?.topics[topics()[i]]).filter(Boolean))].slice(0,3)
 // Only 17228 has separate, confirmed tariff details.
@@ -1015,8 +1068,7 @@ const courseIndex={
   self:'Занятия в записи, автоматическая проверка заданий и общий чат с учениками.',
   guided:'Эфиры с чатом и записи, личный чат с куратором и ручная проверка заданий второй части.',
   common:'В обоих тарифах есть записи, домашние задания, тренажёры и пробники.',
-  demo:true,
-  checkout:{}
+  demo:true
  }
 }
 const offer=()=>courseIndex[program()?.id]
@@ -1028,12 +1080,7 @@ const currentView=()=>onCourse()&&['tariffs','compare','message'].includes(s.vie
 const focusTopics=a=>a.priorities.map(i=>topics()[i])
 const duration=m=>[Math.floor(m/60)?Math.floor(m/60)+' ч':'',m%60?m%60+' мин':''].filter(Boolean).join(' ')
 const exactHours=()=>Number.isFinite(s.exact)&&s.exact>=0.5&&s.exact<=168?s.exact:null
-function invitation(n){
- if(!Number.isInteger(n)||n<=0)return 'это время'
- const d=n%10,h=n%100
- if(h>=11&&h<=14)return `эти ${n} часов`
- return d===1?`этот ${n} час`:`эти ${n} ${d>=2&&d<=4?'часа':'часов'}`
-}
+
 function allocation(){
  const n=exactHours(), minutes=n!==null?Math.round(n*60):[90,180,300,420][s.hours]||180
  const label=n!==null?scoreText(n)+' ч':['до 2 ч','2–4 ч','4–6 ч','> 6 ч'][s.hours]||'Не указано'
@@ -1047,7 +1094,7 @@ function allocation(){
  for(const i of order.slice(0,left))mins[i]++
  return {minutes,mins,label,n}
 }
-function workload(a){
+function workload(){
  const {minutes,mins,label,n}=allocation()
  const kinds=['Теория','Практика','Разбор ошибок','Работа с волнением']
  const colors=['#184bb7','#008874','#eb6600','#a84686']
@@ -1057,70 +1104,144 @@ function workload(a){
   start+=m
   return arc
  }).join('')
- const focus=topics()[a.focus]
- const note=[
-  `Начни с короткого разбора по теме «${focus}». Затем закрой конспект и попробуй выполнить задание самостоятельно.`,
-  `По теме «${focus}» сначала реши задание без подсказок. Посмотри разбор только того шага, на котором возникла трудность.`,
-  `Занятия с репетитором входят в общее время. Если теорию уже разобрали вместе, между встречами потренируйся на заданиях по теме «${focus}».`,
-  `Учти в этом времени занятия на курсах. Если тему «${focus}» уже прошли, замени повторный просмотр самостоятельной практикой.`
- ][s.prep]
  return `<section class="paperBlock loadCard"><h2>Как распределить время</h2>
  <p class="contextLine">${subject()} · ${s.prep===0?'Начинаю подготовку':prepAnswers[s.prep][0]}</p>
  <div class="loadBody"><div class="wheel" aria-hidden="true">
  <svg viewBox="0 0 120 120" fill="none" stroke-width="15"><g transform="rotate(-90 60 60)">${arcs}</g></svg>
  <div><strong>${label}</strong><span>в неделю</span></div></div>
  <div class="loadKey"><p>${n===null?'Пример на '+duration(minutes):'Рекомендация на неделю'}</p>
- <ul>${mins.map((m,i)=>`<li><i style="background:${colors[i]}"></i><span>${kinds[i]}</span><b>${duration(m)}</b></li>`).join('')}</ul></div></div>
- <p class="loadAdvice">${note}</p><p>${calm[s.stress]}</p></section>`
+ <ul>${mins.map((m,i)=>`<li><i style="background:${colors[i]}"></i><span>${kinds[i]}</span><b>${duration(m)}</b></li>`).join('')}</ul></div></div></section>`
 }
-function coach(words,a){
- const c=matchingTopics(a).length?program():null
- return `<section class="paperBlock coach"><div class="author">${c?.avatar?`<span class="portrait" aria-hidden="true">${c.teacher[0]}<img src="${c.avatar}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span>`:c?`<span class="portrait" aria-hidden="true">${c.teacher[0]}</span>`:`<span class="stamp">${doodle('books',2)}</span>`}<strong>${c?.teacher||'Фоксфорд'}</strong></div><p>${words}</p></section>`
+function studyTip(){
+ const tips=[
+  oge()?'Я советую закрыть разбор и заново решить задачу на чистом листе. Сравни, где у тебя получилось короче.':'Я предлагаю сначала наметить ход решения без вычислений. Потом проверь каждый переход и объясни, почему он верный.',
+  oge()?'Я советую после разбора объяснить ответ своими словами. Найди ещё один пример в тексте и проверь себя.':'Я предлагаю собрать три примера, в которых легко ошибиться. Для каждого запиши, чем можно обосновать ответ.',
+  'Я советую к каждому понятию подобрать пример из жизни. Объясни, какие признаки понятия в нём видны.',
+  'Я предлагаю сначала представить, что происходит в задаче. Сделай набросок и подпиши величины с единицами измерения.',
+  'Я советую сначала проверить решение на маленьком примере, который легко разобрать вручную. Потом попробуй изменить одно условие.',
+  'Я предлагаю нарисовать схему по памяти. Сверь её с учебником и другим цветом добавь то, что упустил.',
+  'Я советую связать событие с его причиной и последствием. Попробуй объяснить эту связь без конспекта.',
+  'Я предлагаю разобрать один пример и придумать свой с той же конструкцией. Прочитай оба вслух.',
+  oge()?'Я советую взять два знакомых вещества и сравнить их. Запиши по одному сходству и различию, которые сможешь объяснить.':'Я предлагаю сначала предсказать результат реакции. Потом составь уравнение и проверь баланс атомов.',
+  'Я советую выбрать один эпизод и объяснить, какую мысль он подтверждает. Подкрепи ответ деталью из текста.',
+  'Я предлагаю открыть карту и найти на ней пример к теме. Объясни, какие условные обозначения помогли тебе сделать вывод.',
+  'Я советую сначала прикинуть ответ в уме. После вычислений проверь, подходит ли результат по смыслу и в тех ли он единицах.'
+ ]
+ return tips[s.subject]
+}
+function coach(words){
+ const c=instructor()
+ return `<section class="paperBlock coach"><div class="author"><span class="portrait" aria-hidden="true">${c.teacher[0]}${c.avatar?`<img src="${c.avatar}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><strong>${c.teacher}</strong></div><p>${words}</p></section>`
+}
+// Dates are Moscow calendar days. Lesson order alone cannot establish that a class took place.
+function planMessage(a,now=new Date()){
+ if(s.subject===3)return 'Перед решением задачи нарисуй схему и подпиши известные величины. Попробуй объяснить, какой закон здесь работает, и только потом подставляй числа.'
+ const focus=topics()[a.focus]
+ if(!a.gaps.length)return `По твоим оценкам цель достигнута по всем темам. Для проверки возьми новое задание по теме «${focus}» и реши его без подсказок.`
+ const p=program()
+ const matches=[]
+ for(const i of a.priorities){
+  const title=p?.topics[topics()[i]]
+  if(!title)continue
+  const info=lessonIndex[p.id]?.[title]||{}
+  const numbers=info.numbers||[]
+  if(matches.some(m=>m.title===title||m.numbers.some(n=>numbers.includes(n))||info.section&&m.section===info.section))continue
+  matches.push({...info,numbers,title,i})
+ }
+ if(!matches.length)return `Давай начнём с темы «${focus}». ${studyTip()}`
+ const today=matches.some(m=>m.date)?new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(now):null
+ const recorded=m=>m.recording&&(!m.date||m.date<today)
+ const upcoming=m=>m.date&&m.date>=today
+ const first=matches.find(recorded)||matches[0]
+ const rest=matches.filter(m=>m!==first)
+ const second=rest.filter(upcoming).sort((a,b)=>a.date.localeCompare(b.date))[0]||rest[0]
+ function describe(m,other){
+  const topic=`«${m.title.replaceAll('«','„').replaceAll('»','“')}»`
+  if(recorded(m))return m.date
+   ?`Тему ${topic} мы уже прошли. ${other?'Посмотри запись занятия.':'Начни с записи занятия.'}`
+   :`По теме ${topic} есть запись занятия. ${other?'Посмотри её для закрепления.':'Предлагаю начать с неё.'}`
+  if(upcoming(m)){
+   const when=m.date===today?'сегодня':new Date(m.date+'T12:00:00Z').toLocaleDateString('ru-RU',{day:'numeric',month:'long',timeZone:'Europe/Moscow'})
+   return `${other?'А тему':'Тему'} ${topic} разберём ${when}.`
+  }
+  const position=m.section?'раздел '+m.section:m.numbers.length
+   ?(m.numbers.length===1?'занятие № ':'занятия № ')+m.numbers.join(' и '):''
+  if(other){
+   const where=m.section?'в разделе '+m.section:m.numbers.length
+    ?(m.numbers.length===1?'на занятии № ':'на занятиях № ')+m.numbers.join(' и '):''
+   return where?`А тему ${topic} мы разбираем ${where}.`:`Ещё тебе пригодится разбор темы ${topic}.`
+  }
+  return `По твоим ответам я советую начать с темы ${topic}${position?' ('+position+')':''}.`
+ }
+ const parts=[describe(first,false)]
+ if(first.numbers.length===1&&!first.date&&first.recording===undefined){
+  parts.push(s.prep===2?'Если запись уже доступна, посмотри её перед встречей с репетитором.':'Если запись уже доступна, посмотри её в личном кабинете.')
+ }
+ if(second)parts.push(describe(second,true))
+ else {
+  const task=nextAction(first.i)
+  parts.push(`Для практики попробуй ${task[0].toLowerCase()+task.slice(1)}.`)
+ }
+ return parts.join(' ')
 }
 function pathway(a){
  const themes=a.priorities.map((i,j)=>{
   const task=nextAction(i)
   return `<li><div class="topicTop"><span>${taskNo(i)} · ${taskWeight(i)}</span><span>${scoreText(s.scores[i])} из 5</span></div><h3>${topics()[i]}</h3><p>${['Попробуй','Следующая цель —','Для закрепления попробуй'][j]} ${task[0].toLowerCase()+task.slice(1)}.</p></li>`
  }).join('')
- const invitationText=offer()&&matchingTopics(a).length?`Твой план готов! На моём курсе есть всё, чтобы его реализовать. Давай проведём ${invitation(exactHours())} с максимальной пользой 💜`:`Твой план готов! Давай проведём ${invitation(exactHours())} с максимальной пользой. Посмотри, с чего можно начать на курсе.`
- return `<h2>План на первую неделю</h2><p>${a.gaps.length?'Начни с того, что пока даётся сложнее.':'Все навыки уже на уровне цели. Проверь их на практике.'} Порядок тем можно менять.</p>
- <ol class="priorityList">${themes}</ol>${workload(a)}${coach(invitationText,a)}`
+ return `${workload()}${coach(planMessage(a))}
+ <h2>План на первую неделю</h2><p>${a.gaps.length?'Начни с того, что пока даётся сложнее.':'Все навыки уже на уровне цели. Проверь их на практике.'} Порядок тем можно менять.</p>
+ <ol class="priorityList">${themes}</ol>`
 }
 function firstWeek(a){
  const c=offer(),p=program(),focus=topics()[a.focus]
  const topicsToShow=matchingTopics(a),first=p?.topics[focus]
- const phrase=first?
-  `${c?'Я бы начала':'Начни'} с темы «${focus}». Посмотри разбор и попробуй выполнить похожее задание без подсказок.`:
-  `В плане на первом месте «${focus}». ${topicsToShow.length?'Начни с самостоятельной практики. На курсе можно разобрать другие темы из твоего плана.':'Реши одно задание без подсказок и проверь себя по ответу. Сверь темы ниже с программой перед выбором курса.'}`
- const format=topicsToShow.length&&p.id?
-  `<h3>Как устроен курс</h3><p>${p.id==='17241'?'Курс «С 0 до 70» поможет освоить основу. Для более высокой цели понадобится дополнительная практика. ':''}Можно заниматься онлайн и пересматривать записи.${s.grade>0?' Для практики есть тренажёры и пробные варианты.':''} Условия доступа зависят от тарифа.</p>`:
-  `<h3>Как выбрать курс</h3><p>Проверь, есть ли занятия по нужным темам, практика и разбор ошибок. Уточни, можно ли смотреть записи в удобное время.</p>`
- return `<h2>Твоя первая неделя с Фоксфордом</h2>${coach(phrase,a)}
+ const step=nextAction(a.focus)
+ const practice=step[0].toLowerCase()+step.slice(1)
+ const lesson=first?`На моём курсе обрати внимание на тему «${first}».`:''
+ const phrase=focus==='Алгоритмы исполнителей'
+  ?`Давай разберём алгоритм по шагам. Я советую после каждой команды записывать, что изменилось. Затем запусти алгоритм и сравни результат со своими записями. ${lesson}`
+  :!a.gaps.length
+  ?`Для проверки я предлагаю взять задание по теме «${focus}» из нового варианта. Реши его без подсказок и объясни каждый шаг. ${lesson}`
+  :`Я предлагаю начать с темы «${focus}». Попробуй ${practice}. ${lesson||'Если возникнет вопрос, запиши его рядом с решением. Так будет проще понять, что повторить.'}`
+ const levelNote=p?.id==='17241'&&s.goal>0?'Курс «С 0 до 70» поможет освоить основу. Для более высокой цели понадобится дополнительная практика. ':''
+ const format=topicsToShow.length&&p?.id?
+  `<h3>Как устроен курс</h3><p>${levelNote}Можно заниматься онлайн и пересматривать записи.${s.grade>0?' Для практики есть тренажёры и пробные варианты.':''} Условия доступа зависят от тарифа.</p>`:
+  `<h3>Как выбрать курс</h3><p>${levelNote}Проверь, есть ли занятия по нужным темам, практика и разбор ошибок. Уточни, можно ли смотреть записи в удобное время.</p>`
+ return `<h2>Твоя первая неделя с Фоксфордом</h2>${coursePicker(a)}${coach(phrase)}
  <section class="weekTopics"><h3>${topicsToShow.length?'Уже есть в программе':'Темы из твоего плана'}</h3>
  <ul>${(topicsToShow.length?topicsToShow:focusTopics(a)).map(t=>`<li>${topicsToShow.length?icon('check',20):'• '}${t}</li>`).join('')}</ul>
- <p>${['Начни с вводного разбора.','Сначала попробуй решить задание без подсказок.','Принеси на встречу с репетитором два вопроса по практике.','Сверь темы с тем, что вы уже разобрали на занятиях.'][s.prep]} Порядок тем выбираешь ты${c?' — самостоятельно или вместе с куратором':''}.</p></section>
+ <p>${['Я советую двигаться по одной теме за раз.','Я советую через день повторить то, что далось сложнее всего.','Я предлагаю обсудить с репетитором два самых трудных шага.','Я советую пропустить знакомые объяснения и перейти к практике.'][s.prep]} Порядок тем выбираешь ты${c?' — самостоятельно или вместе с куратором':''}.</p></section>
  <section class="paperBlock">${format}</section>`
+}
+function checkoutInfo(current){
+ const p=program()
+ if(!p?.cart)return `<p class="checkoutInfo">${p?.id?'Сверь условия на странице курса.':'В каталоге найди подходящий курс.'} Тебе подходит формат «${modeName(current)}».</p>`
+ return `<section class="paperBlock cartSummary">
+ <div class="author">${p.avatar?`<span class="portrait" aria-hidden="true">${p.teacher[0]}<img src="${p.avatar}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span>`:`<span class="portrait" aria-hidden="true">${p.teacher[0]}</span>`}
+ <div><h3>${courseTitle(p)} · ${grades[s.grade][0]}</h3><span>${p.teacher} · ${courseLabels[p.id].split(" · ")[0]}</span></div></div>
+ ${offer()?'<p>«Я уже жду тебя на курсе!»</p>':''}
+ ${changeCourse()}</section>`
 }
 const compareButton=()=>'<button type="button" class="textBtn" data-act="compare">Сравнить тарифы</button>'
 function tariffChoice(a){
  const c=offer(),focus=program()?.topics[topics()[a.focus]]||topics()[a.focus],current=chosen()
  if(!current)return `<h2>Твой вариант подготовки</h2>
- <div class="paperBlock"><h3>Хочешь сам выбирать порядок тем или нужна помощь куратора?</h3>
+ <div class="paperBlock">${program()?.id?`<span class="eyeline">${program().teacher} · ${courseLabels[program().id]}</span>`:""}<h3>Хочешь сам выбирать порядок тем или нужна помощь куратора?</h3>
  <p>Например, решить, когда перейти от темы «${focus}» к следующей.</p></div>
- <div class="grid options supportChoices">${[['self','Выберу сам','Мне удобно заниматься в своём темпе'],['guided','Нужна помощь куратора','Хочу обсудить порядок тем и получить обратную связь']].map(([k,t,h])=>`<button class="choice" data-prefer="${k}"><span class="name"><b>${t}</b><small>${h}</small></span><span class="radio">${icon('check',16)}</span></button>`).join('')}</div>`
+ <div class="grid options supportChoices">${[['self','Выберу сам','Мне удобно заниматься в своём темпе'],['guided','Нужна помощь куратора','Хочу обсудить порядок тем и получить обратную связь']].map(([k,t,h])=>`<button class="choice" data-prefer="${k}"><span class="name"><b>${t}</b><small>${h}</small></span><span class="radio">${icon('check',16)}</span></button>`).join('')}</div>${changeCourse()}`
  const personal=preferred()===current
  const explanation=current==='guided'?
  (personal?'Ты хочешь, чтобы тебе помогли расставить приоритеты. ':'')+(c?`В личном чате с куратором можно обсудить тему «${focus}» и решить, что повторить дальше.`:`Ищи курс, где можно обсудить тему «${focus}» с куратором и получить разбор решения.`):
  (personal?'Тебе удобно самому выбирать порядок тем. ':'')+(c?`Можно пересматривать записи по теме «${focus}» и проверять себя на тренажёрах.`:`Подбери курс с записями и заданиями для самопроверки. Начни с темы «${focus}».`)
  return `<h2>Твой вариант подготовки</h2>
  <section class="paperBlock selectedOffer"><span class="eyeline">${personal?'Рекомендуем':'Твой выбор'}</span><h3>${modeName(current)}</h3><p>${explanation}</p></section>
- <p class="shared">${c?c.common:'Это ориентир для выбора. Условия зависят от курса в каталоге.'}</p>${compareButton()}
- ${c?coach('Я уже жду тебя на курсе!',a):''}
- <p class="checkoutInfo">${c?'На странице курса выбери тариф':program()?.id?'Сверь условия на странице курса. Тебе подходит формат':'В каталоге найди подходящий курс. Твой ориентир — формат'} «${modeName(current)}».</p>`
+ <p class="shared">${c?c.common:'Точное наполнение зависит от курса.'}</p>${compareButton()}
+ ${checkoutInfo(current)}`
 }
 function compareTariffs(){
  const c=offer()
- return `<h2>Сравни тарифы</h2><p>${c?c.common:'Сравни два способа подготовки. Точное наполнение смотри на странице выбранного курса.'}</p>
+ return `<h2>Сравни тарифы</h2><p>${c?c.common:'Сравни два способа подготовки. Условия и стоимость проверь на сайте курса.'}</p>
  <div class="compareList">${['self','guided'].map(k=>`<section class="paperBlock ${chosen()===k?'picked':''}">
  ${preferred()===k?'<span class="eyeline">Рекомендуем</span>':''}<h3>${modeName(k)}</h3>
  <p>${c?c[k]:k==='self'?'Ты сам выбираешь, что повторить, и проверяешь решения по ответам.':'При выборе программы проверь, есть ли обратная связь и помощь куратора с планом.'}</p>
@@ -1128,26 +1249,30 @@ function compareTariffs(){
 }
 function managerDraft(a){
  const c=offer(),p=program(),focus=topics()[a.focus],match=p?.topics[focus]
- return `Здравствуйте! Помогите подобрать ${c?'тариф на курс Даши Ильичёвой':p?.id?'формат занятий на курсе № '+p.id+' ('+p.teacher+')':'курс'} для подготовки к ${exam()}. ${grades[s.grade][0]}, ${subject()}. Мне подходит вариант «${modeName(chosen())}». Хочу начать с темы «${focus}».${match?' В программе меня интересует «'+match+'».':''} Подскажите, как записаться? ${courseLink()}`
+ return `Здравствуйте! Помогите подобрать ${c?'тариф на курс Даши Ильичёвой № 17228':p?.id?'формат занятий на курсе № '+p.id+' ('+p.teacher+')':'курс'} ${s.grade===0&&p?.cart?"по школьной программе":"для подготовки к "+exam()}. ${grades[s.grade][0]}, ${subject()}. Мне подходит вариант «${modeName(chosen())}». Хочу начать с темы «${focus}».${match?' В программе меня интересует «'+match+'».':''} Подскажите, как записаться? ${courseLink()}`
 }
 function messageView(a){
  if(botSync.manager())return '<h2>Обсудить с менеджером</h2><section class="paperBlock"><h3>Продолжи в чате бота</h3><p>Нажми «Открыть Telegram», затем «Старт». Бот покажет курс, тему и тариф. Обращение уйдёт менеджеру только после твоего подтверждения.</p></section>'
  return `<h2>Обсудить с менеджером</h2><section class="paperBlock"><h3>Текст для обращения</h3><p id="draft">${managerDraft(a)}</p>
  <button class="textBtn" data-act="copy">Скопировать текст</button><span role="status" id="copyState"></span></section>
- <p>Откроется чат поддержки Фоксфорда. Если бот попросит нажать «Старт», вставь текст после запуска. Проверь сообщение перед отправкой.</p>`
+  <p>${botSync.manager()?'Откроется чат бота.':'Откроется чат поддержки Фоксфорда.'} Если бот попросит нажать «Старт», вставь текст после запуска. Проверь сообщение перед отправкой.</p>`
 }
 const courseViews={week:firstWeek,tariffs:tariffChoice,compare:compareTariffs,message:messageView}
 function actionInfo(){
  if(!onCourse())return {text:s.panel===1?'Посмотреть занятия на курсе':'Смотреть план',panel:s.panel+1}
- const c=offer()
+ const p=program()
  switch(currentView()){
   case 'week':return {text:'Узнать, какой тариф мне подходит',act:'tariffs'}
   case 'compare':return null
-  case 'message':return {text:'Открыть Telegram',href:botSync.manager()?'https://t.me/'+botSync.manager()+'?start=help':'https://t.me/foxfordhelp_bot?text='+encodeURIComponent(managerDraft(assessment()))}
+  case 'message':{
+   const bot=botSync.manager()
+   const href=bot?'https://t.me/'+bot+'?start=help':'https://t.me/'+(bot||'foxfordhelp_bot')+'?text='+encodeURIComponent(managerDraft(assessment()))
+   return {text:'Открыть Telegram',href}
+  }
   default:
    if(!chosen())return {text:'Сравнить тарифы',act:'compare'}
-   if(c?.checkout?.[chosen()])return {text:'В корзину',href:c.checkout[chosen()]}
-   return {text:c?'Перейти к оформлению':program()?.id?'Перейти на страницу курса':'Посмотреть курсы Фоксфорда',href:courseLink()}
+   if(p?.cart)return {text:'В корзину',href:p.cart}
+   return {text:p?.id?'Перейти на страницу курса':'Посмотреть курсы Фоксфорда',href:courseLink()}
  }
 }
 function renderAction(action){
@@ -1157,18 +1282,90 @@ function renderAction(action){
 }
 function moreLinks(){
  if(!onCourse()||currentView()!=='tariffs'||!chosen())return ''
- const c=offer()
+ const c=offer(),p=program()
  return `<div class="secondaryLinks"><button class="textBtn" data-act="message">Обсудить с менеджером</button>
- ${c?.demo?`<a href="${courseLink()}" class="textBtn" target="_blank" rel="noopener noreferrer">Попробовать бесплатно на сайте курса</a>`:''}</div>`
+ ${p?.cart?`<a href="${courseLink()}" class="textBtn" target="_blank" rel="noopener noreferrer">${c?.demo?'Попробовать бесплатно на сайте курса':'Посмотреть программу курса'}</a>`:''}</div>`
 }
 
 // The bot server injects this marker only when it serves the app itself.
 // Static GitHub Pages builds never transmit Telegram credentials or answers.
 const botSync=(()=>{
- let nextPanel=0,initData='',launch=0,seq=0,pending=false,ready=false,bot='',timer,changed=false,failed=false,outbound=''
+ let nextPanel=0,initData='',launch=0,seq=0,pending=false,ready=false,bot='',timer,changed=false,failed=false,outbound='',outboundCourse
  const enabled=()=>!!document.getElementById('fox-bot-api')?.getAttribute?.('content')
- async function post(data){
-  const res=await fetch('/api/sync',{method:'POST',credentials:'omit',redirect:'error',keepalive:true,
+ const au=()=>document.getElementById('fox-au')?.getAttribute?.('content')==='activeusers'
+ let paused=true,busy=false
+ function settingsPanel(view='settings'){
+  if(!au())return
+  const dialog=$('modal')
+  const dismiss='<button class="light close" data-act="close" aria-label="Закрыть">'+icon('close',20)+'</button>'
+  const action=(key,label,secondary=false)=>'<button type="button" class="btn'+(secondary?' light':'')+'" data-pref="'+key+'">'+label+'</button>'
+  const name=view==='help'?'Задать вопрос':view==='delete'?'Удалить ответы?':'Напоминания'
+  let body=''
+  if(view==='help'){
+   const p=program(),focus=s.step===7&&!s.scores.includes(null)?topics()[assessment().focus]:''
+   const text='Здравствуйте! Помогите с выбором '+(p?.id?'курса № '+p.id+' ('+p.teacher+')':'курса')+
+    (s.subject!=null?' по предмету «'+subject()+'»':'')+'.'+(focus?' Интересует тема «'+focus+'».':'')+
+    (chosen()?' Мой вариант — «'+modeName(chosen())+'».':'')
+   body='<p id="draft"></p><button class="textBtn" data-pref="copy">Скопировать текст</button>'+
+    '<a class="btn" id="auSupport">Открыть поддержку</a><p>Если чат попросит нажать «Старт», вставь текст после запуска.</p>'
+   $('dialogBody').innerHTML=dismiss+'<h2 id="modalTitle">'+name+'</h2>'+body+'<p role="status" id="prefStatus"></p>'
+   $('draft').textContent=text
+   $('auSupport').href='https://t.me/foxfordhelp_bot?text='+encodeURIComponent(text)
+  }else{
+   if(view==='delete')body='<p>План и ответы в этом боте будут удалены, напоминания отключатся. Восстановить ответы не получится.</p>'+action('delete','Удалить ответы')+action('back','Отмена',true)
+   else if(view==='deleted')body='<p>Ответы удалены. Напоминания отключены.</p>'+action('close','Понятно')
+   else body='<p>'+(paused?'Напоминания выключены. Включи их, чтобы вернуться к анкете и получить подсказки по подготовке и выбору курса.':'Если ты остановишься, бот напомнит о следующем шаге и подскажет, как выбрать курс.')+'</p>'+
+     '<p>Ответы хранятся до 30 дней после последней активности.</p>'+
+     action(paused?'enable':'stop',paused?'Включить напоминания':'Отключить напоминания')+
+     (launch?action('confirm','Удалить ответы',true):'')
+   $('dialogBody').innerHTML=dismiss+'<h2 id="modalTitle">'+name+'</h2>'+body+'<p id="prefStatus" role="status"></p>'
+  }
+  if(!dialog.open)dialog.showModal()
+  mini.update()
+ }
+ function preferences(data){
+  paused=!!data.paused
+  const btn=$('auOptions')
+  btn.hidden=false
+  btn.textContent=paused?'Напоминания выключены · Настроить':'Настройки напоминаний'
+  btn.onclick=()=>settingsPanel()
+ }
+ async function manage(action){
+  if(!au()||busy)return
+  if(action==='close')return $('modal').close()
+  if(action==='back')return settingsPanel()
+  if(action==='confirm')return settingsPanel('delete')
+  const status=$('prefStatus')
+  if(action==='copy'){
+   try{await navigator.clipboard.writeText($('draft').textContent);status.textContent='Скопировано'}
+   catch{status.textContent='Выдели и скопируй текст обращения.'}
+   return
+  }
+  if(!['stop','enable','delete'].includes(action))return
+  busy=true
+  status.textContent='Сохраняем…'
+  try{
+   const eventId=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
+   const result=await post({eventId,action},'/api/preferences')
+   if(!result.applied)throw Error('preferences')
+   preferences(result)
+   if(action==='delete'){
+    ready=false;launch=0;clearTimeout(timer);outbound='';nextPanel=0
+    s=fresh();render(false);settingsPanel('deleted')
+   }else{
+    if(action==='enable'&&!ready){
+     const opened=await post({kind:'open'})
+     if(!opened.launch)throw Error('sync')
+     launch=opened.launch;seq=0;ready=true;send('state')
+    }
+    settingsPanel()
+    $('prefStatus').textContent=paused?'Напоминания отключены.':'Напоминания включены.'
+   }
+  }catch{status.textContent='Не удалось подтвердить действие. Попробуй ещё раз.'}
+  finally{busy=false}
+ }
+ async function post(data,path='/api/sync'){
+  const res=await fetch(path,{method:'POST',credentials:'omit',redirect:'error',keepalive:true,
    headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,initData})})
   if(!res.ok)throw Error('sync')
   return res.json()
@@ -1176,15 +1373,16 @@ const botSync=(()=>{
  function send(kind){
   if(!ready||failed&&kind==='state')return
   clearTimeout(timer)
-  if(kind==='exit'||kind==='contact')outbound=kind
-  const data={kind,launch,seq:++seq,outbound,...(kind!=='failure'?{state:s}:{})}
+  if(kind==='exit'||kind==='contact'){outbound=kind;outboundCourse=program()?.id}
+  const {courseId,...answers}=s
+  const data={kind,launch,seq:++seq,outbound,...(kind!=='failure'?{state:answers,...(program()?.id?{courseId:program().id}:{})}:{})}
   post(data).then(r=>{if(r.stale&&seq===data.seq)ready=false}).catch(()=>{
    if(kind==='state'&&ready&&seq===data.seq)timer=setTimeout(()=>send('state'),5000)
   })
  }
  function save(){
   failed=false
-  if(s.step===0&&s.grade===null)outbound=''
+  if((s.step===0&&s.grade===null)||outboundCourse!==program()?.id)outbound=''
   if(pending)changed=true
   if(!ready)return
   clearTimeout(timer)
@@ -1210,12 +1408,18 @@ const botSync=(()=>{
   initData=tg.initData;pending=true
   try{
    const params=new URLSearchParams(location.search)
-   const data=await post({kind:'open',via:params.get('via')})
-   if(data.disabled||!data.launch)return
+   const to=params.get('to')||'resume'
+   const data=await post({kind:'open',via:params.get('via'),to})
+   if(au())preferences(data)
+   if(data.disabled||!data.launch){
+    if(au()&&['help','settings'].includes(to))settingsPanel(to)
+    if(!au())return
+   }else{
    launch=data.launch
    if(data.manager&&/^\w+$/.test(data.bot))bot=data.bot
    if(!changed){
     s=data.state||fresh()
+    normalizeSelection(data.courseId)
     route(params.get('to')||'resume',params.get('choice'))
     render(false)
     if(s.step===3){
@@ -1225,6 +1429,8 @@ const botSync=(()=>{
    }
    ready=true
    send(failed?'failure':'state')
+   if(au()&&['settings','help'].includes(to))settingsPanel(to)
+   }
    window.addEventListener('pagehide',()=>send('state'))
    document.addEventListener('visibilitychange',()=>{if(document.hidden)send('state')})
    document.addEventListener('click',e=>{
@@ -1234,6 +1440,11 @@ const botSync=(()=>{
     else if(a.closest('.actions')&&currentView()==='tariffs'&&chosen())send('exit')
    },true)
   }catch{
+   if(au()&&!launch){
+    const btn=$('auOptions')
+    btn.hidden=false;btn.textContent='Нет связи с ботом · Повторить'
+    btn.onclick=()=>location.reload()
+   }
    if(launch){
     ready=true;send('failure');ready=false
     try{render(false)}catch{}
@@ -1245,7 +1456,7 @@ const botSync=(()=>{
   nextPanel=0
   return target
  }
- return {start,save,manager:()=>bot,panel,enabled,fail:()=>{failed=true;send('failure')}}
+ return {start,save,manage,manager:()=>bot,panel,enabled,fail:()=>{failed=true;send('failure')}}
 })()
 
 // The inline controls remain available until Telegram accepts the native controls.
@@ -1360,7 +1571,7 @@ let s=fresh(), editing=null
 const storageKey='fox-course-2027-levels-v1'
 try{
  const saved=botSync.enabled()?null:JSON.parse(sessionStorage.getItem(storageKey))
- if(saved&&Number.isInteger(saved.step)&&saved.step>=0&&saved.step<=7&&Array.isArray(saved.scores)&&saved.scores.length===skillCount&&saved.scores.every(x=>x===null||(Number.isFinite(x)&&x>=1&&x<=5))&&['grade','subject','goal','hours','prep','stress','panel'].every((k,i)=>saved[k]===null||(Number.isInteger(saved[k])&&saved[k]>=0&&saved[k]<[4,11,4,4,4,4,3][i])))s=saved
+ if(saved&&Number.isInteger(saved.step)&&saved.step>=0&&saved.step<=7&&Array.isArray(saved.scores)&&saved.scores.length===skillCount&&saved.scores.every(x=>x===null||(Number.isFinite(x)&&x>=1&&x<=5))&&['grade','subject','goal','hours','prep','stress','panel'].every((k,i)=>saved[k]===null||(Number.isInteger(saved[k])&&saved[k]>=0&&saved[k]<[4,12,4,4,4,4,3][i]))){s=saved;normalizeSelection()}
 }catch{}
 function save(){botSync.save();if(botSync.enabled())return;try{sessionStorage.setItem(storageKey,JSON.stringify(s))}catch{}}
 
@@ -1416,9 +1627,14 @@ function footer(label='Дальше',back=s.step>0){
  return error+`<div class="actions">${back?'<button class="btn light back" data-act="back">Назад</button>':''}<button class="btn primary" data-act="next">${label}</button></div>`
 }
 
+function subjectOptions(){
+ const ids=oge()?[0,1,2,3,4,5,6,7,8,9,10]:[0,11,1,2,3,4,5,6,7,8,9]
+ return ids.map(id=>[id===11?'Математика (база)':id===0&&!oge()?'Математика (профиль)':subjects[id][0],null,id])
+}
 function grid(items,key,cls=''){
  const paper=key==='grade'||key==='subject'
- return `<div class="grid ${cls} ${paper?'sheets':'options'}" role="group" aria-label="Варианты ответа">`+items.map(([title,label],i)=>{
+ return `<div class="grid ${cls} ${paper?'sheets':'options'}" role="group" aria-label="Варианты ответа">`+items.map(([title,label,id],index)=>{
+   const i=id??index
   const on=s[key]===i&&!(key==="hours"&&exactHours()!==null)
   return `<button class="choice${on?' selected':''}" data-choice="${i}" aria-pressed="${on}">
    ${key==='subject'?`<span class="art">${doodle(subjectInk[i],i)}</span>`:''}
@@ -1431,10 +1647,10 @@ function grid(items,key,cls=''){
 function pick(i){
  const key=keys[s.step]
  if(key==='hours'){s.exact=null;$('exactHours').value=''}
- if((key==='grade'||key==='subject')&&s[key]!==i){s.tariff=null;s.preference=null;s.view='week'}
+ if((key==='grade'||key==='subject'||(key==='goal'&&s.grade===3&&s.subject===0))&&s[key]!==i){delete s.courseId;s.tariff=null;s.preference=null;s.view='week'}
  if(s[key]!==i){
-  if(s.step===0 && oge()!==(i<2)){s.goal=null;s.scores=fresh().scores;if(s.subject===10)s.subject=null}
-  if(s.step===1){s.scores=fresh().scores}
+  if(s.step===0 && oge()!==(i<2)){s.goal=null;s.scores=fresh().scores;if(s.subject===10||s.subject===11)s.subject=null}
+  if(s.step===1){if((i===11)!==(s.subject===11))s.goal=null;s.scores=fresh().scores}
   s[key]=i
   mini.select()
  }
@@ -1456,19 +1672,14 @@ function preliminary(){
 function headingSmall(t,p){return `<h2>${t}</h2><p>${p}</p>`}
 
 function breakdown(){
- return `<details class="breakdown"><summary>Все ${skillCount} навыков по заданиям</summary>
+ return `<details class="breakdown" open><summary>Все ${skillCount} навыков по заданиям</summary>
  <p class="tableHelp" id="updated" role="status">Нажми на свою оценку, чтобы изменить её.</p>
  <table><thead><tr><th>Задание</th><th>Навык</th><th>Ты</th><th>Цель</th></tr></thead>
  <tbody>${topics().map((t,i)=>`<tr><td>${taskNo(i)}</td><th scope="row">${(i+1)+". "}${t}</th><td class="${s.scores[i]>=target()[i]?'met':'practice'}"><button class="editScore" id="edit${i}" data-edit="${i}" aria-label="Изменить оценку по теме «${t}», ${reading(s.scores[i])}">${scoreText(s.scores[i])}</button></td><td>${scoreText(target()[i])}</td></tr>`).join('')}</tbody></table></details>`
 }
 function feedback(a){
- const name=i=>`«${topics()[i]}» (${taskNo(i)})`
- const strengths=!a.good.length&&new Set(s.scores).size===1?`Все навыки ты оцениваешь одинаково — на ${scoreText(s.scores[0])} из 5. Реши один вариант, чтобы проверить себя.`:a.good.length?`На уровне цели — ${a.good.slice(0,2).map(name).join(' и ')}${a.good.length>2?'. Остальные результаты есть в списке навыков':''}.`:`Лучший результат у тебя по теме ${name(a.strong)} — ${scoreText(s.scores[a.strong])} из 5.`
- const next=a.gaps.length?`Начни с темы ${name(a.focus)}. Следующий шаг — ${nextAction(a.focus)[0].toLowerCase()+nextAction(a.focus).slice(1)}.`:'Реши целый вариант без подсказок. Сверь решения с критериями и вернись к заданиям, на которых потеряешь баллы.'
  return `<div class="summary"><div><small>Твоя цель</small><b>${goal()}</b></div><div><small>По самооценке на уровне цели</small><b>${a.good.length} из ${skillCount}</b></div></div>
- <div class="map">${chart()}<div><h3>${a.good.length?'Сильные стороны':'На что опереться'}</h3><p>${strengths}</p><br><h3>${a.gaps.length?'Что подтянуть':'Как закрепить результат'}</h3><p>${next}</p></div></div>
- ${breakdown()}
- <div class="hint"><span class="miniArt">${doodle('medal',1)}</span><p>Номера на карте соответствуют строкам списка. Максимум за весь экзамен — ${primaryPoints(maxPoints())}. Самооценка помогает выбрать темы для проверки. Уточни результат на пробнике.</p></div>`
+ <div class="map">${chart()}${breakdown()}</div>`
 }
 
 const mapOnly=()=>s.mapOnly===true||s.stress===null||s.hours===null||s.prep===null
@@ -1499,8 +1710,8 @@ function updateHours(input){
 function screen(){
  switch(s.step){
  case 0:return `<div class="hero"><div>${heading('В каком ты классе?','Подберём курс подготовки к ОГЭ или ЕГЭ под твои цели и расписание.')}</div></div><div class="content">${grid(grades,'grade','grades')+footer()}</div>`
- case 1:return badge(grades[s.grade][0]+' · '+exam())+heading('Какой предмет сдаёшь?','Выбери один предмет для диагностики.')+grid(subjects.slice(0,oge()?11:10).map(([t],i)=>[i===0&&!oge()?'Математика (профиль)':t]),'subject','subjects')+footer()
- case 2:return badge(exam()+' · '+subject())+heading(oge()?'На какую оценку хочешь сдать?':'Сколько баллов хочешь набрать?','По твоей цели определим, на какие темы обратить внимание.')+grid(goals(),'goal')+footer()
+ case 1:return badge(grades[s.grade][0]+' · '+exam())+heading('Какой предмет сдаёшь?','Выбери один предмет для диагностики.')+grid(subjectOptions(),'subject','subjects')+footer()
+ case 2:return badge(exam()+' · '+subject())+heading(gradeScale()?'На какую оценку хочешь сдать?':'Сколько баллов хочешь набрать?','По твоей цели определим, на какие темы обратить внимание.')+grid(goals(),'goal')+footer()
  case 3:return scoring()
  case 4:return s.bridge?preliminary():heading('Сколько времени у тебя есть?','Сколько часов в неделю можешь выделить на этот предмет помимо школы?')+grid(timeAnswers,'hours')+exactField()+footer()
  case 5:return heading('Уже готовишься к экзамену?','Выбери основной способ подготовки помимо школьных уроков.')+grid(prepAnswers,'prep')+footer()
@@ -1558,6 +1769,7 @@ document.addEventListener('click',event=>{
  const el=event.target.closest('button,input[data-range]')
  if(!el)return
  const d=el.dataset
+ if(d.pref)return botSync.manage(d.pref)
  if(d.choice!==undefined)return pick(+d.choice)
  if(d.range!==undefined)return readRange(event)
  if(d.edit!==undefined)return editSkill(Number(d.edit))
@@ -1572,6 +1784,8 @@ document.addEventListener('click',event=>{
   s.view='week';s.panel=+d.panel;render();return
  }
  if(onCourse()){
+  if(d.course!==undefined)return switchCourse(d.course)
+  if(d.act==='courses'){s.view='week';render();document.querySelector('[data-course][aria-pressed="true"]')?.focus();return}
   const option=d.prefer||d.select
   if(['self','guided'].includes(option)){
    if(d.prefer)s.preference=option
