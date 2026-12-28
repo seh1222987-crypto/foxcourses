@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#288c9b">
 <title>Фоксфорд · Подбор курса к ОГЭ и ЕГЭ 2027</title>
 <script>
@@ -110,11 +111,6 @@ main{padding-bottom:max(38px,env(safe-area-inset-bottom))}
 .interim p,.resultcard p,.hint p,.map p,dialog p{color:#384052}
 .interim+.content>p{margin-top:11px}
 .reset{margin:22px auto 0;padding:6px 0;display:flex;gap:7px;align-items:center;justify-content:center;font-size:15px;text-decoration:underline;text-underline-offset:4px}
-#auOptions[hidden]{display:none}
-#auOptions{min-height:44px}
-#prefStatus:empty{display:none}
-#auSupport{display:flex;justify-content:center;align-items:center;text-decoration:none}
-#dialogBody #draft{overflow-wrap:anywhere}
 dialog{width:min(440px,91vw);padding:30px;color-scheme:light;border:0;box-shadow:0 20px 100px #0005}
 dialog::backdrop{background:#020819b8;backdrop-filter:blur(4px)}
 dialog h2{padding-right:24px}dialog p{margin-top:16px}
@@ -506,7 +502,6 @@ h1,h2,h3,.name,.badge,.hint p,.plan p,.summary b,.btn{overflow-wrap:anywhere;hyp
 <main>
 <div id="progress"></div>
 <section id="app"></section>
-<button class="reset" id="auOptions" type="button" hidden></button>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle"><div id="dialogBody"></div></dialog>
 
@@ -622,6 +617,48 @@ const gradeScale=()=>oge()||s.subject===11
 const goals=()=>gradeScale()?goalsOge:goalsEge
 const target=()=>Array(skillCount).fill(goalLevels[gradeScale()?[0,1,3][s.goal]:s.goal])
 const urlParts=["matematika","russkiy-yazyk","obschestvoznanie","fizika","informatika","biologiya","istoriya","angliyskiy-yazyk","himiya","literatura","geografiya","matematika"]
+// SOURCE-MEDIUM-CAMPAIGN. Only the first two dashes separate fields.
+function parseCampaign(raw){
+ if(typeof raw!=='string'||raw.length>512)return null
+ // Reject the funnel marker so it cannot be counted as a traffic source.
+ if(/^1529ncfg-/i.test(raw))return null
+ const parts=/^([A-Za-z0-9_]+)-([A-Za-z0-9_]+)-([A-Za-z0-9_][A-Za-z0-9_-]*)$/.exec(raw)
+ if(!parts||parts[0]!==raw)return null
+ const [,source,medium,campaign]=parts
+ return {utm_source:source,utm_medium:medium,utm_campaign:campaign}
+}
+function trackedURL(url,labels){
+ if(!labels)return url
+ const target=new URL(url)
+ if(target.protocol!=='https:'||target.username||target.password||!(target.hostname==='foxford.ru'||target.hostname.endsWith('.foxford.ru')))return url
+ for(const key of ['utm_source','utm_medium','utm_campaign']){
+  for(const name of [...target.searchParams.keys()]){
+   if(name.toLowerCase()===key)target.searchParams.delete(name)
+  }
+  target.searchParams.set(key,labels[key])
+ }
+ return target.href
+}
+
+// Only the three campaign fields persist between sessions. Answers stay in sessionStorage.
+let traffic=null
+const campaignKey='fox-courses-utm-v1'
+const campaignTTL=30*24*60*60*1000
+function localTraffic(){
+ const query=new URLSearchParams(location.search)
+ const raw=window.Telegram?.WebApp?.initDataUnsafe?.start_param||query.get('tgWebAppStartParam')||query.get('startapp')
+ const labels=parseCampaign(raw)
+ if(labels){
+  try{localStorage.setItem(campaignKey,JSON.stringify({raw,expires:Date.now()+campaignTTL}))}catch{}
+  return labels
+ }
+ try{
+  const cached=JSON.parse(localStorage.getItem(campaignKey))
+  if(cached&&Number.isFinite(cached.expires)&&Date.now()<cached.expires)return parseCampaign(cached.raw)
+  if(cached)localStorage.removeItem(campaignKey)
+ }catch{}
+ return null
+}
 function courseUrl(){
  const base='https://foxford.ru/'+(oge()?'oge/':'ege/')+urlParts[s.subject]
  const exact=s.grade===1||(s.grade===2&&[0,1,5].includes(s.subject))||(s.grade===3&&[1,2,8].includes(s.subject))
@@ -1056,7 +1093,8 @@ function switchCourse(id){
  document.querySelector('[data-course="'+id+'"]')?.focus({preventScroll:true})
 }
 const changeCourse=()=>courseChoices().length>1?'<button type="button" class="textBtn" data-act="courses">Выбрать другой курс</button>':''
-const courseLink=()=>program()?.id?'https://foxford.ru/courses/'+program().id+'/landing':courseUrl()
+const plainCourseLink=()=>program()?.id?'https://foxford.ru/courses/'+program().id+'/landing':courseUrl()
+const courseLink=()=>trackedURL(plainCourseLink(),traffic)
 const matchingTopics=a=>[...new Set(a.priorities.map(i=>program()?.topics[topics()[i]]).filter(Boolean))].slice(0,3)
 // Only 17228 has separate, confirmed tariff details.
 const courseIndex={
@@ -1245,13 +1283,12 @@ function compareTariffs(){
 }
 function managerDraft(a){
  const c=offer(),p=program(),focus=topics()[a.focus],match=p?.topics[focus]
- return `Здравствуйте! Помогите подобрать ${c?'тариф на курс Даши Ильичёвой № 17228':p?.id?'формат занятий на курсе № '+p.id+' ('+p.teacher+')':'курс'} ${s.grade===0&&p?.cart?"по школьной программе":"для подготовки к "+exam()}. ${grades[s.grade][0]}, ${subject()}. Мне подходит вариант «${modeName(chosen())}». Хочу начать с темы «${focus}».${match?' В программе меня интересует «'+match+'».':''} Подскажите, как записаться? ${courseLink()}`
+ return `Здравствуйте! Помогите подобрать ${c?'тариф на курс Даши Ильичёвой № 17228':p?.id?'формат занятий на курсе № '+p.id+' ('+p.teacher+')':'курс'} ${s.grade===0&&p?.cart?"по школьной программе":"для подготовки к "+exam()}. ${grades[s.grade][0]}, ${subject()}. Мне подходит вариант «${modeName(chosen())}». Хочу начать с темы «${focus}».${match?' В программе меня интересует «'+match+'».':''} Подскажите, как записаться? ${plainCourseLink()}`
 }
 function messageView(a){
- if(botSync.manager())return '<h2>Обсудить с менеджером</h2><section class="paperBlock"><h3>Продолжи в чате бота</h3><p>Нажми «Открыть Telegram», затем «Старт». Бот покажет курс, тему и тариф. Обращение уйдёт менеджеру только после твоего подтверждения.</p></section>'
  return `<h2>Обсудить с менеджером</h2><section class="paperBlock"><h3>Текст для обращения</h3><p id="draft">${managerDraft(a)}</p>
  <button class="textBtn" data-act="copy">Скопировать текст</button><span role="status" id="copyState"></span></section>
-  <p>${botSync.manager()?'Откроется чат бота.':'Откроется чат поддержки Фоксфорда.'} Если бот попросит нажать «Старт», вставь текст после запуска. Проверь сообщение перед отправкой.</p>`
+  <p>Откроется чат поддержки Фоксфорда. Если бот попросит нажать «Старт», вставь текст после запуска. Проверь сообщение перед отправкой.</p>`
 }
 const courseViews={week:firstWeek,tariffs:tariffChoice,compare:compareTariffs,message:messageView}
 function actionInfo(){
@@ -1261,13 +1298,12 @@ function actionInfo(){
   case 'week':return {text:'Узнать, какой тариф мне подходит',act:'tariffs'}
   case 'compare':return null
   case 'message':{
-   const bot=botSync.manager()
-   const href=bot?'https://t.me/'+bot+'?start=help':'https://t.me/'+(bot||'foxfordhelp_bot')+'?text='+encodeURIComponent(managerDraft(assessment()))
+   const href='https://t.me/foxfordhelp_bot?text='+encodeURIComponent(managerDraft(assessment()))
    return {text:'Открыть Telegram',href}
   }
   default:
    if(!chosen())return {text:'Сравнить тарифы',act:'compare'}
-   if(p?.cart)return {text:'В корзину',href:p.cart}
+   if(p?.cart)return {text:'В корзину',href:trackedURL(p.cart,traffic)}
    return {text:p?.id?'Перейти на страницу курса':'Посмотреть курсы Фоксфорда',href:courseLink()}
  }
 }
@@ -1282,178 +1318,6 @@ function moreLinks(){
  return `<div class="secondaryLinks"><button class="textBtn" data-act="message">Обсудить с менеджером</button>
  ${p?.cart?`<a href="${courseLink()}" class="textBtn" target="_blank" rel="noopener noreferrer">${c?.demo?'Попробовать бесплатно на сайте курса':'Посмотреть программу курса'}</a>`:''}</div>`
 }
-
-// The bot server injects this marker only when it serves the app itself.
-// Static GitHub Pages builds never transmit Telegram credentials or answers.
-const botSync=(()=>{
- let nextPanel=0,initData='',launch=0,seq=0,pending=false,ready=false,bot='',timer,changed=false,failed=false,outbound='',outboundCourse
- const enabled=()=>!!document.getElementById('fox-bot-api')?.getAttribute?.('content')
- const au=()=>document.getElementById('fox-au')?.getAttribute?.('content')==='activeusers'
- let paused=true,busy=false
- function settingsPanel(view='settings'){
-  if(!au())return
-  const dialog=$('modal')
-  const dismiss='<button class="light close" data-act="close" aria-label="Закрыть">'+icon('close',20)+'</button>'
-  const action=(key,label,secondary=false)=>'<button type="button" class="btn'+(secondary?' light':'')+'" data-pref="'+key+'">'+label+'</button>'
-  const name=view==='help'?'Задать вопрос':view==='delete'?'Удалить ответы?':'Напоминания'
-  let body=''
-  if(view==='help'){
-   const p=program(),focus=s.step===7&&!s.scores.includes(null)?topics()[assessment().focus]:''
-   const text='Здравствуйте! Помогите с выбором '+(p?.id?'курса № '+p.id+' ('+p.teacher+')':'курса')+
-    (s.subject!=null?' по предмету «'+subject()+'»':'')+'.'+(focus?' Интересует тема «'+focus+'».':'')+
-    (chosen()?' Мой вариант — «'+modeName(chosen())+'».':'')
-   body='<p id="draft"></p><button class="textBtn" data-pref="copy">Скопировать текст</button>'+
-    '<a class="btn" id="auSupport">Открыть поддержку</a><p>Если чат попросит нажать «Старт», вставь текст после запуска.</p>'
-   $('dialogBody').innerHTML=dismiss+'<h2 id="modalTitle">'+name+'</h2>'+body+'<p role="status" id="prefStatus"></p>'
-   $('draft').textContent=text
-   $('auSupport').href='https://t.me/foxfordhelp_bot?text='+encodeURIComponent(text)
-  }else{
-   if(view==='delete')body='<p>План и ответы в этом боте будут удалены, напоминания отключатся. Восстановить ответы не получится.</p>'+action('delete','Удалить ответы')+action('back','Отмена',true)
-   else if(view==='deleted')body='<p>Ответы удалены. Напоминания отключены.</p>'+action('close','Понятно')
-   else body='<p>'+(paused?'Напоминания выключены. Включи их, чтобы вернуться к анкете и получить подсказки по подготовке и выбору курса.':'Если ты остановишься, бот напомнит о следующем шаге и подскажет, как выбрать курс.')+'</p>'+
-     '<p>Ответы хранятся до 30 дней после последней активности.</p>'+
-     action(paused?'enable':'stop',paused?'Включить напоминания':'Отключить напоминания')+
-     (launch?action('confirm','Удалить ответы',true):'')
-   $('dialogBody').innerHTML=dismiss+'<h2 id="modalTitle">'+name+'</h2>'+body+'<p id="prefStatus" role="status"></p>'
-  }
-  if(!dialog.open)dialog.showModal()
-  mini.update()
- }
- function preferences(data){
-  paused=!!data.paused
-  const btn=$('auOptions')
-  btn.hidden=false
-  btn.textContent=paused?'Напоминания выключены · Настроить':'Настройки напоминаний'
-  btn.onclick=()=>settingsPanel()
- }
- async function manage(action){
-  if(!au()||busy)return
-  if(action==='close')return $('modal').close()
-  if(action==='back')return settingsPanel()
-  if(action==='confirm')return settingsPanel('delete')
-  const status=$('prefStatus')
-  if(action==='copy'){
-   try{await navigator.clipboard.writeText($('draft').textContent);status.textContent='Скопировано'}
-   catch{status.textContent='Выдели и скопируй текст обращения.'}
-   return
-  }
-  if(!['stop','enable','delete'].includes(action))return
-  busy=true
-  status.textContent='Сохраняем…'
-  try{
-   const eventId=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
-   const result=await post({eventId,action},'/api/preferences')
-   if(!result.applied)throw Error('preferences')
-   preferences(result)
-   if(action==='delete'){
-    ready=false;launch=0;clearTimeout(timer);outbound='';nextPanel=0
-    s=fresh();render(false);settingsPanel('deleted')
-   }else{
-    if(action==='enable'&&!ready){
-     const opened=await post({kind:'open'})
-     if(!opened.launch)throw Error('sync')
-     launch=opened.launch;seq=0;ready=true;send('state')
-    }
-    settingsPanel()
-    $('prefStatus').textContent=paused?'Напоминания отключены.':'Напоминания включены.'
-   }
-  }catch{status.textContent='Не удалось подтвердить действие. Попробуй ещё раз.'}
-  finally{busy=false}
- }
- async function post(data,path='/api/sync'){
-  const res=await fetch(path,{method:'POST',credentials:'omit',redirect:'error',keepalive:true,
-   headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,initData})})
-  if(!res.ok)throw Error('sync')
-  return res.json()
- }
- function send(kind){
-  if(!ready||failed&&kind==='state')return
-  clearTimeout(timer)
-  if(kind==='exit'||kind==='contact'){outbound=kind;outboundCourse=program()?.id}
-  const {courseId,...answers}=s
-  const data={kind,launch,seq:++seq,outbound,...(kind!=='failure'?{state:answers,...(program()?.id?{courseId:program().id}:{})}:{})}
-  post(data).then(r=>{if(r.stale&&seq===data.seq)ready=false}).catch(()=>{
-   if(kind==='state'&&ready&&seq===data.seq)timer=setTimeout(()=>send('state'),5000)
-  })
- }
- function save(){
-  failed=false
-  if((s.step===0&&s.grade===null)||outboundCourse!==program()?.id)outbound=''
-  if(pending)changed=true
-  if(!ready)return
-  clearTimeout(timer)
-  timer=setTimeout(()=>send('state'),150)
- }
- function route(to,choice){
-  const first=[s.grade,s.subject,s.goal,s.scores.includes(null)?null:true,s.hours,s.prep,s.stress].indexOf(null)
-  const canMap=first<0||first>=4
-  if((to==='skills'||to==='resume'&&s.bridge)&&canMap){
-   s.step=7;s.panel=0;s.mapOnly=first>=0
-  }else if(['plan','course','tariffs','compare'].includes(to)&&first<0){
-   s.step=7;s.mapOnly=false;s.panel=to==='plan'?1:2
-   s.view=['tariffs','compare'].includes(to)?to:'week'
-   if(s.view==='tariffs'&&['self','guided'].includes(choice)&&!chosen())s.tariff=choice
-  }else if(first>=0){
-   if(to==='plan'&&canMap)nextPanel=1
-   s.step=first;s.mapOnly=false;s.panel=0
-  }else if(s.step!==7){s.step=7;s.panel=0}
-  s.bridge=false
- }
- async function start(tg){
-  if(!tg.initData||!enabled())return
-  initData=tg.initData;pending=true
-  try{
-   const params=new URLSearchParams(location.search)
-   const to=params.get('to')||'resume'
-   const data=await post({kind:'open',via:params.get('via'),to})
-   if(au())preferences(data)
-   if(data.disabled||!data.launch){
-    if(au()&&['help','settings'].includes(to))settingsPanel(to)
-    if(!au())return
-   }else{
-   launch=data.launch
-   if(data.manager&&/^\w+$/.test(data.bot))bot=data.bot
-   if(!changed){
-    s=data.state||fresh()
-    normalizeSelection(data.courseId)
-    route(params.get('to')||'resume',params.get('choice'))
-    render(false)
-    if(s.step===3){
-     const n=s.scores.indexOf(null)
-     if(n>=0)$('row'+n)?.scrollIntoView({block:'center'})
-    }
-   }
-   ready=true
-   send(failed?'failure':'state')
-   if(au()&&['settings','help'].includes(to))settingsPanel(to)
-   }
-   window.addEventListener('pagehide',()=>send('state'))
-   document.addEventListener('visibilitychange',()=>{if(document.hidden)send('state')})
-   document.addEventListener('click',e=>{
-    const a=e.target.closest('a[href]')
-    if(!a||!onCourse())return
-    if(a.hostname==='t.me'&&!bot)send('contact')
-    else if(a.closest('.actions')&&currentView()==='tariffs'&&chosen())send('exit')
-   },true)
-  }catch{
-   if(au()&&!launch){
-    const btn=$('auOptions')
-    btn.hidden=false;btn.textContent='Нет связи с ботом · Повторить'
-    btn.onclick=()=>location.reload()
-   }
-   if(launch){
-    ready=true;send('failure');ready=false
-    try{render(false)}catch{}
-   }
-  }finally{pending=false}
- }
- function panel(){
-  const target=nextPanel
-  nextPanel=0
-  return target
- }
- return {start,save,manage,manager:()=>bot,panel,enabled,fail:()=>{failed=true;send('failure')}}
-})()
 
 // The inline controls remain available until Telegram accepts the native controls.
 const mini=(()=>{
@@ -1531,7 +1395,8 @@ const mini=(()=>{
   const sdk=window.Telegram?.WebApp
   if(tg||!sdk||!sdk.platform||sdk.platform==='unknown')return
   tg=sdk
-  botSync.start(tg)
+  traffic=localTraffic()
+  if(onCourse())render(false)
   root.classList.add('tg-app')
   theme()
   attempt(()=>tg.onEvent('themeChanged',theme))
@@ -1564,12 +1429,13 @@ const mini=(()=>{
 
 const $=id=>document.getElementById(id)
 let s=fresh(), editing=null
+traffic=localTraffic()
 const storageKey='fox-course-2027-levels-v1'
 try{
- const saved=botSync.enabled()?null:JSON.parse(sessionStorage.getItem(storageKey))
+ const saved=JSON.parse(sessionStorage.getItem(storageKey))
  if(saved&&Number.isInteger(saved.step)&&saved.step>=0&&saved.step<=7&&Array.isArray(saved.scores)&&saved.scores.length===skillCount&&saved.scores.every(x=>x===null||(Number.isFinite(x)&&x>=1&&x<=5))&&['grade','subject','goal','hours','prep','stress','panel'].every((k,i)=>saved[k]===null||(Number.isInteger(saved[k])&&saved[k]>=0&&saved[k]<[4,12,4,4,4,4,3][i]))){s=saved;normalizeSelection()}
 }catch{}
-function save(){botSync.save();if(botSync.enabled())return;try{sessionStorage.setItem(storageKey,JSON.stringify(s))}catch{}}
+function save(){try{sessionStorage.setItem(storageKey,JSON.stringify(s))}catch{}}
 
 $('help').innerHTML=icon('help',34)
 function showModal(kind){
@@ -1579,7 +1445,7 @@ function showModal(kind){
  (reset?'<p>Текущие ответы и план будут удалены.</p><button class="btn" data-act="reset">Начать заново</button><button class="btn light" data-act="close">Отмена</button>':
  `<p>Выбери класс, предмет и цель. Затем оцени десять навыков по заданиям из демоверсии ФИПИ. Передвинь ползунок или открой «Все уровни» и выбери подходящее действие.</p>
  <p>На карте синим отмечены твои ответы, зелёным — примерный уровень для выбранной цели. Это ориентир для подготовки. Чтобы изменить оценку, раскрой список навыков под картой и нажми на нужное число.</p>
- <p>Ещё три вопроса помогут подобрать темп и формат занятий. ${document.getElementById('fox-bot-api')?.getAttribute?.('content')?'Если ты запустил бота, ответы хранятся до 30 дней с последнего действия. Удалить их можно командой /delete в чате.':'Ответы сохраняются на время сеанса.'}</p>
+ <p>Ещё три вопроса помогут подобрать темп и формат занятий. Ответы сохраняются в этой вкладке на время сеанса.</p>
  <button class="btn" data-act="close">Понятно</button>`)
  $('modal').showModal()
  mini.update()
@@ -1722,9 +1588,8 @@ function render(focus=true){
  try{
  $('app').innerHTML='<div class="appear step-'+s.step+' levelBody'+'">'+(s.step===0||s.bridge?screen():'<div class="content">'+screen()+'</div>')+'</div>'
  }catch(err){
-  if(!botSync.enabled()||s.step<4)throw err
-  botSync.fail()
-  $('app').innerHTML='<div class="content">'+heading('Не удалось показать результат','Ответы сохранены. Попробуй открыть результат ещё раз.')+'<button class="btn" data-act="retry">Повторить</button></div>'
+  if(s.step<4)throw err
+  $('app').innerHTML='<div class="content">'+heading('Не удалось показать результат','Попробуй открыть результат ещё раз.')+'<button class="btn" data-act="retry">Повторить</button></div>'
   return
  }
  if(focus){window.scrollTo(0,0);document.querySelector('h1')?.focus({preventScroll:true})}
@@ -1740,7 +1605,7 @@ function next(){
   $('skill'+lost).focus({preventScroll:true});$('row'+lost).scrollIntoView({block:'center'});return
  }
  if(s[keys[s.step]]===null){$('error').textContent='Сначала выбери вариант ответа.';return}
- s.view='week';s.bridge=s.step===3;s.step++;s.panel=s.step===7?botSync.panel():0;render()
+ s.view='week';s.bridge=s.step===3;s.step++;s.panel=0;render()
 }
 function back(){
  if(onCourse()&&currentView()!=='week')s.view=currentView()==='tariffs'?'week':'tariffs'
@@ -1765,7 +1630,6 @@ document.addEventListener('click',event=>{
  const el=event.target.closest('button,input[data-range]')
  if(!el)return
  const d=el.dataset
- if(d.pref)return botSync.manage(d.pref)
  if(d.choice!==undefined)return pick(+d.choice)
  if(d.range!==undefined)return readRange(event)
  if(d.edit!==undefined)return editSkill(Number(d.edit))
