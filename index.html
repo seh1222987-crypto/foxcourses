@@ -8,7 +8,7 @@
 <script>
 (()=>{
  // Keep regular browser and offline launches independent of the WebApp SDK.
- const launch=/(?:^|[#?&])tgWebApp(?:Platform|Version|Data)=/.test(location.hash)
+ const launch=/(?:^|[#?&])tgWebApp(?:Platform|Version|Data|StartParam)=/.test(location.hash)
  let resume=false
  try{
   resume=performance.getEntriesByType('navigation')[0]?.type==='reload'&&sessionStorage.getItem('fox-tg')==='1'
@@ -116,6 +116,10 @@ dialog::backdrop{background:#020819b8;backdrop-filter:blur(4px)}
 dialog h2{padding-right:24px}dialog p{margin-top:16px}
 dialog .close{position:absolute;right:16px;top:16px;padding:7px;border-radius:50%}
 dialog .btn{width:100%;margin-top:18px}
+.linkCheck{margin-top:14px;border-top:1px solid #142b5226}
+.linkCheck summary{cursor:pointer;padding:14px 0 4px;color:var(--blue);font-weight:650}
+.linkCheck p{margin:10px 0 5px;font-size:14px}
+.linkCheck code{display:block;font:13px/1.5 ui-monospace,monospace;color:#0b325e;background:#e8f2ff;border-radius:10px;padding:10px;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
 .tabs{gap:4px;position:sticky;top:8px;background:#0b3fab;padding:6px;border-radius:44px;margin:22px 0 24px;z-index:4;box-shadow:0 4px 16px #03112b2b}
 .tabs button{flex:1;flex-direction:column;padding:7px 5px;gap:3px;border-radius:35px;justify-content:center;color:#d7e6ff;font-size:14px}
 .tabs button[aria-pressed=true]{background:#ffffff31;color:#fff;font-weight:600}
@@ -627,10 +631,13 @@ function parseCampaign(raw){
  const [,source,medium,campaign]=parts
  return {utm_source:source,utm_medium:medium,utm_campaign:campaign}
 }
+function isFoxford(target){
+ return target.protocol==='https:'&&!target.username&&!target.password&&(target.hostname==='foxford.ru'||target.hostname.endsWith('.foxford.ru'))
+}
 function trackedURL(url,labels){
  if(!labels)return url
  const target=new URL(url)
- if(target.protocol!=='https:'||target.username||target.password||!(target.hostname==='foxford.ru'||target.hostname.endsWith('.foxford.ru')))return url
+ if(!isFoxford(target))return url
  for(const key of ['utm_source','utm_medium','utm_campaign']){
   for(const name of [...target.searchParams.keys()]){
    if(name.toLowerCase()===key)target.searchParams.delete(name)
@@ -640,24 +647,53 @@ function trackedURL(url,labels){
  return target.href
 }
 
-// Only the three campaign fields persist between sessions. Answers stay in sessionStorage.
-let traffic=null
+// Persist only a validated campaign. Never copy Telegram user or session data.
+let traffic=null,launchRaw=null
 const campaignKey='fox-courses-utm-v1'
 const campaignTTL=30*24*60*60*1000
-function localTraffic(){
- const query=new URLSearchParams(location.search)
- const raw=window.Telegram?.WebApp?.initDataUnsafe?.start_param||query.get('tgWebAppStartParam')||query.get('startapp')
- const labels=parseCampaign(raw)
- if(labels){
-  try{localStorage.setItem(campaignKey,JSON.stringify({raw,expires:Date.now()+campaignTTL}))}catch{}
-  return labels
- }
+function savedTraffic(){
  try{
   const cached=JSON.parse(localStorage.getItem(campaignKey))
   if(cached&&Number.isFinite(cached.expires)&&Date.now()<cached.expires)return parseCampaign(cached.raw)
   if(cached)localStorage.removeItem(campaignKey)
  }catch{}
  return null
+}
+function launchCampaign(){
+ const query=new URLSearchParams(location.search)
+ const hash=new URLSearchParams((location.hash||'').replace(/^#\??/,''))
+ const webApp=window.Telegram?.WebApp
+ // A fresh launch must outrank data restored by the SDK from a previous view.
+ for(const params of [hash,query]){
+  const nested=new URLSearchParams(params.get('tgWebAppData')||'')
+  for(const raw of [params.get('tgWebAppStartParam'),nested.get('start_param'),params.get('startapp'),params.get('start_param')]){
+   if(parseCampaign(raw))return raw
+  }
+ }
+ const fields=['utm_source','utm_medium','utm_campaign'].map(key=>query.get(key))
+ if(fields.every(Boolean)&&!fields[0].includes('-')&&!fields[1].includes('-')&&parseCampaign(fields.join('-')))return fields.join('-')
+ for(const raw of [webApp?.initDataUnsafe?.start_param,new URLSearchParams(webApp?.initData||'').get('start_param')]){
+  if(parseCampaign(raw))return raw
+ }
+ return null
+}
+function refreshTraffic(){
+ const raw=launchCampaign()
+ if(!raw||raw===launchRaw)return false
+ launchRaw=raw
+ traffic=parseCampaign(raw)
+ try{localStorage.setItem(campaignKey,JSON.stringify({raw,expires:Date.now()+campaignTTL}))}catch{}
+ return true
+}
+function updateTraffic(){
+ if(refreshTraffic()&&onCourse())render(false)
+}
+// Rewrite the actual anchor before Telegram's openLink handler or normal navigation.
+function prepareFoxfordLink(event){
+ const link=event.target.closest('a[href]')
+ if(!link||link.protocol!=='https:'||!isFoxford(link))return
+ refreshTraffic()
+ if(traffic)link.href=trackedURL(link.href,traffic)
 }
 function courseUrl(){
  const base='https://foxford.ru/'+(oge()?'oge/':'ege/')+urlParts[s.subject]
@@ -1393,10 +1429,9 @@ const mini=(()=>{
  }
  function init(){
   const sdk=window.Telegram?.WebApp
+  updateTraffic()
   if(tg||!sdk||!sdk.platform||sdk.platform==='unknown')return
   tg=sdk
-  traffic=localTraffic()
-  if(onCourse())render(false)
   root.classList.add('tg-app')
   theme()
   attempt(()=>tg.onEvent('themeChanged',theme))
@@ -1429,7 +1464,11 @@ const mini=(()=>{
 
 const $=id=>document.getElementById(id)
 let s=fresh(), editing=null
-traffic=localTraffic()
+if(!refreshTraffic())traffic=savedTraffic()
+window.addEventListener('hashchange',updateTraffic)
+window.addEventListener('pageshow',updateTraffic)
+document.addEventListener('click',prepareFoxfordLink,true)
+document.addEventListener('contextmenu',prepareFoxfordLink,true)
 const storageKey='fox-course-2027-levels-v1'
 try{
  const saved=JSON.parse(sessionStorage.getItem(storageKey))
@@ -1438,6 +1477,20 @@ try{
 function save(){try{sessionStorage.setItem(storageKey,JSON.stringify(s))}catch{}}
 
 $('help').innerHTML=icon('help',34)
+// Inspect the actual destinations before leaving the mini app, without opening them.
+function linkCheck(){
+ refreshTraffic()
+ const urls=Array.from($('app').querySelectorAll('a[href]')).filter(isFoxford)
+ const escape=value=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+ const preview=urls.map(link=>{
+  if(traffic)link.href=trackedURL(link.href,traffic)
+  const title=link.pathname.startsWith('/cart_items/')?'Корзина':'Курс или каталог'
+  return '<p>'+title+'</p><code>'+escape(link.href)+'</code>'
+ }).join('')
+ const info=traffic?(launchRaw?'Метки этого запуска':'Сохранённые метки'):'Метки не получены'
+ const params=traffic?'<code>'+escape(new URLSearchParams(traffic).toString())+'</code>':''
+ return '<details class="linkCheck"><summary>Проверить метки</summary><p>'+info+'</p>'+params+preview+'</details>'
+}
 function showModal(kind){
  const reset=kind==='reset'
  $('dialogBody').innerHTML=`<button class="light close" data-act="close" aria-label="Закрыть">${icon('close',20)}</button>
@@ -1446,7 +1499,7 @@ function showModal(kind){
  `<p>Выбери класс, предмет и цель. Затем оцени десять навыков по заданиям из демоверсии ФИПИ. Передвинь ползунок или открой «Все уровни» и выбери подходящее действие.</p>
  <p>На карте синим отмечены твои ответы, зелёным — примерный уровень для выбранной цели. Это ориентир для подготовки. Чтобы изменить оценку, раскрой список навыков под картой и нажми на нужное число.</p>
  <p>Ещё три вопроса помогут подобрать темп и формат занятий. Ответы сохраняются в этой вкладке на время сеанса.</p>
- <button class="btn" data-act="close">Понятно</button>`)
+ ${linkCheck()}<button class="btn" data-act="close">Понятно</button>`)
  $('modal').showModal()
  mini.update()
 }
@@ -1582,6 +1635,7 @@ function screen(){
  }
 }
 function render(focus=true){
+ if(onCourse())refreshTraffic()
  const done=s.step===7, current=s.bridge?4:Math.min(s.step+1,7)
  $('progress').innerHTML=`<div class="steptext"><span>${done?'Результат':s.bridge?'Карта навыков':`Шаг ${current} из 7`}</span><span class="inline">${done?icon('check',18)+' Готово':icon('clock',18)+(current<=3?'Около 5 минут':s.bridge||current>=5?'Меньше минуты':'Около 3 минут')}</span></div>
  <div class="progress" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="7" aria-valuenow="${current}">${keys.map((_,i)=>`<i class="${i<current?'on':''}"></i>`).join('')}</div>`
